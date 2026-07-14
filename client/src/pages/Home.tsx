@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Twitch, Share2, Link as LinkIcon, Search } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { TrendingSection } from "@/components/TrendingSection";
 import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function Home() {
@@ -96,6 +97,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Trending Section */}
+      <TrendingSection />
 
       {/* Main Content */}
       <section className="container pb-16">
