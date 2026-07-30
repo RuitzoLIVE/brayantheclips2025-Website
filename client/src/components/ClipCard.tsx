@@ -19,6 +19,18 @@ export function ClipCard({ clip }: ClipCardProps) {
 
   return (
     <div className="group relative overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50">
+      {/* Thumbnail */}
+      {clip.thumbnail && (
+        <div className="relative w-full h-40 bg-muted overflow-hidden">
+          <img
+            src={clip.thumbnail}
+            alt={clip.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </div>
+      )}
+
       {/* Category Badge */}
       <div className="absolute top-3 right-3 z-10">
         <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${getCategoryColor(clip.category)}`}>
