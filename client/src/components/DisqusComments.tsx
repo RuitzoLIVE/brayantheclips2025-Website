@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import {
   DISQUS_EMBED_SCRIPT_ID,
-  DISQUS_PAGE_URL,
   DISQUS_SHORTNAME,
+  createDisqusConfig,
   getDisqusEmbedUrl,
 } from "@shared/disqus";
 
@@ -39,15 +39,11 @@ export function DisqusComments({
       };
     };
 
-    const disqusConfig = function (this: {
-      page?: { identifier: string; title: string; url: string };
-    }) {
-      this.page = {
-        identifier,
-        title,
-        url: url ?? DISQUS_PAGE_URL,
-      };
-    };
+    const disqusConfig = createDisqusConfig({
+      identifier,
+      title,
+      url,
+    });
 
     disqusWindow.disqus_config = disqusConfig;
 

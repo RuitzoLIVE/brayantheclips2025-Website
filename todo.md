@@ -10,3 +10,4 @@
 - [ ] Validar en el navegador publicado que el widget de Disqus renderiza correctamente
 - [x] Reemplazar la carga indefinida de Disqus por un estado de carga y un fallback visible con diagnóstico
 - [ ] Validar y endurecer la detección de carga del widget de Disqus tras autorizar los dominios publicados.
+- [x] Revisar la documentación oficial de Disqus Universal Code y ajustar la implementación del embed.
