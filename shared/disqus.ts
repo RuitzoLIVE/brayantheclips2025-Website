@@ -29,3 +29,27 @@ export function createDisqusConfig(
 export function getDisqusEmbedUrl(shortname: string = DISQUS_SHORTNAME) {
   return `https://${shortname}.disqus.com/embed.js`;
 }
+
+export function getDisqusIframeUrl({
+  identifier,
+  title,
+  url = DISQUS_PAGE_URL,
+  shortname = DISQUS_SHORTNAME,
+}: {
+  identifier: string;
+  title: string;
+  url?: string;
+  shortname?: string;
+}) {
+  const params = new URLSearchParams({
+    base: "default",
+    f: shortname,
+    t_u: url,
+    t_d: title,
+    t_t: title,
+    s_o: "default",
+    t_i: identifier,
+  });
+
+  return `https://disqus.com/embed/comments/?${params.toString()}`;
+}

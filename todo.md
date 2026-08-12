@@ -13,3 +13,5 @@
 - [x] Revisar la documentación oficial de Disqus Universal Code y ajustar la implementación del embed.
 - [ ] Diagnosticar el error actual de carga del widget de Disqus en el sitio publicado y documentar la causa.
 - [ ] Añadir un fallback de colores RGB/hex para evitar que Disqus falle al analizar variables OKLCH.
+- [ ] Añadir cache-busting controlado al script embed.js de Disqus para evitar reutilizar una carga fallida en el navegador.
+- [ ] Reemplazar la carga dinámica de Disqus por un iframe directo conservando el shortname técnico del foro.

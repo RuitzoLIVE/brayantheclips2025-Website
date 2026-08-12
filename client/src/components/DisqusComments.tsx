@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  DISQUS_EMBED_SCRIPT_ID,
+  DISQUS_PAGE_URL,
   DISQUS_SHORTNAME,
-  createDisqusConfig,
-  getDisqusEmbedUrl,
+  getDisqusIframeUrl,
 } from "@shared/disqus";
 
 interface DisqusCommentsProps {
@@ -15,109 +14,30 @@ interface DisqusCommentsProps {
 type DisqusStatus = "loading" | "ready" | "error";
 
 /**
- * Inserta el hilo de comentarios de Disqus de forma segura en una aplicación SPA.
- * El shortname identifica el sitio configurado en Disqus y no es una credencial secreta.
+ * Renderiza el foro de Disqus mediante un iframe directo.
+ * El shortname identifica el foro y no es una credencial secreta.
  */
 export function DisqusComments({
   identifier = "brayantheclips2025-home",
   title = "Los mejores clips de Brayan 2025",
-  url,
+  url = DISQUS_PAGE_URL,
 }: DisqusCommentsProps) {
   const [status, setStatus] = useState<DisqusStatus>("loading");
+  const iframeUrl = useMemo(
+    () => getDisqusIframeUrl({ identifier, title, url, shortname: DISQUS_SHORTNAME }),
+    [identifier, title, url],
+  );
 
   useEffect(() => {
-    const thread = document.getElementById("disqus_thread");
-    if (!thread) return;
-
-    thread.innerHTML = "";
     setStatus("loading");
-
-    const disqusWindow = window as typeof window & {
-      disqus_config?: () => void;
-      DISQUS?: {
-        reset: (options: { reload: boolean; config: () => void }) => void;
-      };
-    };
-
-    const disqusConfig = createDisqusConfig({
-      identifier,
-      title,
-      url,
-    });
-
-    disqusWindow.disqus_config = disqusConfig;
-
-    let verificationTimeoutId: number | undefined;
-    let verificationIntervalId: number | undefined;
-
-    const clearVerification = () => {
-      if (verificationTimeoutId !== undefined) {
-        window.clearTimeout(verificationTimeoutId);
-      }
-      if (verificationIntervalId !== undefined) {
-        window.clearInterval(verificationIntervalId);
-      }
-    };
-
-    const verifyWidget = () => {
-      const hasRenderedWidget = Boolean(
-        thread.querySelector("iframe, .disqus-post, .disqus-comment-count"),
+    const timeoutId = window.setTimeout(() => {
+      setStatus((currentStatus) =>
+        currentStatus === "ready" ? currentStatus : "error",
       );
-      if (hasRenderedWidget) {
-        clearVerification();
-        setStatus("ready");
-      }
-      return hasRenderedWidget;
-    };
+    }, 15000);
 
-    const startVerification = () => {
-      clearVerification();
-      if (verifyWidget()) return;
-
-      verificationIntervalId = window.setInterval(verifyWidget, 250);
-      verificationTimeoutId = window.setTimeout(() => {
-        if (!verifyWidget()) {
-          clearVerification();
-          setStatus("error");
-        }
-      }, 15000);
-    };
-
-    const existingScript = document.getElementById(DISQUS_EMBED_SCRIPT_ID);
-    if (existingScript && disqusWindow.DISQUS) {
-      disqusWindow.DISQUS.reset({
-        reload: true,
-        config: disqusConfig,
-      });
-      startVerification();
-      return () => {
-        clearVerification();
-        delete disqusWindow.disqus_config;
-      };
-    }
-
-    // Elimina un script anterior que quedó incompleto para evitar un estado bloqueado.
-    existingScript?.remove();
-
-    const script = document.createElement("script");
-    script.id = DISQUS_EMBED_SCRIPT_ID;
-    script.src = getDisqusEmbedUrl(DISQUS_SHORTNAME);
-    script.setAttribute("data-timestamp", String(Date.now()));
-    script.async = true;
-    script.onload = startVerification;
-    script.onerror = () => {
-      // Deja que el verificador agote el plazo: Disqus puede completar la carga
-      // después de un evento de red transitorio.
-    };
-    document.body.appendChild(script);
-    startVerification();
-
-    return () => {
-      clearVerification();
-      script.remove();
-      delete disqusWindow.disqus_config;
-    };
-  }, [identifier, title, url]);
+    return () => window.clearTimeout(timeoutId);
+  }, [iframeUrl]);
 
   return (
     <section className="container pb-16" aria-labelledby="comments-heading">
@@ -136,7 +56,7 @@ export function DisqusComments({
 
         {status === "loading" && (
           <div
-            className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
+            className="mb-4 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
             role="status"
             aria-live="polite"
           >
@@ -144,14 +64,22 @@ export function DisqusComments({
           </div>
         )}
 
-        <div id="disqus_thread" />
+        <iframe
+          title="Comentarios de Disqus"
+          src={iframeUrl}
+          className="min-h-[460px] w-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          onLoad={() => setStatus("ready")}
+          onError={() => setStatus("error")}
+        />
 
         {status === "error" && (
           <div
-            className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
+            className="mt-4 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
             role="alert"
           >
-            No se pudo cargar el widget de comentarios. Comprueba que el shortname
+            No se pudo cargar el iframe de comentarios. Comprueba que el foro
             <strong className="mx-1 text-foreground">{DISQUS_SHORTNAME}</strong>
             esté activo en Disqus y vuelve a intentarlo.
           </div>

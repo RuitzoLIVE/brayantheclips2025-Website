@@ -65,3 +65,11 @@ La versión publicada actual ya contiene `.disqus-compatible-colors`, `body.colo
 ## Diagnóstico final de producción
 
 Tras propagar el bundle que contiene `.disqus-compatible-colors`, la página pública usa colores sRGB y el wrapper está presente. No obstante, tras esperar la carga, `window.DISQUS` queda `undefined`, no hay iframe y el script de Disqus no aparece en los recursos medidos de esa sesión. La consola no muestra un nuevo `parseColor`; el error de carga visible proviene del temporizador/fallback del componente. En la vista previa, con los mismos colores sRGB, `DISQUS.reset` sí creó un iframe. Esto separa dos hechos: la incompatibilidad OKLCH quedó corregida en código, mientras que la sesión de producción todavía presenta un bloqueo o fallo de carga de `embed.js` que debe tratarse como problema externo de navegador/red/privacidad o propagación del recurso.
+
+## Validación del iframe directo
+
+En la vista previa, la integración ya no añade `embed.js`. El DOM contiene un único iframe con:
+
+`https://disqus.com/embed/comments/?base=default&f=brayantheclips2025&t_u=https%3A%2F%2Fbrayantheclips2025.manus.space%2F&t_d=Los+mejores+clips+de+Brayan+2025&t_t=Los+mejores+clips+de+Brayan+2025&s_o=default&t_i=brayantheclips2025-home`
+
+El iframe usa `loading="lazy"`, tiene título accesible y no hay alertas de error. El shortname permanece solo como parámetro técnico `f`, tal como requiere Disqus para identificar el foro.

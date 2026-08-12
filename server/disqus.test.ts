@@ -4,6 +4,7 @@ import {
   DISQUS_SHORTNAME,
   createDisqusConfig,
   getDisqusEmbedUrl,
+  getDisqusIframeUrl,
 } from "../shared/disqus";
 
 describe("Disqus configuration", () => {
@@ -19,6 +20,21 @@ describe("Disqus configuration", () => {
     expect(getDisqusEmbedUrl("example-site")).toBe(
       "https://example-site.disqus.com/embed.js",
     );
+  });
+
+  it("builds a direct iframe URL with canonical Disqus metadata", () => {
+    const iframeUrl = getDisqusIframeUrl({
+      identifier: "brayantheclips2025-home",
+      title: "Los mejores clips de Brayan 2025",
+    });
+    const parsed = new URL(iframeUrl);
+
+    expect(parsed.origin).toBe("https://disqus.com");
+    expect(parsed.pathname).toBe("/embed/comments/");
+    expect(parsed.searchParams.get("f")).toBe(DISQUS_SHORTNAME);
+    expect(parsed.searchParams.get("t_i")).toBe("brayantheclips2025-home");
+    expect(parsed.searchParams.get("t_u")).toBe(DISQUS_PAGE_URL);
+    expect(parsed.searchParams.get("t_d")).toBe("Los mejores clips de Brayan 2025");
   });
 
   it("builds the official Universal Code page configuration", () => {
