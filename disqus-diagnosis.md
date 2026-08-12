@@ -57,3 +57,11 @@ El widget intenta analizar el color computado del sitio y recibe colores CSS en 
 | `a.color` | `oklch(0.15 0.02 280)` |
 
 Disqus no soporta correctamente este formato en su parser interno: al serializarlo elimina los espacios y produce `oklch(0.150.02280)`. La causa raíz del widget vacío es la incompatibilidad del embed de Disqus con los colores OKLCH usados por el tema CSS del sitio, no el shortname ni Trusted Domains.
+
+## Estado tras propagar la corrección
+
+La versión publicada actual ya contiene `.disqus-compatible-colors`, `body.color: rgb(36, 31, 62)` y `body.background: rgb(250, 250, 250)`. Sin embargo, en la primera carga el iframe aún no aparece y la aplicación muestra el fallback. En esa carga `window.DISQUS.reset` no está disponible, lo que sugiere que el script de Disqus no terminó de inicializarse en esa sesión, aun cuando `embed.js` está presente. La corrección del parser OKLCH quedó desplegada; el siguiente diagnóstico debe distinguir inicialización de red, bloqueo del navegador o estado de carga.
+
+## Diagnóstico final de producción
+
+Tras propagar el bundle que contiene `.disqus-compatible-colors`, la página pública usa colores sRGB y el wrapper está presente. No obstante, tras esperar la carga, `window.DISQUS` queda `undefined`, no hay iframe y el script de Disqus no aparece en los recursos medidos de esa sesión. La consola no muestra un nuevo `parseColor`; el error de carga visible proviene del temporizador/fallback del componente. En la vista previa, con los mismos colores sRGB, `DISQUS.reset` sí creó un iframe. Esto separa dos hechos: la incompatibilidad OKLCH quedó corregida en código, mientras que la sesión de producción todavía presenta un bloqueo o fallo de carga de `embed.js` que debe tratarse como problema externo de navegador/red/privacidad o propagación del recurso.

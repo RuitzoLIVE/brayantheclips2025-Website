@@ -47,12 +47,40 @@ export function DisqusComments({
 
     disqusWindow.disqus_config = disqusConfig;
 
-    let verificationId: number | undefined;
+    let verificationTimeoutId: number | undefined;
+    let verificationIntervalId: number | undefined;
+
+    const clearVerification = () => {
+      if (verificationTimeoutId !== undefined) {
+        window.clearTimeout(verificationTimeoutId);
+      }
+      if (verificationIntervalId !== undefined) {
+        window.clearInterval(verificationIntervalId);
+      }
+    };
+
     const verifyWidget = () => {
       const hasRenderedWidget = Boolean(
         thread.querySelector("iframe, .disqus-post, .disqus-comment-count"),
       );
-      setStatus(hasRenderedWidget ? "ready" : "error");
+      if (hasRenderedWidget) {
+        clearVerification();
+        setStatus("ready");
+      }
+      return hasRenderedWidget;
+    };
+
+    const startVerification = () => {
+      clearVerification();
+      if (verifyWidget()) return;
+
+      verificationIntervalId = window.setInterval(verifyWidget, 250);
+      verificationTimeoutId = window.setTimeout(() => {
+        if (!verifyWidget()) {
+          clearVerification();
+          setStatus("error");
+        }
+      }, 15000);
     };
 
     const existingScript = document.getElementById(DISQUS_EMBED_SCRIPT_ID);
@@ -61,9 +89,9 @@ export function DisqusComments({
         reload: true,
         config: disqusConfig,
       });
-      verificationId = window.setTimeout(verifyWidget, 3000);
+      startVerification();
       return () => {
-        window.clearTimeout(verificationId);
+        clearVerification();
         delete disqusWindow.disqus_config;
       };
     }
@@ -76,19 +104,16 @@ export function DisqusComments({
     script.src = getDisqusEmbedUrl(DISQUS_SHORTNAME);
     script.setAttribute("data-timestamp", String(Date.now()));
     script.async = true;
-    script.onload = () => {
-      verificationId = window.setTimeout(verifyWidget, 3000);
+    script.onload = startVerification;
+    script.onerror = () => {
+      // Deja que el verificador agote el plazo: Disqus puede completar la carga
+      // después de un evento de red transitorio.
     };
-    script.onerror = () => setStatus("error");
     document.body.appendChild(script);
-
-    const timeoutId = window.setTimeout(() => {
-      setStatus("error");
-    }, 10000);
+    startVerification();
 
     return () => {
-      window.clearTimeout(timeoutId);
-      window.clearTimeout(verificationId);
+      clearVerification();
       script.remove();
       delete disqusWindow.disqus_config;
     };
