@@ -5,3 +5,7 @@
 - [x] Integrar sistema de comentarios de Disqus con shortname brayantheclips2025
 - [x] Verificar compilación y pruebas del sistema de comentarios
 - [x] Guardar checkpoint de la integración de Disqus
+- [ ] Revisar y corregir los errores reportados en el sitio (bloqueado por la configuración externa de Disqus)
+- [ ] Configurar el shortname `brayantheclips2025` en Disqus y autorizar los dominios publicados
+- [ ] Validar en el navegador publicado que el widget de Disqus renderiza correctamente
+- [x] Reemplazar la carga indefinida de Disqus por un estado de carga y un fallback visible con diagnóstico

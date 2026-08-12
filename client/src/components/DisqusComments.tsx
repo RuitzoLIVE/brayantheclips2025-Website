@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   DISQUS_EMBED_SCRIPT_ID,
   DISQUS_SHORTNAME,
@@ -11,6 +11,8 @@ interface DisqusCommentsProps {
   url?: string;
 }
 
+type DisqusStatus = "loading" | "ready" | "error";
+
 /**
  * Inserta el hilo de comentarios de Disqus de forma segura en una aplicación SPA.
  * El shortname identifica el sitio configurado en Disqus y no es una credencial secreta.
@@ -20,15 +22,20 @@ export function DisqusComments({
   title = "Los mejores clips de Brayan 2025",
   url,
 }: DisqusCommentsProps) {
+  const [status, setStatus] = useState<DisqusStatus>("loading");
+
   useEffect(() => {
     const thread = document.getElementById("disqus_thread");
     if (!thread) return;
 
     thread.innerHTML = "";
+    setStatus("loading");
 
     const disqusWindow = window as typeof window & {
       disqus_config?: () => void;
-      DISQUS?: { reset: (options: { reload: boolean; config: () => void }) => void };
+      DISQUS?: {
+        reset: (options: { reload: boolean; config: () => void }) => void;
+      };
     };
 
     const disqusConfig = function (this: {
@@ -43,25 +50,48 @@ export function DisqusComments({
 
     disqusWindow.disqus_config = disqusConfig;
 
+    let verificationId: number | undefined;
+    const verifyWidget = () => {
+      const hasRenderedWidget = Boolean(
+        thread.querySelector("iframe, .disqus-post, .disqus-comment-count"),
+      );
+      setStatus(hasRenderedWidget ? "ready" : "error");
+    };
+
     const existingScript = document.getElementById(DISQUS_EMBED_SCRIPT_ID);
-    if (existingScript) {
-      if (disqusWindow.DISQUS) {
-        disqusWindow.DISQUS.reset({
-          reload: true,
-          config: disqusWindow.disqus_config,
-        });
-      }
-      return;
+    if (existingScript && disqusWindow.DISQUS) {
+      disqusWindow.DISQUS.reset({
+        reload: true,
+        config: disqusConfig,
+      });
+      verificationId = window.setTimeout(verifyWidget, 3000);
+      return () => {
+        window.clearTimeout(verificationId);
+        delete disqusWindow.disqus_config;
+      };
     }
+
+    // Elimina un script anterior que quedó incompleto para evitar un estado bloqueado.
+    existingScript?.remove();
 
     const script = document.createElement("script");
     script.id = DISQUS_EMBED_SCRIPT_ID;
     script.src = getDisqusEmbedUrl(DISQUS_SHORTNAME);
     script.setAttribute("data-timestamp", String(Date.now()));
     script.async = true;
+    script.onload = () => {
+      verificationId = window.setTimeout(verifyWidget, 3000);
+    };
+    script.onerror = () => setStatus("error");
     document.body.appendChild(script);
 
+    const timeoutId = window.setTimeout(() => {
+      setStatus("error");
+    }, 10000);
+
     return () => {
+      window.clearTimeout(timeoutId);
+      window.clearTimeout(verificationId);
       script.remove();
       delete disqusWindow.disqus_config;
     };
@@ -81,7 +111,30 @@ export function DisqusComments({
             Inicia sesión en Disqus para compartir tu reacción y conversar con otros visitantes.
           </p>
         </div>
+
+        {status === "loading" && (
+          <div
+            className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
+            role="status"
+            aria-live="polite"
+          >
+            Cargando comentarios…
+          </div>
+        )}
+
         <div id="disqus_thread" />
+
+        {status === "error" && (
+          <div
+            className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
+            role="alert"
+          >
+            No se pudo cargar el widget de comentarios. Comprueba que el shortname
+            <strong className="mx-1 text-foreground">{DISQUS_SHORTNAME}</strong>
+            esté activo en Disqus y vuelve a intentarlo.
+          </div>
+        )}
+
         <noscript>
           Activa JavaScript para consultar los comentarios administrados por Disqus.
         </noscript>
