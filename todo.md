@@ -11,3 +11,5 @@
 - [x] Reemplazar la carga indefinida de Disqus por un estado de carga y un fallback visible con diagnóstico
 - [ ] Validar y endurecer la detección de carga del widget de Disqus tras autorizar los dominios publicados.
 - [x] Revisar la documentación oficial de Disqus Universal Code y ajustar la implementación del embed.
+- [ ] Diagnosticar el error actual de carga del widget de Disqus en el sitio publicado y documentar la causa.
+- [ ] Añadir un fallback de colores RGB/hex para evitar que Disqus falle al analizar variables OKLCH.

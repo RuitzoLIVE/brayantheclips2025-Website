@@ -163,3 +163,14 @@
     }
   }
 }
+
+/* Disqus compatibility: its embed color parser does not accept OKLCH values. */
+body {
+  color: #241f3e;
+  background-color: #fafafa;
+}
+
+.dark body {
+  color: #e5e3ec;
+  background-color: #1c1830;
+}

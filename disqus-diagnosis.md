@@ -1,0 +1,59 @@
+
+## Evidencia de producción
+
+Fecha: 2026-08-12.
+
+La página `https://brayantheclips2025.manus.space/` muestra el fallback `No se pudo cargar el widget de comentarios`. En el navegador se observan los siguientes hechos:
+
+| Comprobación | Resultado |
+|---|---|
+| `window.disqus_config` | Es una función |
+| `window.DISQUS` | Es un objeto |
+| Script cargado | `https://brayantheclips2025.disqus.com/embed.js` |
+| Contenedor `#disqus_thread` | Existe, pero solo contiene un enlace oculto; no hay iframe |
+| Solicitud de `embed.js` | `responseStatus: 0` en Resource Timing |
+| Origen de la página | `https://brayantheclips2025.manus.space` |
+| Mensaje de la aplicación | Fallback de carga de Disqus |
+
+La evidencia indica que React monta el contenedor, define la configuración y añade el script. El fallo ocurre después, cuando el servicio externo no crea el iframe; las causas prioritarias son Trusted Domains, configuración/estado del foro o bloqueo de red/navegador.
+
+## Comprobación de red desde el navegador
+
+`window.DISQUS` expone `reset`, `request` y `host`, pero el contenedor no tiene iframes. Un `fetch` directo a `https://brayantheclips2025.disqus.com/embed.js` termina con `TypeError: Failed to fetch` desde el origen del sitio. Esto no demuestra por sí solo que el tag `<script>` sea bloqueado por CORS —los scripts cross-origin se cargan con reglas distintas—, pero sí confirma una restricción de comunicación entre el navegador y el subdominio de Disqus en esta sesión. Deben descartarse bloqueadores de contenido, políticas de privacidad, Trusted Domains y respuestas de Disqus antes de cambiar el código.
+
+## Cabeceras HTTP
+
+El sitio responde `200` desde Cloudflare y no envía una cabecera `Content-Security-Policy` visible que bloquee `disqus.com`. El recurso `embed.js` también responde `200`, tiene `content-type: application/javascript` y `Cross-Origin-Resource-Policy: cross-origin`. Por tanto, el servidor del sitio y el recurso público de Disqus son accesibles por HTTP; el fallo se manifiesta específicamente durante la inicialización del hilo en el navegador.
+
+## Verificación del panel de Disqus
+
+El panel administrativo está accesible y muestra el foro `brayantheclips2025`, la URL `brayantheclips2025.manus.space/` y el Universal Code oficial con el script `https://brayantheclips2025.disqus.com/embed.js`. El shortname está activo; por tanto, el error no se debe a un shortname inexistente ni a una URL incorrecta del script.
+
+## Resultado tras Trusted Domains
+
+La administración de Disqus muestra explícitamente ambos dominios autorizados:
+
+- `brayclips-7fexstkv.manus.space`
+- `brayantheclips2025.manus.space`
+
+Después de volver a cargar `https://brayantheclips2025.manus.space/`, la sección Comunidad sigue en `Cargando comentarios…`; todavía no aparece el iframe en el texto visible. Por tanto, Trusted Domains ya no es una hipótesis pendiente para el dominio principal, aunque el widget puede necesitar una nueva inicialización o existe otro bloqueo de red/estado del hilo.
+
+## Comprobación posterior
+
+Después de la autorización, `window.DISQUS` sigue existiendo, pero `#disqus_thread` no contiene iframe y solo conserva un enlace oculto. La consola del navegador no muestra un error adicional capturable; la solicitud de `embed.js` aparece con `responseStatus: 0`. El fallback de la aplicación continúa visible.
+
+## Causa raíz confirmada
+
+La ejecución directa de `DISQUS.reset` reproduce un error interno de Disqus:
+
+`parseColor received unparseable color: oklch(0.150.02280)`
+
+El widget intenta analizar el color computado del sitio y recibe colores CSS en formato OKLCH:
+
+| Propiedad | Valor computado |
+|---|---|
+| `body.color` | `oklch(0.15 0.02 280)` |
+| `body.backgroundColor` | `oklch(0.98 0.001 0)` |
+| `a.color` | `oklch(0.15 0.02 280)` |
+
+Disqus no soporta correctamente este formato en su parser interno: al serializarlo elimina los espacios y produce `oklch(0.150.02280)`. La causa raíz del widget vacío es la incompatibilidad del embed de Disqus con los colores OKLCH usados por el tema CSS del sitio, no el shortname ni Trusted Domains.
