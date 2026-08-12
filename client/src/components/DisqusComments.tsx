@@ -96,7 +96,7 @@ export function DisqusComments({
 
   return (
     <section className="container pb-16" aria-labelledby="comments-heading">
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <div className="disqus-compatible-colors rounded-xl border border-border bg-card p-6 shadow-sm md:p-8">
         <div className="mb-6">
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             Comunidad

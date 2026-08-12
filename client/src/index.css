@@ -174,3 +174,32 @@ body {
   color: #e5e3ec;
   background-color: #1c1830;
 }
+
+/* Keep the Disqus host tree on legacy color syntax while preserving the app theme elsewhere. */
+.disqus-compatible-colors {
+  --card: #ffffff;
+  --border: #e5e4ec;
+  --foreground: #241f3e;
+  --primary: #6842ff;
+  --muted-foreground: #6b6877;
+  border-color: #e5e4ec;
+}
+
+.dark .disqus-compatible-colors {
+  --card: #2d274d;
+  --border: #514a70;
+  --foreground: #e5e3ec;
+  --primary: #9b83ff;
+  --muted-foreground: #b7b2c9;
+  border-color: #514a70;
+}
+
+body {
+  border-color: #e5e4ec;
+  outline-color: #6842ff;
+}
+
+.dark body {
+  border-color: #514a70;
+  outline-color: #9b83ff;
+}
