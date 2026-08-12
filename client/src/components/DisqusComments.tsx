@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   DISQUS_EMBED_SCRIPT_ID,
+  DISQUS_PAGE_URL,
   DISQUS_SHORTNAME,
   getDisqusEmbedUrl,
 } from "@shared/disqus";
@@ -44,7 +45,7 @@ export function DisqusComments({
       this.page = {
         identifier,
         title,
-        url: url ?? window.location.href,
+        url: url ?? DISQUS_PAGE_URL,
       };
     };
 

@@ -9,3 +9,4 @@
 - [ ] Configurar el shortname `brayantheclips2025` en Disqus y autorizar los dominios publicados
 - [ ] Validar en el navegador publicado que el widget de Disqus renderiza correctamente
 - [x] Reemplazar la carga indefinida de Disqus por un estado de carga y un fallback visible con diagnóstico
+- [ ] Validar y endurecer la detección de carga del widget de Disqus tras autorizar los dominios publicados.
