@@ -64,3 +64,4 @@
 - [x] Sustituir los controles múltiples del encabezado móvil por un único botón de menú accesible.
 - [x] Mantener los botones de escritorio y cambiar sus colores para usar la paleta existente del sitio.
 - [ ] Validar el comportamiento en móvil y escritorio y publicar sin alterar el resto de la página.
+- [ ] Forzar un nuevo artefacto de producción para propagar el botón Menú en móvil.
