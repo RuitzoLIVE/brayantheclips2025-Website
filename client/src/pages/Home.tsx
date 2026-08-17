@@ -3,15 +3,15 @@ import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { clips } from "@/lib/clipsData";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Instagram, Youtube, Menu, X } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
-import { HEADER_SOCIAL_SOURCES } from "@/lib/headerSocialSources";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
+import { SocialDropdown } from "@/components/SocialDropdown";
 
 export default function Home() {
   const { user } = useAuth();
@@ -56,27 +56,7 @@ export default function Home() {
                   {HEADER_INTERNAL_LINKS[1].label}
                 </Button>
               </Link>
-              {HEADER_SOCIAL_SOURCES.map((source) => {
-                const SourceIcon = source.platform === "youtube" ? Youtube : Instagram;
-
-                return (
-                  <a
-                    key={source.label}
-                    href={source.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Abrir ${source.label}`}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                      source.highlighted
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    }`}
-                  >
-                    <SourceIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                    {source.label}
-                  </a>
-                );
-              })}
+              <SocialDropdown />
             </div>
             <div className="flex items-center gap-2 md:hidden">
               <ThemeToggle />
@@ -111,28 +91,37 @@ export default function Home() {
                   </Button>
                 </Link>
               ))}
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                {HEADER_SOCIAL_SOURCES.map((source) => {
-                  const SourceIcon = source.platform === "youtube" ? Youtube : Instagram;
-
-                  return (
-                    <a
-                      key={source.label}
-                      href={source.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Abrir ${source.label}`}
-                      className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                        source.highlighted
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                      }`}
-                    >
-                      <SourceIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                      {source.label}
-                    </a>
-                  );
-                })}
+              <div className="grid gap-2 pt-1 border-t border-border/40">
+                <Link href="/redes-sociales">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  >
+                    <Share2 className="h-4 w-4 text-primary" />
+                    Resumen Redes Sociales
+                  </Button>
+                </Link>
+                <Link href="/youtube">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  >
+                    <Youtube className="h-4 w-4 text-red-500" />
+                    YouTube Hub
+                  </Button>
+                </Link>
+                <Link href="/instagram">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  >
+                    <Instagram className="h-4 w-4 text-rose-500" />
+                    Instagram Hub
+                  </Button>
+                </Link>
               </div>
             </nav>
           )}
@@ -201,85 +190,71 @@ export default function Home() {
                 selectedCategory={selectedCategory}
                 onCategoryChange={setSelectedCategory}
               />
-
-              {/* Stats */}
-              <div className="p-4 rounded-lg bg-card border border-border space-y-3">
-                <h4 className="font-semibold text-foreground">Estadísticas</h4>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Clips mostrados:</span>
-                    <span className="font-semibold text-primary">{filteredClips.length}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Total views:</span>
-                    <span className="font-semibold text-primary">
-                      {filteredClips.reduce((sum, clip) => sum + clip.views, 0)}
-                    </span>
-                  </div>
-                </div>
+              <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
+                <h4 className="font-semibold text-sm text-foreground">Estadísticas</h4>
+                <p className="text-xs text-muted-foreground">
+                  Clips mostrados: <span className="font-medium text-foreground">{filteredClips.length}</span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Total views: <span className="font-medium text-foreground">{totalViews}</span>
+                </p>
               </div>
             </div>
           </aside>
 
           {/* Clips Grid */}
-          <div className="lg:col-span-3">
-            {filteredClips.length > 0 ? (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-foreground">
-                    {selectedCategory ? `${filteredClips.length} Clips` : "Todos los Clips"}
-                  </h3>
-                  <span className="text-sm text-muted-foreground">
-                    Ordenados por popularidad
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filteredClips.map((clip) => (
-                    <ClipCard key={clip.id} clip={clip} />
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground text-lg">
-                  No hay clips en esta categoría
-                </p>
+          <div className="lg:col-span-3 space-y-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-bold text-foreground">
+                {selectedCategory ? `Categoría: ${selectedCategory}` : "Todos los Clips"}
+              </h3>
+              <p className="text-xs text-muted-foreground">Ordenados por popularidad</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {filteredClips.map((clip) => (
+                <ClipCard key={clip.id} clip={clip} />
+              ))}
+            </div>
+
+            {filteredClips.length === 0 && (
+              <div className="text-center py-16 bg-card rounded-xl border border-border/50">
+                <p className="text-muted-foreground">No hay clips en esta categoría.</p>
               </div>
             )}
           </div>
         </div>
       </section>
 
-      <DisqusComments
-        identifier="brayantheclips2025-home"
-        title="BrayantheClips"
-      />
+      {/* Disqus Comments Section */}
+      <section className="container pb-16" aria-labelledby="comments-heading">
+        <div className="max-w-4xl mx-auto rounded-2xl bg-card border border-border/60 p-6 md:p-8 shadow-sm">
+          <div className="mb-6">
+            <h3 id="comments-heading" className="text-2xl font-bold text-foreground">
+              Comenta sobre tus clips favoritos
+            </h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Comparte tu opinión o reacción en el foro oficial.
+            </p>
+          </div>
+          <DisqusComments />
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="container py-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 Ruitzo Studios Media. Todos los clips pertenecen a su respectivos creadores.
-            </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="https://www.twitch.tv/brayanthecrack"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-primary hover:text-primary/80 transition-colors"
-              >
-                Twitch
-              </a>
-              <a
-                href="https://www.youtube.com/@brayancrackyt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-primary hover:text-primary/80 transition-colors"
-              >
-                YouTube
-              </a>
-            </div>
+      <footer className="border-t border-border/50 bg-card/80 py-8">
+        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <p>© 2026 Ruitzo Studios Media. Todos los clips pertenecen a su respectivos creadores.</p>
+          <div className="flex items-center gap-4">
+            <Link href="/youtube" className="hover:text-primary transition-colors">
+              YouTube Hub
+            </Link>
+            <Link href="/instagram" className="hover:text-primary transition-colors">
+              Instagram Hub
+            </Link>
+            <a href="https://www.twitch.tv/brayanthecrack" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              Twitch
+            </a>
           </div>
         </div>
       </footer>
