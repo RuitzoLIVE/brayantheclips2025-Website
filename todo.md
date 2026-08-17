@@ -39,8 +39,16 @@
 - [x] Confirmar en producción el color legible en modo claro y conservar la verificación del modo oscuro.
 
 # Continuación de miniaturas
-- [ ] Inventariar las miniaturas actuales e identificar los clips que no muestran una imagen real.
-- [ ] Completar únicamente las miniaturas reales faltantes, conservando la carga diferida.
-- [ ] Verificar visualmente las miniaturas y publicar el ajuste sin modificar otras secciones.
-- [ ] Forzar un nuevo artefacto de producción para propagar las vistas previas diferidas de Twitch.
-- [ ] Confirmar en el DOM público que las tarjetas contienen sus iframes de vista previa reales.
+- [x] Inventariar las miniaturas actuales e identificar los clips que no muestran una imagen real.
+- [x] Completar únicamente las miniaturas reales faltantes, conservando la carga diferida.
+- [x] Verificar visualmente las miniaturas y publicar el ajuste sin modificar otras secciones.
+- [x] Forzar un nuevo artefacto de producción para propagar las vistas previas diferidas de Twitch.
+- [x] Confirmar en el DOM público que las tarjetas contienen sus iframes de vista previa reales.
+- [x] Aplazar la obtención de miniaturas estáticas adicionales de Twitch mientras dure el baneo temporal, por indicación del usuario.
+- [x] Conservar la carga diferida y las miniaturas ya disponibles, sin priorizar nuevos recursos de Twitch durante el baneo.
+- [x] Repriorizar la validación visual de miniaturas de Twitch hasta que la plataforma vuelva a estar disponible.
+
+# Prioridad temporal de redes sociales
+- [x] Mostrar una advertencia visible de que Twitch está temporalmente baneado.
+- [x] Priorizar YouTube e Instagram en la sección de redes y retirar la interacción principal de Twitch mientras dure el aviso.
+- [ ] Validar y publicar el ajuste sin afectar clips, comentarios, búsqueda, modo oscuro ni footer.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { clips } from "./clipsData";
 import { getTwitchClipEmbedUrl, getTwitchClipSlug } from "./twitchEmbed";
 
 describe("Twitch clip previews", () => {
@@ -16,5 +17,12 @@ describe("Twitch clip previews", () => {
 
   it("no genera una vista previa si el enlace no corresponde a un clip", () => {
     expect(getTwitchClipEmbedUrl("https://www.twitch.tv/brayanthecrack", "example.com")).toBeNull();
+  });
+
+  it("conserva miniaturas estáticas reales cuando Twitch las expone", () => {
+    const staticThumbnails = clips.filter((clip) => clip.thumbnail);
+
+    expect(staticThumbnails).toHaveLength(5);
+    expect(staticThumbnails.every((clip) => clip.thumbnail?.startsWith("https://static-cdn.jtvnw.net/"))).toBe(true);
   });
 });

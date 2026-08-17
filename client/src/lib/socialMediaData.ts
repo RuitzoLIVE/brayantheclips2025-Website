@@ -175,7 +175,8 @@ export const twitchClips: TwitchClip[] = [
     date: "Last year",
     description: "Reacción exagerada del streamer",
     duration: "0:30",
-    clipId: "CaringShyMelonWOOP-Zjk3T05mTv4Z27Qb"
+    clipId: "CaringShyMelonWOOP-Zjk3T05mTv4Z27Qb",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1d49ee08-04be-46c6-839c-830fb6e65626/landscape/thumb/thumb-0000000000-480x272.jpg"
   },
   {
     id: "2",
@@ -186,7 +187,8 @@ export const twitchClips: TwitchClip[] = [
     date: "8 months ago",
     description: "Momento cómico del canal",
     duration: "0:12",
-    clipId: "CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb"
+    clipId: "CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a4d192ea-7157-4712-a33e-fed3ed07fc4d/landscape/thumb/thumb-0000000000-480x272.jpg"
   },
   {
     id: "3",
@@ -197,7 +199,8 @@ export const twitchClips: TwitchClip[] = [
     date: "8 months ago",
     description: "Momento épico en ROBLOX",
     duration: "0:39",
-    clipId: "BrainyBumblingLampJKanStyle-yB6AT8ylyq56RQqg"
+    clipId: "BrainyBumblingLampJKanStyle-yB6AT8ylyq56RQqg",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/636e98c0-b3ea-42d7-ab75-23a68456e03d/landscape/thumb/thumb-0000000000-480x272.jpg"
   },
   {
     id: "4",
@@ -208,7 +211,8 @@ export const twitchClips: TwitchClip[] = [
     date: "Last year",
     description: "Momento absurdo",
     duration: "0:30",
-    clipId: "CrepuscularHandsomeAsparagusBrokeBack-VHOyXJnT0rPeVXGk"
+    clipId: "CrepuscularHandsomeAsparagusBrokeBack-VHOyXJnT0rPeVXGk",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7f06078d-4e40-4850-a31c-1f1c7f83c34b/landscape/thumb/thumb-0000000000-480x272.jpg"
   },
   {
     id: "5",

@@ -21,6 +21,7 @@ export const clips: Clip[] = [
     date: "Last year",
     clipper: "instantclipsbot",
     url: "https://www.twitch.tv/brayanthecrack/clip/CaringShyMelonWOOP-Zjk3T05mTv4Z27Qb",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1d49ee08-04be-46c6-839c-830fb6e65626/landscape/thumb/thumb-0000000000-480x272.jpg",
     game: "Just Chatting"
   },
   {
@@ -32,6 +33,7 @@ export const clips: Clip[] = [
     date: "8 months ago",
     clipper: "duxxo_00",
     url: "https://www.twitch.tv/brayanthecrack/clip/CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a4d192ea-7157-4712-a33e-fed3ed07fc4d/landscape/thumb/thumb-0000000000-480x272.jpg",
   },
   {
     id: "3",
@@ -42,6 +44,7 @@ export const clips: Clip[] = [
     date: "8 months ago",
     clipper: "ruitzolive",
     url: "https://www.twitch.tv/brayanthecrack/clip/BrainyBumblingLampJKanStyle-yB6AT8ylyq56RQqg",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/636e98c0-b3ea-42d7-ab75-23a68456e03d/landscape/thumb/thumb-0000000000-480x272.jpg",
     game: "ROBLOX"
   },
   {
@@ -53,6 +56,7 @@ export const clips: Clip[] = [
     date: "Last year",
     clipper: "spanixbot",
     url: "https://www.twitch.tv/brayanthecrack/clip/CrepuscularHandsomeAsparagusBrokeBack-VHOyXJnT0rPeVXGk",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7f06078d-4e40-4850-a31c-1f1c7f83c34b/landscape/thumb/thumb-0000000000-480x272.jpg",
   },
   {
     id: "5",
@@ -84,6 +88,7 @@ export const clips: Clip[] = [
     date: "2 months ago",
     clipper: "ruitzolive",
     url: "https://www.twitch.tv/brayanthecrack/clip/CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb",
+    thumbnail: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a4d192ea-7157-4712-a33e-fed3ed07fc4d/landscape/thumb/thumb-0000000000-480x272.jpg",
     game: "Gartic Phone"
   },
   {
