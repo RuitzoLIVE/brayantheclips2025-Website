@@ -27,3 +27,4 @@
 - [x] Añadir estados de error visibles y reintento en `NativeComments` para fallos al listar o publicar comentarios.
 - [x] Añadir un botón de reintento explícito para fallos al publicar comentarios, conservando el texto escrito y validándolo con Vitest y build.
 - [x] Añadir una prueba Vitest de NativeComments que confirme el mensaje de error, el botón `Reintentar publicación` y la conservación del texto escrito.
+- [ ] Resolver el desfase de despliegue: forzar un nuevo artefacto de producción y confirmar que los dominios públicos sirven NativeComments en lugar de Disqus.
