@@ -42,3 +42,5 @@
 - [ ] Inventariar las miniaturas actuales e identificar los clips que no muestran una imagen real.
 - [ ] Completar únicamente las miniaturas reales faltantes, conservando la carga diferida.
 - [ ] Verificar visualmente las miniaturas y publicar el ajuste sin modificar otras secciones.
+- [ ] Forzar un nuevo artefacto de producción para propagar las vistas previas diferidas de Twitch.
+- [ ] Confirmar en el DOM público que las tarjetas contienen sus iframes de vista previa reales.
