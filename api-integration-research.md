@@ -47,3 +47,7 @@ Autor: Manus AI.
 [4]: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights "Instagram Media Insights | Meta for Developers"
 
 Este documento permanece como borrador de trabajo hasta que se confirmen credenciales y alcance.
+
+## Verificación de producción del artefacto 04bd7e4f
+
+La navegación a `https://brayantheclips2025.manus.space/youtube?youtube-release=04bd7e4f` confirmó que la página pública no contiene la clave ni ningún parámetro secreto visible, pero todavía presenta los valores anteriores hardcodeados (`12.4K`/`1.2M` para RuitzoLIVE y `5.8K`/`450K` para RuitClips) y no muestra la fecha de sincronización ni el botón `Actualizar métricas` del código local. El dominio está sirviendo un artefacto anterior; por ello no se marca como verificación final y se requiere una republicación forzada con un identificador de aplicación renovado.
