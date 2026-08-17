@@ -27,7 +27,7 @@
 # Ajuste visual del widget de Disqus
 - [x] Reducir al mínimo los bordes visibles del contenedor del widget de Disqus sin alterar otras secciones.
 - [x] Validar la compilación y publicar únicamente este ajuste visual.
-- [ ] Guardar un checkpoint para publicar el ajuste visual de bordes mínimos del widget de Disqus.
-- [ ] Verificar en el dominio publicado que los bordes del widget se redujeron sin alterar otras secciones.
-- [ ] Forzar un nuevo artefacto de despliegue sin modificar la interfaz ni otras funciones.
-- [ ] Repetir la verificación DOM pública hasta confirmar `border-border/20` en el widget.
+- [x] Guardar un checkpoint para publicar el ajuste visual de bordes mínimos del widget de Disqus.
+- [x] Verificar en el dominio publicado que los bordes del widget de Disqus se redujeron sin alterar otras secciones.
+- [x] Forzar un nuevo artefacto de despliegue sin modificar la interfaz ni otras funciones.
+- [x] Repetir la verificación DOM pública hasta confirmar `border-border/20` en el widget.
