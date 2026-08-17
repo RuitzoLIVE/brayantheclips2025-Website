@@ -31,3 +31,7 @@
 - [x] Verificar en el dominio publicado que los bordes del widget de Disqus se redujeron sin alterar otras secciones.
 - [x] Forzar un nuevo artefacto de despliegue sin modificar la interfaz ni otras funciones.
 - [x] Repetir la verificación DOM pública hasta confirmar `border-border/20` en el widget.
+
+# Corrección de contraste en modo claro
+- [ ] Mejorar únicamente el color de las letras del widget de Disqus en modo claro para que sean legibles.
+- [ ] Validar modo claro, modo oscuro, pruebas y publicación sin alterar los bordes mínimos ni otras secciones.

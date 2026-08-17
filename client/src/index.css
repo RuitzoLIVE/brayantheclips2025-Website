@@ -186,6 +186,8 @@ body {
   --foreground: #241f3e;
   --primary: #6842ff;
   --muted-foreground: #6b6877;
+  /* Disqus usa este color heredado para elegir su esquema claro y mantener el texto visible. */
+  color: #404040;
   border-color: #e5e4ec;
 }
 
@@ -195,5 +197,6 @@ body {
   --foreground: #e5e3ec;
   --primary: #9b83ff;
   --muted-foreground: #b7b2c9;
+  color: #e5e3ec;
   border-color: #514a70;
 }
