@@ -3,12 +3,13 @@ import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { clips } from "@/lib/clipsData";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Twitch, Share2, Link as LinkIcon, Search } from "lucide-react";
+import { Twitch, Link as LinkIcon, Search, Instagram, Youtube } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
+import { HEADER_SOCIAL_SOURCES } from "@/lib/headerSocialSources";
 
 export default function Home() {
   const { user } = useAuth();
@@ -38,7 +39,7 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">Clips Gallery</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-2">
               <ThemeToggle />
               <Link href="/buscar">
                 <Button variant="outline" className="gap-2">
@@ -49,25 +50,30 @@ export default function Home() {
               <Link href="/enlaces">
                 <Button variant="outline" className="gap-2">
                   <LinkIcon className="w-4 h-4" />
-                  Enlaces
-                </Button>
-              </Link>
-              <Link href="/redes-sociales">
-                <Button variant="outline" className="gap-2">
-                  <Share2 className="w-4 h-4" />
                   Redes Sociales
                 </Button>
               </Link>
-              <Button
-                asChild
-                variant="default"
-                className="gap-2 bg-primary hover:bg-primary/90"
-              >
-                <a href="https://www.twitch.tv/brayanthecrack" target="_blank" rel="noopener noreferrer">
-                  Seguir en Twitch
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </Button>
+              {HEADER_SOCIAL_SOURCES.map((source) => {
+                const SourceIcon = source.platform === "youtube" ? Youtube : Instagram;
+
+                return (
+                  <a
+                    key={source.label}
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir ${source.label}`}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      source.highlighted
+                        ? "bg-[#fb6f9b] text-[#1e1720] hover:bg-[#f85d8e]"
+                        : "bg-[#3d3842] text-[#ece7f0] hover:bg-[#514a57]"
+                    }`}
+                  >
+                    <SourceIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {source.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

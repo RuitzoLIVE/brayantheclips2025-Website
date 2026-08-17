@@ -53,3 +53,8 @@
 - [x] Priorizar YouTube e Instagram en la sección de redes y retirar la interacción principal de Twitch mientras dure el aviso.
 - [x] Validar y publicar el ajuste sin afectar clips, comentarios, búsqueda, modo oscuro ni footer.
 - [x] Forzar un nuevo artefacto de producción para propagar la prioridad de YouTube e Instagram y el aviso de Twitch.
+
+# Ajuste de controles del encabezado
+- [x] Renombrar el botón Enlaces como Redes Sociales y retirar el botón duplicado de Redes Sociales.
+- [x] Añadir únicamente botones compactos individuales tipo cápsula, enlazados a sus respectivas fuentes.
+- [ ] Validar y publicar el cambio sin alterar clips, contenidos, comentarios, búsqueda, modo oscuro ni footer.
