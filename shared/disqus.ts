@@ -9,20 +9,23 @@ export interface DisqusPageConfig {
 }
 
 export interface DisqusConfigContext {
-  page?: DisqusPageConfig;
-  forum?: string;
+  page?: Partial<DisqusPageConfig>;
 }
 
+/**
+ * Universal Code oficial: solo personaliza this.page para conservar
+ * el identificador, título y URL canónica del hilo.
+ */
 export function createDisqusConfig(
   config: Omit<DisqusPageConfig, "url"> & { url?: string },
 ) {
   return function (this: DisqusConfigContext) {
     this.page = {
+      ...(this.page ?? {}),
       identifier: config.identifier,
       title: config.title,
       url: config.url ?? DISQUS_PAGE_URL,
     };
-    this.forum = DISQUS_SHORTNAME;
   };
 }
 

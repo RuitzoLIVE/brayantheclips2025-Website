@@ -81,3 +81,19 @@ En producción, el iframe se encuentra visible y tiene 1,405 px de ancho por 460
 ## Reestructuración HTML5
 
 La vista previa ahora usa `section#community`, `article`, `header`, `div[role="region"]`, `iframe loading="eager"`, `aside[role="alert"]`, `footer` y `noscript`. No se carga `embed.js`, no hay alertas iniciales y el iframe tiene 520 px de alto. Aun así, la entrada de red del endpoint cross-origin de Disqus finaliza con `responseStatus: 0` en el navegador de validación, mientras que el mismo endpoint responde `200 OK` con curl. La reestructuración elimina el retraso de `loading="lazy"`; cualquier blanco restante pertenece a la navegación cross-origin o al entorno del navegador, no al marcado HTML5.
+
+## Universal Code en la vista previa
+
+Tras restaurar el Universal Code oficial, `embed.js` sí se añade al documento y `window.DISQUS` existe, pero `#disqus_thread` conserva solo un `span` oculto y no crea iframes durante la ventana de validación. La solicitud del script aparece con estado de red del navegador `0`, aunque el endpoint HTTP responde `200 OK` desde el entorno de terminal. El problema queda aislado a la ejecución/carga cross-origin de Disqus en el navegador de validación; la estructura HTML5, la configuración canónica y el código Universal Code ya están presentes.
+
+## Resultado tras convertir el tema a sRGB
+
+Las variables globales `--background`, `--foreground`, `--primary`, `--card`, `--border` y `--muted-foreground` ahora se exponen como valores hex. La vista previa ya no reporta `parseColor` con OKLCH. Universal Code carga `embed.js`, pero el navegador de validación aún no monta un iframe y, después de 15 segundos, muestra el fallback semántico con enlace al foro. Esto confirma que el error de colores fue corregido; el bloqueo restante corresponde a la carga cross-origin del recurso de Disqus en este entorno.
+
+## Bloqueo restante después del fallback sRGB
+
+La ejecución de `DISQUS.reset` ya no muestra el error `parseColor` cuando las variables del documento son hex. Sin embargo, tras el timeout el script `https://brayantheclips2025.disqus.com/embed.js` permanece en el DOM, `window.DISQUS` vuelve a quedar indefinido, `#disqus_thread` queda vacío y se muestra el fallback. Las cabeceras públicas del sitio solo incluyen `X-Content-Type-Options: nosniff`; no hay CSP, X-Frame-Options ni Permissions-Policy que bloqueen el recurso. El bloqueo restante es externo al marcado HTML5 y se observa como una carga cross-origin incompleta del script en el navegador de validación.
+
+## Universal Code funcionando en la vista previa
+
+Después de convertir el tema global a sRGB y alinear `createDisqusConfig` con el contrato oficial, la vista previa muestra `window.DISQUS` como objeto, `DISQUS.reset` como función y `#disqus_thread iframe` con un iframe real de Disqus (`height: 631px`). La solicitud del embed contiene el foro `brayantheclips2025`, el identificador `brayantheclips2025-home` y la URL canónica publicada. Ya no aparece `parseColor` ni el fallback de error.

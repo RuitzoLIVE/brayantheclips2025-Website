@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  DISQUS_EMBED_SCRIPT_ID,
   DISQUS_PAGE_URL,
   DISQUS_SHORTNAME,
-  getDisqusIframeUrl,
+  createDisqusConfig,
+  getDisqusEmbedUrl,
 } from "@shared/disqus";
 
 interface DisqusCommentsProps {
@@ -13,8 +15,15 @@ interface DisqusCommentsProps {
 
 type DisqusStatus = "loading" | "ready" | "error";
 
+type DisqusRuntime = typeof window & {
+  disqus_config?: () => void;
+  DISQUS?: {
+    reset: (options: { reload: boolean; config: () => void }) => void;
+  };
+};
+
 /**
- * Renderiza el foro de Disqus con HTML5 semántico mediante un iframe directo.
+ * Ejecuta el Universal Code oficial de Disqus dentro de un bloque HTML5 semántico.
  * El shortname identifica el foro y no es una credencial secreta.
  */
 export function DisqusComments({
@@ -23,21 +32,96 @@ export function DisqusComments({
   url = DISQUS_PAGE_URL,
 }: DisqusCommentsProps) {
   const [status, setStatus] = useState<DisqusStatus>("loading");
-  const iframeUrl = useMemo(
-    () => getDisqusIframeUrl({ identifier, title, url, shortname: DISQUS_SHORTNAME }),
-    [identifier, title, url],
-  );
 
   useEffect(() => {
-    setStatus("loading");
-    const timeoutId = window.setTimeout(() => {
-      setStatus((currentStatus) =>
-        currentStatus === "ready" ? currentStatus : "error",
-      );
-    }, 12000);
+    const thread = document.getElementById("disqus_thread");
+    if (!thread) return;
 
-    return () => window.clearTimeout(timeoutId);
-  }, [iframeUrl]);
+    const runtime = window as DisqusRuntime;
+    const disqusConfig = createDisqusConfig({ identifier, title, url });
+    runtime.disqus_config = disqusConfig;
+    thread.innerHTML = "";
+    setStatus("loading");
+
+    let verificationTimeoutId: number | undefined;
+    let verificationIntervalId: number | undefined;
+    let resetRequested = false;
+
+    const clearVerification = () => {
+      if (verificationTimeoutId !== undefined) {
+        window.clearTimeout(verificationTimeoutId);
+      }
+      if (verificationIntervalId !== undefined) {
+        window.clearInterval(verificationIntervalId);
+      }
+    };
+
+    const requestDisqusReset = () => {
+      if (resetRequested || !runtime.DISQUS) return;
+      resetRequested = true;
+      try {
+        runtime.DISQUS.reset({ reload: true, config: disqusConfig });
+      } catch {
+        resetRequested = false;
+      }
+    };
+
+    const verifyWidget = () => {
+      requestDisqusReset();
+      const hasRenderedWidget = Boolean(
+        thread.querySelector("iframe, .disqus-post, .disqus-comment-count"),
+      );
+      if (hasRenderedWidget) {
+        clearVerification();
+        setStatus("ready");
+      }
+      return hasRenderedWidget;
+    };
+
+    const startVerification = () => {
+      clearVerification();
+      if (verifyWidget()) return;
+
+      verificationIntervalId = window.setInterval(verifyWidget, 250);
+      verificationTimeoutId = window.setTimeout(() => {
+        if (!verifyWidget()) {
+          clearVerification();
+          setStatus("error");
+        }
+      }, 15000);
+    };
+
+    const existingScript = document.getElementById(DISQUS_EMBED_SCRIPT_ID);
+    if (existingScript && runtime.DISQUS) {
+      requestDisqusReset();
+      startVerification();
+      return () => {
+        clearVerification();
+        delete runtime.disqus_config;
+      };
+    }
+
+    existingScript?.remove();
+
+    const script = document.createElement("script");
+    script.id = DISQUS_EMBED_SCRIPT_ID;
+    script.src = getDisqusEmbedUrl(DISQUS_SHORTNAME);
+    script.async = true;
+    script.setAttribute("data-timestamp", String(Date.now()));
+    script.onload = startVerification;
+    script.onerror = () => {
+      clearVerification();
+      setStatus("error");
+    };
+    document.body.appendChild(script);
+    startVerification();
+
+    return () => {
+      clearVerification();
+      script.remove();
+      delete runtime.disqus_config;
+    };
+  }, [identifier, title, url]);
 
   return (
     <section
@@ -75,15 +159,7 @@ export function DisqusComments({
             </p>
           )}
 
-          <iframe
-            title="Comentarios de Disqus"
-            src={iframeUrl}
-            className="block h-[520px] w-full border-0 bg-white"
-            loading="eager"
-            referrerPolicy="no-referrer-when-downgrade"
-            onLoad={() => setStatus("ready")}
-            onError={() => setStatus("error")}
-          />
+          <div id="disqus_thread" className="min-h-[520px] w-full" />
         </div>
 
         {status === "error" && (
@@ -92,22 +168,23 @@ export function DisqusComments({
             role="alert"
           >
             <p>
-              El navegador no terminó de cargar el panel de comentarios incrustado.
-              Puedes abrirlo directamente en Disqus:
+              Disqus no terminó de cargar el panel de comentarios. Comprueba que el foro
+              <strong className="mx-1 text-foreground">{DISQUS_SHORTNAME}</strong>
+              esté activo y que este dominio esté autorizado en Trusted Domains.
             </p>
             <a
               className="mt-3 inline-flex font-semibold text-primary underline underline-offset-4"
-              href={iframeUrl}
+              href={`https://${DISQUS_SHORTNAME}.disqus.com/`}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Abrir comentarios de {DISQUS_SHORTNAME}
+              Abrir el foro en Disqus
             </a>
           </aside>
         )}
 
         <footer className="mt-4 text-xs text-muted-foreground">
-          Comentarios administrados por Disqus. Se usa la URL canónica publicada para conservar el hilo.
+          Comentarios administrados por Disqus. Universal Code usa la URL canónica publicada para conservar el hilo.
         </footer>
 
         <noscript>

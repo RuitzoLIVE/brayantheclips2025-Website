@@ -51,6 +51,6 @@ describe("Disqus configuration", () => {
       title: "Los mejores clips de Brayan 2025",
       url: DISQUS_PAGE_URL,
     });
-    expect(context.forum).toBe(DISQUS_SHORTNAME);
+    expect(context).not.toHaveProperty("forum");
   });
 });
