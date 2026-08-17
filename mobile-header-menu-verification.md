@@ -7,3 +7,5 @@ La inspección DOM posterior quedó sin documento disponible, por lo que no devo
 Las dos capturas móviles tomadas inmediatamente después del checkpoint `15e4782e` todavía muestran los controles múltiples, por lo que el dominio público continúa sirviendo el artefacto anterior. Se requiere forzar un artefacto actualizado y volver a validar la vista móvil; no se considera completada la publicación hasta ver el botón único `Menú`.
 
 Después del checkpoint forzado `18e9c3bf`, la consulta pública del HTML aún responde con `application-version: header-source-buttons-2026-08-17`, incluso tras esperar la propagación. Se requiere un segundo forzado de artefacto antes de comprobar el breakpoint móvil.
+
+La segunda publicación propagó el código del menú móvil. La emulación real confirmó `window.innerWidth: 391`, botón **Menú** visible y cápsulas de escritorio ocultas. Al abrirlo, `aria-expanded` cambia a `true` y se muestran 8 controles: Buscar, Redes Sociales y cuatro fuentes individuales, junto con sus elementos de interfaz. Las capturas verifican que los controles usan la paleta del sitio y el contenido principal permanece intacto.
