@@ -22,4 +22,4 @@
 # Reversión de Comentarios Nativos a Disqus
 - [x] Restaurar DisqusComments en `client/src/pages/Home.tsx` conservando el diseño y el resto de funcionalidades.
 - [x] Validar que las pruebas de Disqus pasen correctamente y que la compilación y TypeScript no tengan errores.
-- [ ] Publicar la versión restaurada con Disqus y sincronizar con GitHub.
+- [x] Publicar la versión restaurada con Disqus y sincronizar con GitHub (commit `55d9249`).
