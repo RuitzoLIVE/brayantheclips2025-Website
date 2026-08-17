@@ -57,5 +57,5 @@
 # Ajuste de controles del encabezado
 - [x] Renombrar el botón Enlaces como Redes Sociales y retirar el botón duplicado de Redes Sociales.
 - [x] Añadir únicamente botones compactos individuales tipo cápsula, enlazados a sus respectivas fuentes.
-- [ ] Validar y publicar el cambio sin alterar clips, contenidos, comentarios, búsqueda, modo oscuro ni footer.
-- [ ] Forzar un nuevo artefacto de producción para propagar los botones individuales del encabezado.
+- [x] Validar y publicar el cambio sin alterar clips, contenidos, comentarios, búsqueda, modo oscuro ni footer.
+- [x] Forzar un nuevo artefacto de producción para propagar los botones individuales del encabezado.
