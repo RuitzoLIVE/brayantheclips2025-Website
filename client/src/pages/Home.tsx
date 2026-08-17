@@ -3,17 +3,19 @@ import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { clips } from "@/lib/clipsData";
 import { Button } from "@/components/ui/button";
-import { Twitch, Link as LinkIcon, Search, Instagram, Youtube } from "lucide-react";
+import { Twitch, Link as LinkIcon, Search, Instagram, Youtube, Menu, X } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_SOCIAL_SOURCES } from "@/lib/headerSocialSources";
+import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 
 export default function Home() {
   const { user } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const filteredClips = useMemo(() => {
     if (!selectedCategory) return clips;
@@ -26,8 +28,8 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container py-6">
-          <div className="flex items-center justify-between">
+        <div className="container py-4 md:py-6">
+          <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <Twitch className="w-6 h-6 text-white" />
@@ -39,18 +41,18 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">Clips Gallery</p>
               </div>
             </div>
-            <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-2">
+            <div className="hidden items-center justify-end gap-2 md:flex">
               <ThemeToggle />
-              <Link href="/buscar">
-                <Button variant="outline" className="gap-2">
+              <Link href={HEADER_INTERNAL_LINKS[0].href}>
+                <Button variant="outline" className="gap-2 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20">
                   <Search className="w-4 h-4" />
-                  Buscar
+                  {HEADER_INTERNAL_LINKS[0].label}
                 </Button>
               </Link>
-              <Link href="/enlaces">
-                <Button variant="outline" className="gap-2">
+              <Link href={HEADER_INTERNAL_LINKS[1].href}>
+                <Button variant="outline" className="gap-2 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20">
                   <LinkIcon className="w-4 h-4" />
-                  Redes Sociales
+                  {HEADER_INTERNAL_LINKS[1].label}
                 </Button>
               </Link>
               {HEADER_SOCIAL_SOURCES.map((source) => {
@@ -65,8 +67,8 @@ export default function Home() {
                     aria-label={`Abrir ${source.label}`}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                       source.highlighted
-                        ? "bg-[#fb6f9b] text-[#1e1720] hover:bg-[#f85d8e]"
-                        : "bg-[#3d3842] text-[#ece7f0] hover:bg-[#514a57]"
+                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                     }`}
                   >
                     <SourceIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -75,7 +77,64 @@ export default function Home() {
                 );
               })}
             </div>
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-header-menu"
+                className="gap-2 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
+              >
+                {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                {MOBILE_MENU_LABEL}
+              </Button>
+            </div>
           </div>
+          {isMobileMenuOpen && (
+            <nav
+              id="mobile-header-menu"
+              aria-label="Menú principal"
+              className="mt-4 grid gap-2 rounded-2xl bg-card/95 p-3 shadow-sm ring-1 ring-border/40 md:hidden"
+            >
+              {HEADER_INTERNAL_LINKS.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full justify-start gap-2 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
+                  >
+                    {link.label === "Buscar" ? <Search className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}
+                    {link.label}
+                  </Button>
+                </Link>
+              ))}
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {HEADER_SOCIAL_SOURCES.map((source) => {
+                  const SourceIcon = source.platform === "youtube" ? Youtube : Instagram;
+
+                  return (
+                    <a
+                      key={source.label}
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abrir ${source.label}`}
+                      className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                        source.highlighted
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                          : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                      }`}
+                    >
+                      <SourceIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {source.label}
+                    </a>
+                  );
+                })}
+              </div>
+            </nav>
+          )}
         </div>
       </header>
 

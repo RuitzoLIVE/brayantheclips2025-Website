@@ -59,3 +59,8 @@
 - [x] Añadir únicamente botones compactos individuales tipo cápsula, enlazados a sus respectivas fuentes.
 - [x] Validar y publicar el cambio sin alterar clips, contenidos, comentarios, búsqueda, modo oscuro ni footer.
 - [x] Forzar un nuevo artefacto de producción para propagar los botones individuales del encabezado.
+
+# Encabezado móvil y colores de marca
+- [x] Sustituir los controles múltiples del encabezado móvil por un único botón de menú accesible.
+- [x] Mantener los botones de escritorio y cambiar sus colores para usar la paleta existente del sitio.
+- [ ] Validar el comportamiento en móvil y escritorio y publicar sin alterar el resto de la página.
