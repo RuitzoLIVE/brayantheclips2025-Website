@@ -65,3 +65,10 @@
 - [x] Mantener los botones de escritorio y cambiar sus colores para usar la paleta existente del sitio.
 - [x] Validar el comportamiento en móvil y escritorio y publicar sin alterar el resto de la página.
 - [x] Forzar un nuevo artefacto de producción para propagar el botón Menú en móvil.
+
+# Renombre y avisos de disponibilidad
+- [x] Renombrar la identidad visible y el título principal del sitio como BrayantheClips, retirando 2025.
+- [x] Crear un cartel rojo intenso con el aviso de baneo temporal de Twitch proporcionado.
+- [x] Crear un cartel verde con el aviso de streams en Kick proporcionado.
+- [ ] Validar contenido, contraste, responsive y publicación sin alterar las demás secciones.
+- [x] Ajustar la copia del aviso de Twitch para que coincida exactamente con el texto proporcionado.

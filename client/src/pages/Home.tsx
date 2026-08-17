@@ -3,7 +3,7 @@ import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { clips } from "@/lib/clipsData";
 import { Button } from "@/components/ui/button";
-import { Twitch, Link as LinkIcon, Search, Instagram, Youtube, Menu, X } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Instagram, Youtube, Menu, X } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -11,6 +11,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_SOCIAL_SOURCES } from "@/lib/headerSocialSources";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
+import { KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 
 export default function Home() {
   const { user } = useAuth();
@@ -36,9 +37,9 @@ export default function Home() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: "Poppins, sans-serif" }}>
-                  brayanthecrack
+                  BrayantheClips
                 </h1>
-                <p className="text-xs text-muted-foreground">Clips Gallery</p>
+                <p className="text-xs text-muted-foreground">Clips destacados</p>
               </div>
             </div>
             <div className="hidden items-center justify-end gap-2 md:flex">
@@ -142,7 +143,7 @@ export default function Home() {
       <section className="container py-12 md:py-16">
         <div className="max-w-2xl">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4" style={{ fontFamily: "Poppins, sans-serif" }}>
-            Los mejores clips de Brayan 2025
+            Los mejores clips de Brayan
           </h2>
           <p className="text-lg text-muted-foreground mb-6">
             Descubre los momentos más graciosos, absurdos y memorables del canal de brayanthecrack. Reacciones exageradas, jugadas épicas y interacciones con la comunidad que te harán reír.
@@ -161,6 +162,29 @@ export default function Home() {
               <p className="text-2xl font-bold text-primary">{clips[0].views}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="container pb-8" aria-label="Avisos de disponibilidad">
+        <div className="grid gap-4">
+          <article role="alert" className="rounded-2xl bg-red-600 px-5 py-5 text-red-50 shadow-lg shadow-red-950/20 md:px-6">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
+              <div>
+                <h3 className="font-bold">Aviso sobre Twitch</h3>
+                <p className="mt-1 text-sm leading-6 text-red-50/95 md:text-base">{TWITCH_BAN_NOTICE}</p>
+              </div>
+            </div>
+          </article>
+          <article className="rounded-2xl bg-emerald-600 px-5 py-5 text-emerald-50 shadow-lg shadow-emerald-950/20 md:px-6">
+            <div className="flex items-start gap-3">
+              <BadgeCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
+              <div>
+                <h3 className="font-bold">Streams alternativos</h3>
+                <p className="mt-1 text-sm leading-6 text-emerald-50/95 md:text-base">{KICK_STREAM_NOTICE}</p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -228,7 +252,7 @@ export default function Home() {
 
       <DisqusComments
         identifier="brayantheclips2025-home"
-        title="Los mejores clips de Brayan 2025"
+        title="BrayantheClips"
       />
 
       {/* Footer */}
