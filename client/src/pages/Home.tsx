@@ -11,7 +11,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_SOCIAL_SOURCES } from "@/lib/headerSocialSources";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
-import { KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
+import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 
 export default function Home() {
   const { user } = useAuth();
@@ -167,21 +167,21 @@ export default function Home() {
 
       <section className="container pb-8" aria-label="Avisos de disponibilidad">
         <div className="grid gap-4">
-          <article role="alert" className="rounded-2xl bg-red-600 px-5 py-5 text-red-50 shadow-lg shadow-red-950/20 md:px-6">
+          <article role="alert" className={AVAILABILITY_NOTICE_STYLES.twitch}>
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
               <div>
                 <h3 className="font-bold">Aviso sobre Twitch</h3>
-                <p className="mt-1 text-sm leading-6 text-red-50/95 md:text-base">{TWITCH_BAN_NOTICE}</p>
+                <p className="mt-1 text-sm leading-6 text-white md:text-base">{TWITCH_BAN_NOTICE}</p>
               </div>
             </div>
           </article>
-          <article className="rounded-2xl bg-emerald-600 px-5 py-5 text-emerald-50 shadow-lg shadow-emerald-950/20 md:px-6">
+          <article className={AVAILABILITY_NOTICE_STYLES.kick}>
             <div className="flex items-start gap-3">
               <BadgeCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
               <div>
                 <h3 className="font-bold">Streams alternativos</h3>
-                <p className="mt-1 text-sm leading-6 text-emerald-50/95 md:text-base">{KICK_STREAM_NOTICE}</p>
+                <p className="mt-1 text-sm leading-6 text-white md:text-base">{KICK_STREAM_NOTICE}</p>
               </div>
             </div>
           </article>

@@ -70,5 +70,7 @@
 - [x] Renombrar la identidad visible y el título principal del sitio como BrayantheClips, retirando 2025.
 - [x] Crear un cartel rojo intenso con el aviso de baneo temporal de Twitch proporcionado.
 - [x] Crear un cartel verde con el aviso de streams en Kick proporcionado.
-- [ ] Validar contenido, contraste, responsive y publicación sin alterar las demás secciones.
+- [x] Validar contenido, contraste, responsive y publicación sin alterar las demás secciones.
 - [x] Ajustar la copia del aviso de Twitch para que coincida exactamente con el texto proporcionado.
+- [ ] Verificar explícitamente en móvil y escritorio que los avisos y el encabezado conservan un layout correcto tras la republicación.
+- [ ] Validar de forma comprobable el contraste y la legibilidad de los avisos en ambos temas antes de cerrar la entrega.
