@@ -11,3 +11,15 @@ La verificación pública posterior al artefacto `c019fd6d` confirmó en `https:
 En tema claro, la captura pública mostró ambos avisos completos, con texto blanco claramente distinguible sobre los fondos rojo y verde. La misma revisión confirmó que el encabezado y las tarjetas de tendencias conservaron su composición de escritorio.
 
 La captura local a 391 px confirmó un único botón «Menú», el título sin «2025» y ambos avisos completos sin desbordamientos. Como el cálculo público inicial obtuvo 4.36:1 para rojo y 3.47:1 para verde, se reforzaron únicamente los fondos a `red-700` y `emerald-700` y se normalizó el texto a blanco. Se añadió una prueba unitaria de estas clases; Vitest pasa con 24 pruebas. La inspección DOM local posterior no mantuvo un documento activo, por lo que la medición numérica final se repetirá en producción.
+
+Después del artefacto `75a97da3`, el dominio principal seguía entregando temporalmente el `application-version` previo y sus recursos antiguos. El segundo dominio, `https://brayclips-7fexstkv.manus.space/`, ya mostró visualmente los avisos de fondos rojo y verde más profundos junto con la identidad BrayantheClips; la siguiente comprobación medirá allí el contraste publicado.
+
+En el segundo dominio publicado, los avisos reforzados midieron **6.42:1** para Twitch (`#c10007` con blanco) y **5.36:1** para Kick (`#007a55` con blanco), por encima del umbral AA de 4.5:1. La comprobación devolvió el mismo resultado tanto en tema claro como en tema oscuro. La vista de escritorio preservó el encabezado, el título y el espaciado de los avisos.
+
+La emulación publicada a **391 px** confirmó el encabezado de 391 px de ancho, un solo control «Menú» (88.5 px, entre 300.2 y 388.7 px) y los avisos dentro de márgenes de 16 px: Twitch con 359 × 164 px y Kick con 359 × 116 px. La captura en tema oscuro no mostró cortes ni desbordamientos.
+
+Una navegación posterior confirmó que el dominio principal `brayantheclips2025.manus.space` también ya sirve los estilos reforzados, con los mismos contrastes AA de **6.42:1** y **5.36:1** en tema claro. El metadato de versión visible aún conserva el valor previo, pero los recursos de estilo activos corresponden a los fondos y texto nuevos.
+
+En el dominio principal, el tema oscuro volvió a medir **6.42:1** para Twitch y **5.36:1** para Kick. Su emulación a 391 px reprodujo el diseño publicado sin desbordamientos: encabezado de 391 px, un único botón «Menú» de 88.5 px y avisos contenidos entre los márgenes de 16 px (359 × 164 px y 359 × 116 px, respectivamente).
+
+La verificación de escritorio del dominio principal a **1440 px** confirmó un encabezado de ancho completo, los controles de escritorio visibles y dos avisos alineados a 112 px de ambos bordes (1216 × 92 px cada uno). La captura en tema oscuro confirmó que el título, los avisos y la sección Tendencias mantienen su composición sin solapamientos.

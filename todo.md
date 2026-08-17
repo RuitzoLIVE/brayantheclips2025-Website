@@ -72,5 +72,8 @@
 - [x] Crear un cartel verde con el aviso de streams en Kick proporcionado.
 - [x] Validar contenido, contraste, responsive y publicación sin alterar las demás secciones.
 - [x] Ajustar la copia del aviso de Twitch para que coincida exactamente con el texto proporcionado.
-- [ ] Verificar explícitamente en móvil y escritorio que los avisos y el encabezado conservan un layout correcto tras la republicación.
-- [ ] Validar de forma comprobable el contraste y la legibilidad de los avisos en ambos temas antes de cerrar la entrega.
+- [x] Verificar explícitamente en móvil y escritorio que los avisos y el encabezado conservan un layout correcto tras la republicación.
+- [x] Validar de forma comprobable el contraste y la legibilidad de los avisos en ambos temas antes de cerrar la entrega.
+- [x] Confirmar en brayantheclips2025.manus.space el layout del encabezado y ambos avisos en escritorio y móvil después de la propagación final.
+- [x] Repetir en brayantheclips2025.manus.space la medición de contraste en temas claro y oscuro y confirmar al menos 4.5:1.
+- [x] Verificar explícitamente en escritorio de brayantheclips2025.manus.space el layout del encabezado y de ambos avisos tras la propagación final.
