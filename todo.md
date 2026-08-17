@@ -14,6 +14,5 @@
 - [x] Conectar YouTubeHub a métricas reales mediante el router `youtube.channels` y la clave `YOUTUBE_DATA_API_KEY`.
 - [x] Validar la integración real de YouTube con pruebas de credencial y router.
 - [x] Ejecutar build completo y publicar el artefacto de métricas reales de YouTube.
-
-- [ ] Publicar un nuevo checkpoint con la integración real de `youtube.channels`.
-- [ ] Confirmar en producción que `/youtube` muestra métricas reales de `@RuitzoLIVE` y `@RuitClips` sin exponer la clave.
+- [x] Publicar un nuevo checkpoint con la integración real de `youtube.channels`.
+- [x] Confirmar en producción que `/youtube` muestra métricas reales de `@RuitzoLIVE` y `@RuitClips` sin exponer la clave.
