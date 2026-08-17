@@ -33,7 +33,7 @@
 - [x] Repetir la verificación DOM pública hasta confirmar `border-border/20` en el widget.
 
 # Corrección de contraste en modo claro
-- [ ] Mejorar únicamente el color de las letras del widget de Disqus en modo claro para que sean legibles.
-- [ ] Validar modo claro, modo oscuro, pruebas y publicación sin alterar los bordes mínimos ni otras secciones.
-- [ ] Forzar un nuevo artefacto de producción para propagar el color `#404040` del widget en modo claro.
-- [ ] Confirmar en producción el color legible en modo claro y conservar la verificación del modo oscuro.
+- [x] Mejorar únicamente el color de las letras del widget de Disqus en modo claro para que sean legibles.
+- [x] Validar modo claro, modo oscuro, pruebas y publicación sin alterar los bordes mínimos ni otras secciones.
+- [x] Forzar un nuevo artefacto de producción para propagar el color `#404040` del widget en modo claro.
+- [x] Confirmar en producción el color legible en modo claro y conservar la verificación del modo oscuro.
