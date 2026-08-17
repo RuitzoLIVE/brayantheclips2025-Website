@@ -23,3 +23,9 @@
 - [x] Restaurar DisqusComments en `client/src/pages/Home.tsx` conservando el diseño y el resto de funcionalidades.
 - [x] Validar que las pruebas de Disqus pasen correctamente y que la compilación y TypeScript no tengan errores.
 - [x] Publicar la versión restaurada con Disqus y sincronizar con GitHub (commit `55d9249`).
+
+# Ajuste visual del widget de Disqus
+- [x] Reducir al mínimo los bordes visibles del contenedor del widget de Disqus sin alterar otras secciones.
+- [x] Validar la compilación y publicar únicamente este ajuste visual.
+- [ ] Guardar un checkpoint para publicar el ajuste visual de bordes mínimos del widget de Disqus.
+- [ ] Verificar en el dominio publicado que los bordes del widget se redujeron sin alterar otras secciones.

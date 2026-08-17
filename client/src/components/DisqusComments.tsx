@@ -129,7 +129,7 @@ export function DisqusComments({
       className="container pb-16"
       aria-labelledby="comments-heading"
     >
-      <article className="disqus-compatible-colors rounded-xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <article className="disqus-compatible-colors rounded-xl border border-border/20 bg-card p-6 shadow-sm md:p-8">
         <header className="mb-6">
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             Comunidad
@@ -144,14 +144,14 @@ export function DisqusComments({
 
         <div
           id="disqus-frame-container"
-          className="relative overflow-hidden rounded-lg border border-border bg-background"
+          className="relative overflow-hidden rounded-lg border border-border/20 bg-background"
           role="region"
           aria-label="Comentarios de Disqus"
           aria-busy={status === "loading"}
         >
           {status === "loading" && (
             <p
-              className="absolute inset-x-0 top-0 z-10 border-b border-border bg-background/95 p-4 text-center text-sm text-muted-foreground"
+              className="absolute inset-x-0 top-0 z-10 border-b border-border/20 bg-background/95 p-4 text-center text-sm text-muted-foreground"
               role="status"
               aria-live="polite"
             >
@@ -164,7 +164,7 @@ export function DisqusComments({
 
         {status === "error" && (
           <aside
-            className="mt-4 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
+            className="mt-4 rounded-lg border border-dashed border-border/20 p-6 text-center text-sm text-muted-foreground"
             role="alert"
           >
             <p>
