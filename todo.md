@@ -15,3 +15,4 @@
 - [x] Añadir un fallback de colores RGB/hex para evitar que Disqus falle al analizar variables OKLCH.
 - [x] Añadir cache-busting controlado al script embed.js de Disqus para evitar reutilizar una carga fallida en el navegador (obsoleto: embed.js fue retirado).
 - [x] Reemplazar la carga dinámica de Disqus por un iframe directo conservando el shortname técnico del foro.
+- [ ] Diagnosticar el iframe de Disqus en producción y reestructurar la sección Comunidad con HTML5 semántico.

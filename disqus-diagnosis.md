@@ -73,3 +73,11 @@ En la vista previa, la integración ya no añade `embed.js`. El DOM contiene un 
 `https://disqus.com/embed/comments/?base=default&f=brayantheclips2025&t_u=https%3A%2F%2Fbrayantheclips2025.manus.space%2F&t_d=Los+mejores+clips+de+Brayan+2025&t_t=Los+mejores+clips+de+Brayan+2025&s_o=default&t_i=brayantheclips2025-home`
 
 El iframe usa `loading="lazy"`, tiene título accesible y no hay alertas de error. El shortname permanece solo como parámetro técnico `f`, tal como requiere Disqus para identificar el foro.
+
+## Evidencia del fallo del iframe publicado
+
+En producción, el iframe se encuentra visible y tiene 1,405 px de ancho por 460 px de alto, pero permanece en blanco. Su entrada de red hacia `https://disqus.com/embed/comments/` termina con `responseStatus: 0` después de aproximadamente 3 segundos. El endpoint sí responde mediante HTTP con `200 OK`, `Content-Type: text/html`, contiene referencias al foro y entrega una política CSP propia de Disqus. Por lo tanto, el problema no es la URL canónica ni la sintaxis HTML básica: el navegador/sandbox bloquea o no completa la navegación del documento cross-origin, y el uso de `loading="lazy"` retrasa innecesariamente la solicitud porque la sección está muy abajo.
+
+## Reestructuración HTML5
+
+La vista previa ahora usa `section#community`, `article`, `header`, `div[role="region"]`, `iframe loading="eager"`, `aside[role="alert"]`, `footer` y `noscript`. No se carga `embed.js`, no hay alertas iniciales y el iframe tiene 520 px de alto. Aun así, la entrada de red del endpoint cross-origin de Disqus finaliza con `responseStatus: 0` en el navegador de validación, mientras que el mismo endpoint responde `200 OK` con curl. La reestructuración elimina el retraso de `loading="lazy"`; cualquier blanco restante pertenece a la navegación cross-origin o al entorno del navegador, no al marcado HTML5.
