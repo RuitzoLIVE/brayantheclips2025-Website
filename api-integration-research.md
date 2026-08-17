@@ -1,0 +1,49 @@
+# Investigación inicial de APIs oficiales
+
+## YouTube Data API v3
+
+La referencia oficial de [Channels](https://developers.google.com/youtube/v3/docs/channels) indica que el recurso de canal expone `snippet`, `contentDetails` y `statistics`. En estadísticas están `viewCount`, `subscriberCount`, `hiddenSubscriberCount` y `videoCount`; el número de suscriptores puede estar redondeado a tres cifras significativas. El método `channels.list` permite obtener canales por identificador y debe consumirse desde el servidor para no exponer credenciales.
+
+La API oficial se documenta en [YouTube Data API Reference](https://developers.google.com/youtube/v3/docs). Para la página de canales se necesitará una clave de Google/YouTube y los identificadores reales de `RuitzoLIVE` y `RuitClips`, o resolverlos previamente a partir de sus handles.
+
+## Meta Instagram Graph API
+
+La documentación oficial de [Instagram Platform](https://developers.facebook.com/documentation/instagram-platform) y la referencia de [Instagram Media Insights](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights) son las fuentes previstas para métricas de publicaciones y reels. La página de Media Insights devolvió temporalmente un error de disponibilidad al abrirla desde el navegador, por lo que no se asumirá ningún campo adicional sin validar la versión vigente de la documentación.
+
+La integración de Instagram requerirá una cuenta profesional de Instagram (Business o Creator), un recurso de Meta/Facebook correctamente vinculado y un token con permisos suficientes. La API no debe tratarse como una fuente pública universal para cualquier cuenta personal; si las cuentas no cumplen esos requisitos, la página debe mostrar un estado seguro de métricas no disponibles, no datos simulados.
+
+## Arquitectura propuesta
+
+La navegación tendrá un botón principal `Redes Sociales` con subbotones internos para `/youtube` y `/instagram`. La página `/` conservará exclusivamente clips de Twitch, avisos, tendencias, búsqueda, Disqus y funciones actuales. Las páginas nuevas mostrarán sus canales respectivos, enlaces oficiales, tarjetas de contenido y un panel de métricas que consuma procedimientos tRPC del servidor con estados de carga, error, último refresco y fallback vacío.
+
+Para métricas casi en tiempo real se propone lectura bajo demanda y refresco controlado desde el servidor, no polling de minuto a minuto desde el navegador. La disponibilidad de métricas depende de que el usuario proporcione las credenciales oficiales y permisos de cada proveedor.
+
+## Referencias
+
+[1]: https://developers.google.com/youtube/v3/docs/channels "Channels | YouTube Data API"
+[2]: https://developers.google.com/youtube/v3/docs "API Reference | YouTube Data API"
+[3]: https://developers.facebook.com/documentation/instagram-platform "Instagram Platform | Meta for Developers"
+[4]: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights "Instagram Media Insights | Meta for Developers"
+
+Este documento es una nota de diseño interna y deberá reescribirse como documentación final cuando se confirme la arquitectura y se hayan validado las credenciales.
+
+## Decisiones pendientes
+
+1. Confirmar si la prioridad es solo lectura bajo demanda o refresco periódico automático.
+2. Confirmar que las cuentas de Instagram son profesionales y que el usuario puede proporcionar un token de Meta con los permisos correspondientes.
+3. Confirmar la clave de Google/YouTube y los identificadores de los canales, o autorizar la resolución por handle.
+4. Definir si se publican métricas agregadas de canal y contenido, o también insights detallados por reel/video.
+5. La frase «Manus 1.6» no se interpreta como una API externa ni se aplicará como cambio de modelo sin confirmación explícita; se continuará dentro del proyecto actual.
+
+Última actualización: 2026-08-17.
+
+Autor: Manus AI.
+
+## References
+
+[1]: https://developers.google.com/youtube/v3/docs/channels "Channels | YouTube Data API"
+[2]: https://developers.google.com/youtube/v3/docs "API Reference | YouTube Data API"
+[3]: https://developers.facebook.com/documentation/instagram-platform "Instagram Platform | Meta for Developers"
+[4]: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights "Instagram Media Insights | Meta for Developers"
+
+Este documento permanece como borrador de trabajo hasta que se confirmen credenciales y alcance.

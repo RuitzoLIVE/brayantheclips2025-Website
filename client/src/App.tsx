@@ -1,4 +1,3 @@
-import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
@@ -8,13 +7,17 @@ import Home from "./pages/Home";
 import SocialMedia from "./pages/SocialMedia";
 import Links from "./pages/Links";
 import SearchPage from "./pages/SearchPage";
+import YouTubeHub from "./pages/YouTubeHub";
+import InstagramHub from "./pages/InstagramHub";
+import { Toaster } from "@/components/ui/sonner";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/redes-sociales"} component={SocialMedia} />
+      <Route path={"/youtube"} component={YouTubeHub} />
+      <Route path={"/instagram"} component={InstagramHub} />
       <Route path={"/enlaces"} component={Links} />
       <Route path={"/buscar"} component={SearchPage} />
       <Route path={"/404"} component={NotFound} />
@@ -23,11 +26,6 @@ function Router() {
     </Switch>
   );
 }
-
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
   return (
