@@ -1,12 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { TwitchClip } from "@/lib/socialMediaData";
 import { ExternalLink, Eye, Clock, Twitch } from "lucide-react";
+import { useLazyLoad } from "@/hooks/useLazyLoad";
+import { getTwitchClipEmbedUrl } from "@/lib/twitchEmbed";
 
 interface TwitchClipCardProps {
   clip: TwitchClip;
 }
 
 export function TwitchClipCard({ clip }: TwitchClipCardProps) {
+  const previewLazyLoad = useLazyLoad<HTMLIFrameElement>();
+  const twitchPreviewUrl = getTwitchClipEmbedUrl(
+    clip.url,
+    typeof window === "undefined" ? "brayantheclips2025.manus.space" : window.location.hostname,
+  );
+
   return (
     <div className="group relative overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50">
       {/* Twitch Badge */}
@@ -16,6 +24,29 @@ export function TwitchClipCard({ clip }: TwitchClipCardProps) {
           {clip.channel}
         </div>
       </div>
+
+      {clip.thumbnail ? (
+        <div className="relative h-40 w-full overflow-hidden bg-muted">
+          <img src={clip.thumbnail} alt={clip.title} className="h-full w-full object-cover" loading="lazy" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </div>
+      ) : twitchPreviewUrl ? (
+        <div className="relative h-40 w-full overflow-hidden bg-muted" aria-label={`Vista previa real del clip ${clip.title}`}>
+          <iframe
+            ref={previewLazyLoad.ref}
+            src={previewLazyLoad.isVisible ? twitchPreviewUrl : undefined}
+            title={`Vista previa de ${clip.title}`}
+            loading="lazy"
+            onLoad={previewLazyLoad.onLoad}
+            className={`pointer-events-none h-full w-full border-0 transition-opacity duration-300 ${
+              previewLazyLoad.isLoaded ? "opacity-100" : "opacity-0"
+            }`}
+            allow="autoplay; fullscreen"
+          />
+          {!previewLazyLoad.isLoaded && <div className="absolute inset-0 animate-pulse bg-muted" />}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </div>
+      ) : null}
 
       {/* Content */}
       <div className="p-5 space-y-4">

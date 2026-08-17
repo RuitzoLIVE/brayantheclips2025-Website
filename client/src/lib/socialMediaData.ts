@@ -169,51 +169,56 @@ export const twitchClips: TwitchClip[] = [
   {
     id: "1",
     title: "ChingaMadralDeAlertasNomamesBrayanAndasBienIdoCawn",
-    url: "https://www.twitch.tv/brayanthecrack/clip/ChingaMadralDeAlertasNomamesBrayanAndasBienIdoCawn",
+    url: "https://www.twitch.tv/brayanthecrack/clip/CaringShyMelonWOOP-Zjk3T05mTv4Z27Qb",
     channel: "@brayanthecrack",
     views: 128,
     date: "Last year",
     description: "Reacción exagerada del streamer",
-    duration: "0:30"
+    duration: "0:30",
+    clipId: "CaringShyMelonWOOP-Zjk3T05mTv4Z27Qb"
   },
   {
     id: "2",
     title: "QUE HICISTE QUÉ?",
-    url: "https://www.twitch.tv/brayanthecrack/clip/QUEHICISTEQU",
+    url: "https://www.twitch.tv/brayanthecrack/clip/CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb",
     channel: "@brayanthecrack",
     views: 105,
     date: "8 months ago",
     description: "Momento cómico del canal",
-    duration: "0:12"
+    duration: "0:12",
+    clipId: "CrispyWittyCarabeefOhMyDog-Y3jxLeDGrjIrNtgb"
   },
   {
     id: "3",
     title: "Cree que ha ganado XD",
-    url: "https://www.twitch.tv/brayanthecrack/clip/CreequehagagnadoXD",
+    url: "https://www.twitch.tv/brayanthecrack/clip/BrainyBumblingLampJKanStyle-yB6AT8ylyq56RQqg",
     channel: "@brayanthecrack",
     views: 66,
     date: "8 months ago",
     description: "Momento épico en ROBLOX",
-    duration: "0:39"
+    duration: "0:39",
+    clipId: "BrainyBumblingLampJKanStyle-yB6AT8ylyq56RQqg"
   },
   {
     id: "4",
     title: "youto?",
-    url: "https://www.twitch.tv/brayanthecrack/clip/youto",
+    url: "https://www.twitch.tv/brayanthecrack/clip/CrepuscularHandsomeAsparagusBrokeBack-VHOyXJnT0rPeVXGk",
     channel: "@brayanthecrack",
     views: 65,
     date: "Last year",
     description: "Momento absurdo",
-    duration: "0:30"
+    duration: "0:30",
+    clipId: "CrepuscularHandsomeAsparagusBrokeBack-VHOyXJnT0rPeVXGk"
   },
   {
     id: "5",
     title: "QUE QUE QUE???",
-    url: "https://www.twitch.tv/brayanthecrack/clip/QUEQUEQU",
+    url: "https://www.twitch.tv/brayanthecrack/clip/SillyGracefulTarsierPeanutButterJellyTime-oE_3n3X3Z3j3Z3j3",
     channel: "@brayanthecrack",
     views: 63,
     date: "7 months ago",
     description: "Reacción sorprendida",
-    duration: "0:30"
+    duration: "0:30",
+    clipId: "SillyGracefulTarsierPeanutButterJellyTime-oE_3n3X3Z3j3Z3j3"
   },
 ];

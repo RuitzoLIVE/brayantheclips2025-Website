@@ -2,13 +2,19 @@ import { Button } from "@/components/ui/button";
 import { Clip, categoryLabels } from "@/lib/clipsData";
 import { ExternalLink, Eye, Clock, User } from "lucide-react";
 import { useLazyLoad } from "@/hooks/useLazyLoad";
+import { getTwitchClipEmbedUrl } from "@/lib/twitchEmbed";
 
 interface ClipCardProps {
   clip: Clip;
 }
 
 export function ClipCard({ clip }: ClipCardProps) {
-  const { ref, isVisible, isLoaded, onLoad } = useLazyLoad();
+  const imageLazyLoad = useLazyLoad();
+  const previewLazyLoad = useLazyLoad<HTMLIFrameElement>();
+  const twitchPreviewUrl = getTwitchClipEmbedUrl(
+    clip.url,
+    typeof window === "undefined" ? "brayantheclips2025.manus.space" : window.location.hostname,
+  );
 
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
@@ -23,23 +29,41 @@ export function ClipCard({ clip }: ClipCardProps) {
   return (
     <div className="group relative overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50">
       {/* Thumbnail with Lazy Loading */}
-      {clip.thumbnail && (
+      {clip.thumbnail ? (
         <div className="relative w-full h-40 bg-muted overflow-hidden">
           <img
-            ref={ref}
-            src={isVisible ? clip.thumbnail : undefined}
+            ref={imageLazyLoad.ref}
+            src={imageLazyLoad.isVisible ? clip.thumbnail : undefined}
             alt={clip.title}
-            onLoad={onLoad}
+            onLoad={imageLazyLoad.onLoad}
             className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-300 ${
-              isLoaded ? "opacity-100" : "opacity-0"
+              imageLazyLoad.isLoaded ? "opacity-100" : "opacity-0"
             }`}
           />
-          {!isLoaded && (
+          {!imageLazyLoad.isLoaded && (
             <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted-foreground/10 animate-pulse" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         </div>
-      )}
+      ) : twitchPreviewUrl ? (
+        <div className="relative h-40 w-full overflow-hidden bg-muted" aria-label={`Vista previa real del clip ${clip.title}`}>
+          <iframe
+            ref={previewLazyLoad.ref}
+            src={previewLazyLoad.isVisible ? twitchPreviewUrl : undefined}
+            title={`Vista previa de ${clip.title}`}
+            loading="lazy"
+            onLoad={previewLazyLoad.onLoad}
+            className={`pointer-events-none h-full w-full border-0 transition-opacity duration-300 ${
+              previewLazyLoad.isLoaded ? "opacity-100" : "opacity-0"
+            }`}
+            allow="autoplay; fullscreen"
+          />
+          {!previewLazyLoad.isLoaded && (
+            <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted-foreground/10 animate-pulse" />
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </div>
+      ) : null}
 
       {/* Category Badge */}
       <div className="absolute top-3 right-3 z-10">

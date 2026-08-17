@@ -37,3 +37,8 @@
 - [x] Validar modo claro, modo oscuro, pruebas y publicación sin alterar los bordes mínimos ni otras secciones.
 - [x] Forzar un nuevo artefacto de producción para propagar el color `#404040` del widget en modo claro.
 - [x] Confirmar en producción el color legible en modo claro y conservar la verificación del modo oscuro.
+
+# Continuación de miniaturas
+- [ ] Inventariar las miniaturas actuales e identificar los clips que no muestran una imagen real.
+- [ ] Completar únicamente las miniaturas reales faltantes, conservando la carga diferida.
+- [ ] Verificar visualmente las miniaturas y publicar el ajuste sin modificar otras secciones.

@@ -9,9 +9,9 @@ interface UseLazyLoadOptions {
  * Hook personalizado para lazy loading de imágenes usando Intersection Observer
  * Mejora el rendimiento cargando imágenes solo cuando están cerca de ser visibles
  */
-export function useLazyLoad(options: UseLazyLoadOptions = {}) {
+export function useLazyLoad<T extends HTMLElement = HTMLImageElement>(options: UseLazyLoadOptions = {}) {
   const { threshold = 0.1, rootMargin = '50px' } = options;
-  const ref = useRef<HTMLImageElement>(null);
+  const ref = useRef<T>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
