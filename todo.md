@@ -18,3 +18,8 @@
 - [x] Diagnosticar el iframe de Disqus en producción y reestructurar la sección Comunidad con HTML5 semántico.
 - [x] Sustituir el iframe directo por Universal Code oficial de Disqus dentro del contenedor HTML5 semántico y validar que renderice el hilo.
 - [x] Convertir las variables CSS globales de tema a hex/sRGB para eliminar el error parseColor de Universal Code.
+
+# Reversión de Comentarios Nativos a Disqus
+- [x] Restaurar DisqusComments en `client/src/pages/Home.tsx` conservando el diseño y el resto de funcionalidades.
+- [x] Validar que las pruebas de Disqus pasen correctamente y que la compilación y TypeScript no tengan errores.
+- [ ] Publicar la versión restaurada con Disqus y sincronizar con GitHub.
