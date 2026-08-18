@@ -1,4 +1,3 @@
-import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -9,7 +8,9 @@ import Links from "./pages/Links";
 import SearchPage from "./pages/SearchPage";
 import YouTubeHub from "./pages/YouTubeHub";
 import InstagramHub from "./pages/InstagramHub";
+import KickHub from "./pages/KickHub";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path={"/redes-sociales"} component={SocialMedia} />
       <Route path={"/youtube"} component={YouTubeHub} />
       <Route path={"/instagram"} component={InstagramHub} />
+      <Route path={"/kick"} component={KickHub} />
       <Route path={"/enlaces"} component={Links} />
       <Route path={"/buscar"} component={SearchPage} />
       <Route path={"/404"} component={NotFound} />

@@ -51,3 +51,16 @@ Este documento permanece como borrador de trabajo hasta que se confirmen credenc
 ## Verificación de producción del artefacto 04bd7e4f
 
 La navegación a `https://brayantheclips2025.manus.space/youtube?youtube-release=04bd7e4f` confirmó que la página pública no contiene la clave ni ningún parámetro secreto visible, pero todavía presenta los valores anteriores hardcodeados (`12.4K`/`1.2M` para RuitzoLIVE y `5.8K`/`450K` para RuitClips) y no muestra la fecha de sincronización ni el botón `Actualizar métricas` del código local. El dominio está sirviendo un artefacto anterior; por ello no se marca como verificación final y se requiere una republicación forzada con un identificador de aplicación renovado.
+
+## Guía oficial para Instagram API
+
+La documentación oficial de Meta indica que Instagram Platform trabaja con cuentas profesionales Business y Creator. Hay dos configuraciones: Instagram API con Instagram Login, que usa un token de usuario de Instagram y no requiere Página de Facebook; e Instagram API con Facebook Login, que usa un token de usuario o Página de Facebook y requiere una Página vinculada. Ambas pueden ofrecer Insights para las cuentas autorizadas.[5]
+
+Meta distingue Standard Access y Advanced Access. Standard Access está limitado a cuentas que el desarrollador administra o a usuarios con roles en la aplicación; Advanced Access es necesario cuando la aplicación atiende cuentas profesionales que no se poseen o administran y requiere App Review y Business Verification.[5]
+
+La página oficial de Business Discovery se abrió sin contenido visible en esta sesión, por lo que no se deben prometer métricas de una cuenta ajena sin validar la ruta vigente y los permisos de Meta. Como regla de diseño, `@ruitzolive` puede usar Insights solo con autorización propia; `@brayanthecrack_` debe permanecer en modo de perfil/enlace público salvo que su propietario autorice la app.
+
+### Referencias adicionales
+
+[5]: https://developers.facebook.com/documentation/instagram-platform/overview "Instagram Platform Overview | Meta for Developers"
+[6]: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/business-discovery "Business Discovery | Meta for Developers"

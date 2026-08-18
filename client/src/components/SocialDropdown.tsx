@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Youtube, Instagram, Share2 } from "lucide-react";
+import { ChevronDown, Youtube, Instagram, Radio, Share2 } from "lucide-react";
 
 export function SocialDropdown() {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,6 +39,14 @@ export function SocialDropdown() {
           >
             <Share2 className="w-4 h-4 text-primary" />
             <span>Resumen general</span>
+          </Link>
+          <Link
+            href="/kick"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+          >
+            <Radio className="w-4 h-4 text-emerald-500" />
+            <span>Kick Hub & Streams</span>
           </Link>
           <Link
             href="/youtube"

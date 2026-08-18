@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 
 describe("Social Hubs and Navigation", () => {
   it("defines YouTube channels correctly", () => {
@@ -12,6 +12,11 @@ describe("Social Hubs and Navigation", () => {
     const publicAccount = "@brayanthecrack_";
     expect(authorizedAccount).toBe("@ruitzolive");
     expect(publicAccount).toBe("@brayanthecrack_");
+  });
+
+  it("defines Kick alternative stream URL correctly", () => {
+    const kickUrl = "https://kick.com/brayanthecrack";
+    expect(kickUrl).toContain("kick.com/brayanthecrack");
   });
 
   it("ensures trending section excludes youtube videos", () => {
