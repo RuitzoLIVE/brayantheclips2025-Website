@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowLeft, Radio, ExternalLink, RefreshCw, AlertCircle, Eye, Clock3, Info, Play } from "lucide-react";
+import { ArrowLeft, Radio, ExternalLink, RefreshCw, AlertCircle, Eye, Clock3, Play, Sparkles } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { trpc } from "@/lib/trpc";
+import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -39,7 +40,7 @@ export default function KickHub() {
                 <h1 className="text-xl font-bold text-foreground" style={{ fontFamily: "Poppins, sans-serif" }}>
                   Kick Hub
                 </h1>
-                <p className="text-xs text-muted-foreground">Datos oficiales del canal y transmisiones públicas</p>
+                <p className="text-xs text-muted-foreground">Transmisiones y clips oficiales de brayanthecrack</p>
               </div>
             </div>
           </div>
@@ -62,7 +63,7 @@ export default function KickHub() {
               Mientras siga baneado de Twitch, Hará Streams En Kick.
             </h2>
             <p className="text-emerald-100 text-base">
-              Consulta el estado público y las transmisiones oficiales de brayanthecrack directamente desde Kick.
+              Consulta las transmisiones en directo y los clips públicos recopilados directamente desde el canal de brayanthecrack en Kick.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-white text-emerald-900 hover:bg-emerald-50 font-bold gap-2 shadow-md">
@@ -93,7 +94,7 @@ export default function KickHub() {
             <div className="flex items-start gap-3">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
-                <p className="font-semibold">No se pudieron cargar los datos de Kick.</p>
+                <p className="font-semibold">No se pudieron cargar los datos oficiales de Kick.</p>
                 <p className="mt-1 text-sm">{channelQuery.error.message}</p>
               </div>
             </div>
@@ -101,51 +102,93 @@ export default function KickHub() {
         )}
 
         {channel && (
-          <>
-            <section aria-labelledby="kick-status-title" className="space-y-5">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <h2 id="kick-status-title" className="text-2xl font-bold text-foreground">Estado público del canal</h2>
-                  <p className="text-muted-foreground mt-1">Información recibida desde la API oficial de Kick.</p>
+          <section aria-labelledby="kick-status-title" className="space-y-5">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <h2 id="kick-status-title" className="text-2xl font-bold text-foreground">Estado público del canal</h2>
+                <p className="text-muted-foreground mt-1">Sincronizado con la API oficial de Kick.</p>
+              </div>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Actualizado: {formatFetchedAt(channel.fetchedAt)}</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Radio className="w-5 h-5" /><span className="font-semibold">Estado</span></div>
+                <p className="text-2xl font-bold text-foreground">{channel.isLive ? "En directo" : "Offline"}</p>
+                <p className="text-sm text-muted-foreground">{channel.isLive ? channel.streamTitle || "Transmisión activa" : "No hay transmisión activa en este momento."}</p>
+              </article>
+              <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Eye className="w-5 h-5" /><span className="font-semibold">Espectadores</span></div>
+                <p className="text-2xl font-bold text-foreground">{channel.isLive ? channel.viewerCount.toLocaleString("es-MX") : "—"}</p>
+                <p className="text-sm text-muted-foreground">La cifra puede ser 0 si el streamer decide no compartirla.</p>
+              </article>
+              <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Clock3 className="w-5 h-5" /><span className="font-semibold">Inicio del directo</span></div>
+                <p className="text-base font-bold text-foreground">{formatStartedAt(channel.streamStartedAt)}</p>
+                <p className="text-sm text-muted-foreground">Categoría: {channel.category || "No disponible"}</p>
+              </article>
+            </div>
+          </section>
+        )}
+
+        {/* Verified Clips Section */}
+        <section aria-labelledby="kick-clips-title" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 id="kick-clips-title" className="text-2xl font-bold text-foreground flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-emerald-500" />
+                Clips públicos recopilados de Kick ({VERIFIED_KICK_CLIPS.length})
+              </h2>
+              <p className="text-muted-foreground mt-1">
+                Momentos más populares extraídos directamente del canal oficial en Kick.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {VERIFIED_KICK_CLIPS.map((clip) => (
+              <article key={clip.id} className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                <div className="relative aspect-video bg-muted overflow-hidden group">
+                  <img
+                    src={clip.thumbnail}
+                    alt={clip.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg">
+                      <Play className="w-5 h-5 fill-white ml-0.5" />
+                    </span>
+                  </div>
+                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium flex items-center gap-1">
+                    <Clock3 className="w-3 h-3" />
+                    {clip.duration}
+                  </span>
+                  <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-xs font-semibold">
+                    {clip.category}
+                  </span>
                 </div>
-                <span className="text-xs text-muted-foreground whitespace-nowrap">Actualizado: {formatFetchedAt(channel.fetchedAt)}</span>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Radio className="w-5 h-5" /><span className="font-semibold">Estado</span></div>
-                  <p className="text-2xl font-bold text-foreground">{channel.isLive ? "En directo" : "Offline"}</p>
-                  <p className="text-sm text-muted-foreground">{channel.isLive ? channel.streamTitle || "Transmisión activa" : "No hay transmisión activa en este momento."}</p>
-                </article>
-                <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Eye className="w-5 h-5" /><span className="font-semibold">Espectadores</span></div>
-                  <p className="text-2xl font-bold text-foreground">{channel.isLive ? channel.viewerCount.toLocaleString("es-MX") : "—"}</p>
-                  <p className="text-sm text-muted-foreground">La cifra puede ser 0 si el streamer decide no compartirla.</p>
-                </article>
-                <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Clock3 className="w-5 h-5" /><span className="font-semibold">Inicio del directo</span></div>
-                  <p className="text-base font-bold text-foreground">{formatStartedAt(channel.streamStartedAt)}</p>
-                  <p className="text-sm text-muted-foreground">Categoría: {channel.category || "No disponible"}</p>
-                </article>
-              </div>
-            </section>
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-foreground text-base line-clamp-2">{clip.title}</h3>
+                    <p className="text-xs text-muted-foreground flex items-center gap-2">
+                      <span>{clip.views} vistas</span>
+                      <span>•</span>
+                      <span>{clip.date}</span>
+                    </p>
+                  </div>
 
-            <section aria-labelledby="kick-clips-title" className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6">
-              <div className="flex items-start gap-3">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
-                <div className="space-y-2">
-                  <h2 id="kick-clips-title" className="text-xl font-bold text-foreground">Clips de Kick</h2>
-                  <p className="text-sm text-muted-foreground">{channel.clipsMessage}</p>
-                  <Button asChild variant="outline" className="mt-2 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 gap-2">
-                    <a href={channel.url} target="_blank" rel="noopener noreferrer">
-                      Abrir el canal público <Play className="w-4 h-4" />
+                  <Button asChild variant="outline" className="w-full border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 gap-2">
+                    <a href={clip.url} target="_blank" rel="noopener noreferrer">
+                      Ver clip en Kick <ExternalLink className="w-4 h-4" />
                     </a>
                   </Button>
                 </div>
-              </div>
-            </section>
-          </>
-        )}
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

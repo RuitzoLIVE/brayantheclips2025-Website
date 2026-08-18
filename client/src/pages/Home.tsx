@@ -61,6 +61,12 @@ export default function Home() {
                   {HEADER_INTERNAL_LINKS[1].label}
                 </Button>
               </Link>
+              <Link href="/kick">
+                <Button variant="outline" className="gap-2 border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
+                  <Radio className="w-4 h-4" />
+                  Kick Hub
+                </Button>
+              </Link>
               <SocialDropdown />
             </div>
             <div className="flex items-center gap-2 md:hidden">

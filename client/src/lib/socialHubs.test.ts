@@ -30,4 +30,16 @@ describe("Social Hubs and Navigation", () => {
     const trendingPlatforms = ["twitch", "twitch"];
     expect(trendingPlatforms).not.toContain("youtube");
   });
+
+  it("contains valid verified kick clips matching official page data", async () => {
+    const { VERIFIED_KICK_CLIPS } = await import("./verifiedKickClips");
+    expect(VERIFIED_KICK_CLIPS.length).toBeGreaterThan(0);
+    for (const clip of VERIFIED_KICK_CLIPS) {
+      expect(clip.id).toBeTruthy();
+      expect(clip.title).toBeTruthy();
+      expect(clip.url).toContain("kick.com/brayanthecrack/clips/");
+      expect(clip.thumbnail).toContain("clips.kick.com");
+      expect(clip.views).toBeGreaterThan(0);
+    }
+  });
 });

@@ -22,3 +22,7 @@
 
 - [x] Retirar Kick Hub del SocialDropdown de escritorio, manteniéndolo solo en el menú móvil.
 - [x] Guardar un checkpoint posterior y verificar en producción el menú móvil y la tarjeta oficial de Kick en Todos los Clips.
+
+- [x] Añadir un botón independiente de Kick en el encabezado de escritorio sin alterar las demás secciones ni la experiencia móvil.
+- [x] Recopilar y verificar enlaces públicos del canal de Kick https://kick.com/brayanthecrack para mostrarlos con datos reales y verificables.
+- [x] Ejecutar pruebas, TypeScript, build y publicar el cambio.
