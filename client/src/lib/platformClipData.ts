@@ -2,8 +2,6 @@ import { clips } from "@/lib/clipsData";
 import { instagramReels, youtubeVideos } from "@/lib/socialMediaData";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 
-// Nota: Los clips personalizados de la base de datos se cargan dinámicamente o se integran en tiempo de ejecución.
-
 export type ClipPlatform = "twitch" | "youtube" | "instagram" | "kick";
 
 export type PlatformClip = {
@@ -27,18 +25,18 @@ const twitchClips: PlatformClip[] = Array.from(
       .map((clip) => [clip.url, clip] as const),
   ).values(),
 ).map((clip) => ({
-    id: `twitch-${clip.id}`,
-    platform: "twitch",
-    title: clip.title,
-    url: clip.url,
-    thumbnail: clip.thumbnail,
-    duration: clip.duration,
-    date: clip.date,
-    category: clip.category,
-    description: `Clip del canal de brayanthecrack subido por ${clip.clipper}.`,
-    metricLabel: "vistas",
-    metricValue: clip.views,
-  }));
+  id: `twitch-${clip.id}`,
+  platform: "twitch",
+  title: clip.title,
+  url: clip.url,
+  thumbnail: clip.thumbnail,
+  duration: clip.duration,
+  date: clip.date,
+  category: clip.category,
+  description: `Clip del canal de brayanthecrack subido por ${clip.clipper}.`,
+  metricLabel: "vistas",
+  metricValue: clip.views,
+}));
 
 const VERIFIED_YOUTUBE_CLIP_IDS = new Set(["1"]);
 const dedicatedYoutubeClips: PlatformClip[] = youtubeVideos
@@ -49,23 +47,25 @@ const dedicatedYoutubeClips: PlatformClip[] = youtubeVideos
     title: video.title,
     url: video.url,
     thumbnail: video.thumbnail,
-    duration: video.duration,
+    duration: video.duration || "1:00",
     date: video.date,
-    description: video.description,
+    description: `Video destacado de ${video.channel} dedicado a Brayanthecrack.`,
     metricLabel: "vistas",
     metricValue: video.views,
   }));
 
-const VERIFIED_INSTAGRAM_REEL_IDS = new Set(["2", "3"]);
+const VERIFIED_INSTAGRAM_CLIP_IDS = new Set(["2", "3"]);
 const dedicatedInstagramClips: PlatformClip[] = instagramReels
-  .filter((reel) => VERIFIED_INSTAGRAM_REEL_IDS.has(reel.id) && Boolean(reel.url))
+  .filter((reel) => VERIFIED_INSTAGRAM_CLIP_IDS.has(reel.id))
   .map((reel) => ({
     id: `instagram-${reel.id}`,
     platform: "instagram",
     title: reel.title,
     url: reel.url,
+    thumbnail: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=60",
+    duration: "0:30",
     date: reel.date,
-    description: reel.description,
+    description: `Reel oficial de ${reel.account} dedicado a Brayanthecrack.`,
     metricLabel: "me gusta",
     metricValue: reel.likes,
   }));
@@ -78,18 +78,32 @@ const dedicatedKickClips: PlatformClip[] = VERIFIED_KICK_CLIPS.map((clip) => ({
   thumbnail: clip.thumbnail,
   duration: clip.duration,
   date: clip.date,
-  category: clip.category,
-  description: "Clip público del canal de brayanthecrack en Kick.",
+  description: "Clip oficial verificado del canal de Kick de brayanthecrack.",
   metricLabel: "vistas",
   metricValue: clip.views,
 }));
 
-export const PLATFORM_CLIPS: Record<ClipPlatform, PlatformClip[]> = {
+const RAW_PLATFORM_CLIPS: Record<ClipPlatform, PlatformClip[]> = {
   twitch: twitchClips,
   youtube: dedicatedYoutubeClips,
   instagram: dedicatedInstagramClips,
   kick: dedicatedKickClips,
 };
+
+export function getPlatformClips(hiddenIds: string[] = []): Record<ClipPlatform, PlatformClip[]> {
+  const hiddenSet = new Set(hiddenIds);
+  const result: Record<ClipPlatform, PlatformClip[]> = {
+    twitch: [],
+    youtube: [],
+    instagram: [],
+    kick: [],
+  };
+
+  for (const plat of ["twitch", "youtube", "instagram", "kick"] as ClipPlatform[]) {
+    result[plat] = RAW_PLATFORM_CLIPS[plat].filter((c) => !hiddenSet.has(c.id));
+  }
+  return result;
+}
 
 export const PLATFORM_LABELS: Record<ClipPlatform, string> = {
   twitch: "Twitch",
@@ -97,3 +111,5 @@ export const PLATFORM_LABELS: Record<ClipPlatform, string> = {
   instagram: "Instagram",
   kick: "Kick",
 };
+
+export const PLATFORM_CLIPS = RAW_PLATFORM_CLIPS;

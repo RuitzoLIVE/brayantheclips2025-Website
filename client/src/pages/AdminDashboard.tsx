@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
+import { PLATFORM_CLIPS } from "@/lib/platformClipData";
 
 export default function AdminDashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -20,11 +21,31 @@ export default function AdminDashboard() {
     enabled: accessQuery.data?.authorized === true,
   });
 
+  const hiddenClipsQuery = trpc.admin.listHiddenClips.useQuery(undefined, {
+    enabled: accessQuery.data?.authorized === true,
+  });
+
   const collabsQuery = trpc.admin.listCollaborators.useQuery(undefined, {
     enabled: accessQuery.data?.authorized === true,
   });
 
-  const [activeTab, setActiveTab] = useState<"clips" | "collaborators">("clips");
+  const hideStaticClipMutation = trpc.admin.hideStaticClip.useMutation({
+    onSuccess: () => {
+      toast.success("Clip estático eliminado del sitio y notificado en Discord.");
+      hiddenClipsQuery.refetch();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  const restoreStaticClipMutation = trpc.admin.restoreStaticClip.useMutation({
+    onSuccess: () => {
+      toast.success("Clip restaurado al sitio.");
+      hiddenClipsQuery.refetch();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  const [activeTab, setActiveTab] = useState<"clips" | "static-clips" | "collaborators">("clips");
 
   // Form states for new clip
   const [platform, setPlatform] = useState<"twitch" | "youtube" | "instagram" | "kick">("twitch");
@@ -161,7 +182,14 @@ export default function AdminDashboard() {
             className="gap-2"
             onClick={() => setActiveTab("clips")}
           >
-            <Video className="h-4 w-4" /> Gestionar Clips
+            <Video className="h-4 w-4" /> Añadir Clips Personalizados
+          </Button>
+          <Button
+            variant={activeTab === "static-clips" ? "default" : "outline"}
+            className="gap-2"
+            onClick={() => setActiveTab("static-clips")}
+          >
+            <Trash2 className="h-4 w-4" /> Eliminar Clips Existentes
           </Button>
           <Button
             variant={activeTab === "collaborators" ? "default" : "outline"}
@@ -172,7 +200,57 @@ export default function AdminDashboard() {
           </Button>
         </div>
 
-        {activeTab === "clips" ? (
+        {activeTab === "static-clips" ? (
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-lg font-bold">Clips estáticos publicados en el sitio</h3>
+              <p className="text-sm text-muted-foreground">Aquí puedes eliminar cualquier clip que venga por defecto en el sitio. La eliminación se persiste en base de datos y se notifica automáticamente a Discord.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {Object.entries(PLATFORM_CLIPS).flatMap(([plat, clips]) =>
+                clips.map((clip) => {
+                  const isHidden = (hiddenClipsQuery.data || []).some((h) => h.clipId === clip.id);
+                  return (
+                    <div key={clip.id} className={`flex items-center justify-between gap-4 rounded-xl border p-4 shadow-sm ${isHidden ? "border-destructive/40 bg-destructive/5 opacity-60" : "border-border bg-card"}`}>
+                      <div className="flex items-center gap-3 min-w-0">
+                        {clip.thumbnail ? (
+                          <img src={clip.thumbnail} alt={clip.title} className="h-12 w-20 rounded-md object-cover shrink-0" />
+                        ) : (
+                          <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded-md bg-secondary text-xs uppercase font-bold">{clip.platform}</div>
+                        )}
+                        <div className="min-w-0">
+                          <h4 className="font-semibold text-sm truncate text-foreground">{clip.title}</h4>
+                          <p className="text-xs text-muted-foreground capitalize">{clip.platform} · ID: {clip.id} · {isHidden ? "Eliminado (Oculto)" : "Activo"}</p>
+                        </div>
+                      </div>
+                      {isHidden ? (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={restoreStaticClipMutation.isPending}
+                          onClick={() => restoreStaticClipMutation.mutate({ clipId: clip.id })}
+                          className="shrink-0"
+                        >
+                          Restaurar
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          disabled={hideStaticClipMutation.isPending}
+                          onClick={() => hideStaticClipMutation.mutate({ clipId: clip.id, title: clip.title, platform: clip.platform })}
+                          className="gap-1.5 shrink-0"
+                        >
+                          <Trash2 className="h-4 w-4" /> Eliminar
+                        </Button>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        ) : activeTab === "clips" ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Add Clip Form */}
             <div className="lg:col-span-1 rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">

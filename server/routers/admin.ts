@@ -2,7 +2,7 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { customClips, adminCollaborators, users } from "../../drizzle/schema";
+import { customClips, adminCollaborators, users, hiddenClips } from "../../drizzle/schema";
 import { eq } from "drizzle-orm";
 import { notifyDiscordClipChange } from "../discord";
 
@@ -118,6 +118,48 @@ export const adminRouter = router({
         });
       }
 
+      return { success: true };
+    }),
+
+  listHiddenClips: publicProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) return [];
+    return await db.select().from(hiddenClips);
+  }),
+
+  hideStaticClip: protectedProcedure
+    .input(z.object({ clipId: z.string(), title: z.string(), platform: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await verifyAdmin(ctx.user);
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Base de datos no disponible." });
+
+      await db.insert(hiddenClips).values({
+        clipId: input.clipId,
+        title: input.title,
+        platform: input.platform,
+        hiddenBy: ctx.user.email || ctx.user.name || "Propietario",
+      }).onDuplicateKeyUpdate({ set: { title: input.title } });
+
+      await notifyDiscordClipChange({
+        action: "deleted",
+        title: input.title,
+        platform: input.platform,
+        url: `Estático (${input.clipId})`,
+        actor: ctx.user.email || ctx.user.name || "Propietario",
+      });
+
+      return { success: true };
+    }),
+
+  restoreStaticClip: protectedProcedure
+    .input(z.object({ clipId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await verifyAdmin(ctx.user);
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Base de datos no disponible." });
+
+      await db.delete(hiddenClips).where(eq(hiddenClips.clipId, input.clipId));
       return { success: true };
     }),
 

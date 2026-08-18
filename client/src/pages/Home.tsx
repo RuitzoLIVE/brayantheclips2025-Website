@@ -37,10 +37,15 @@ export default function Home() {
     staleTime: 60 * 1000,
   });
 
+  const hiddenClipsQuery = trpc.admin.listHiddenClips.useQuery(undefined, {
+    staleTime: 60 * 1000,
+  });
+
   const activePlatformClips = useMemo(() => {
     if (selectedPlatform === "twitch" && twitchUnavailable) return [];
     
-    const baseClips = PLATFORM_CLIPS[selectedPlatform];
+    const hiddenIds = new Set((hiddenClipsQuery.data || []).map((h) => h.clipId));
+    const baseClips = PLATFORM_CLIPS[selectedPlatform].filter((c) => !hiddenIds.has(c.id));
     const customForPlatform = (adminClipsQuery.data || [])
       .filter((c) => c.platform === selectedPlatform)
       .map((c) => ({
@@ -71,7 +76,7 @@ export default function Home() {
     clipsList = sortClips(clipsList, sortBy);
 
     return clipsList;
-  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data]);
+  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data, hiddenClipsQuery.data]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
   const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;

@@ -77,3 +77,18 @@ export const adminCollaborators = mysqlTable("admin_collaborators", {
 
 export type AdminCollaborator = typeof adminCollaborators.$inferSelect;
 export type InsertAdminCollaborator = typeof adminCollaborators.$inferInsert;
+
+/**
+ * Static clips hidden/deleted by admin suite.
+ */
+export const hiddenClips = mysqlTable("hidden_clips", {
+  id: int("id").autoincrement().primaryKey(),
+  clipId: varchar("clipId", { length: 128 }).notNull().unique(),
+  title: text("title").notNull(),
+  platform: varchar("platform", { length: 32 }).notNull(),
+  hiddenBy: varchar("hiddenBy", { length: 255 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type HiddenClip = typeof hiddenClips.$inferSelect;
+export type InsertHiddenClip = typeof hiddenClips.$inferInsert;
