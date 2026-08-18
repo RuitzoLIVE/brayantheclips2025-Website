@@ -86,4 +86,11 @@
 - [x] Verificar el tema AMOLED en viewport móvil, incluyendo menú compacto, navegación, tarjetas, filtros, switch y comentarios.
 - [x] Confirmar contraste y ausencia de desbordamiento en la experiencia móvil AMOLED, y dejar evidencia en preview.
 
-- [ ] Guardar un nuevo checkpoint después de los cambios AMOLED y confirmar que esa versión publicada incluye la paleta AMOLED y las validaciones responsive/móviles.
+- [x] Guardar un nuevo checkpoint después de los cambios AMOLED y confirmar que esa versión publicada incluye la paleta AMOLED y las validaciones responsive/móviles.
+
+- [x] Verificar en los dominios publicados que la versión `c6b0eaa2` refleja la paleta AMOLED en escritorio y móvil.
+- [x] Comprobar en producción el menú móvil, controles, tarjetas y comentarios en modo AMOLED y confirmar la publicación.
+
+- [x] Añadir transición suave al cambiar entre modo claro y modo AMOLED.
+- [x] Respetar `prefers-reduced-motion` y validar la transición con pruebas y preview.
+- [ ] Publicar un checkpoint con la transición de tema verificada.

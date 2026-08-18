@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
 type Theme = "light" | "dark";
 
@@ -42,11 +42,26 @@ export function ThemeProvider({
     }
   }, [theme, switchable]);
 
+  const transitionTimer = useRef<number | null>(null);
+
   const toggleTheme = switchable
     ? () => {
+        if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+        document.documentElement.classList.add("theme-transitioning");
         setTheme(prev => (prev === "light" ? "dark" : "light"));
+        transitionTimer.current = window.setTimeout(() => {
+          document.documentElement.classList.remove("theme-transitioning");
+          transitionTimer.current = null;
+        }, 240);
       }
     : undefined;
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+      document.documentElement.classList.remove("theme-transitioning");
+    };
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, switchable }}>
