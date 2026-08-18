@@ -6,8 +6,13 @@
 - [x] Renombrar identidad visible y título principal a BrayantheClips y añadir avisos de Twitch y Kick
 - [x] Diseñar y crear la página dedicada para YouTube (`/youtube`) con canales y estadísticas API oficial
 - [x] Diseñar y crear la página dedicada para Instagram (`/instagram`) con `@ruitzolive` y `@brayanthecrack_`
-- [x] Diseñar y crear la página dedicada para Kick (`/kick`) con transmisiones alternativas y clips de `brayanthecrack`
+- [x] Diseñar y crear la página dedicada para Kick (`/kick`) con datos oficiales del canal y estado del stream público
 - [x] Actualizar el menú desplegable del encabezado para incluir Kick Hub junto con YouTube e Instagram
 - [x] Retirar los videos externos de la página principal para centrarla en Twitch y avisos
-- [x] Añadir 30 pruebas unitarias y verificar compilación, TypeScript y build completos
+- [x] Añadir 33 pruebas unitarias y de integración y verificar compilación, TypeScript y build completos
 - [x] Publicar la actualización en los dominios de producción
+- [x] Conectar Kick Hub a los endpoints oficiales de canal y livestreams usando KICK_CLIENT_ID y KICK_CLIENT_SECRET
+- [x] Retirar datos de clips no verificables y mostrar un estado honesto porque Kick no expone un endpoint oficial de clips en su API pública actual
+- [x] Añadir pruebas de la consulta oficial de Kick, ejecutar build y validar la integración local
+- [x] Normalizar `streamStartedAt` de Kick para que valores nulos, vacíos o centinela no se muestren como una fecha de 1970/fecha inválida
+- [x] Añadir una prueba del estado offline sin `start_time` válido y revalidar Kick Hub localmente

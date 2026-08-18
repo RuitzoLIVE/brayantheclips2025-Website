@@ -2,6 +2,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { clipsRouter } from "./routers/clips";
+import { kickRouter } from "./routers/kick";
 import { siteRouter } from "./routers/site";
 import { youtubeRouter } from "./routers/youtube";
 import { COOKIE_NAME } from "@shared/const";
@@ -19,6 +20,7 @@ export const appRouter = router({
     }),
   }),
   clips: clipsRouter,
+  kick: kickRouter,
   site: siteRouter,
   youtube: youtubeRouter,
 });

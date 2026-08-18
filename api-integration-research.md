@@ -64,3 +64,13 @@ La página oficial de Business Discovery se abrió sin contenido visible en esta
 
 [5]: https://developers.facebook.com/documentation/instagram-platform/overview "Instagram Platform Overview | Meta for Developers"
 [6]: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/business-discovery "Business Discovery | Meta for Developers"
+
+## Kick Public API verificada
+
+La documentación oficial de Kick confirma que el App Access Token se obtiene con `POST https://id.kick.com/oauth/token` usando `client_credentials`, `client_id` y `client_secret`. El endpoint oficial de canales es `GET https://api.kick.com/public/v1/channels?slug=brayanthecrack`, y devuelve información pública del canal y del stream cuando existe. El endpoint documentado de livestreams es `GET /public/v2/livestreams`; no aparece un endpoint oficial de listado de clips en el índice actual de APIs.[7] [8] [9]
+
+La prueba local de Kick Hub confirmó que la integración devuelve banner público, estado **Offline**, categoría no disponible cuando no hay stream activo, hora de consulta y el aviso honesto de que la API pública actual no expone listado oficial de clips. No se muestran Client ID, Client Secret ni access token en la interfaz.
+
+[7]: https://docs.kick.com/getting-started/generating-tokens-oauth2-flow "OAuth 2.1 | Kick Dev Docs"
+[8]: https://docs.kick.com/apis/channels "Channels | Kick Dev Docs"
+[9]: https://docs.kick.com/apis/livestreams "Livestreams | Kick Dev Docs"
