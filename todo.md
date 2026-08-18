@@ -9,10 +9,16 @@
 - [x] Diseñar y crear la página dedicada para Kick (`/kick`) con datos oficiales del canal y estado del stream público
 - [x] Actualizar el menú desplegable del encabezado para incluir Kick Hub junto con YouTube e Instagram
 - [x] Retirar los videos externos de la página principal para centrarla en Twitch y avisos
-- [x] Añadir 33 pruebas unitarias y de integración y verificar compilación, TypeScript y build completos
+- [x] Añadir 34 pruebas unitarias y de integración y verificar compilación, TypeScript y build completos
 - [x] Publicar la actualización en los dominios de producción
 - [x] Conectar Kick Hub a los endpoints oficiales de canal y livestreams usando KICK_CLIENT_ID y KICK_CLIENT_SECRET
 - [x] Retirar datos de clips no verificables y mostrar un estado honesto porque Kick no expone un endpoint oficial de clips en su API pública actual
 - [x] Añadir pruebas de la consulta oficial de Kick, ejecutar build y validar la integración local
 - [x] Normalizar `streamStartedAt` de Kick para que valores nulos, vacíos o centinela no se muestren como una fecha de 1970/fecha inválida
 - [x] Añadir una prueba del estado offline sin `start_time` válido y revalidar Kick Hub localmente
+- [x] Añadir Kick Hub al menú desplegable de la experiencia móvil sin modificar los controles de escritorio
+- [x] Añadir en Todos los Clips una tarjeta/estado de Kick basado únicamente en datos oficiales verificables y actualizar sus métricas
+- [x] Validar el responsive móvil, ejecutar pruebas y publicar la corrección
+
+- [x] Retirar Kick Hub del SocialDropdown de escritorio, manteniéndolo solo en el menú móvil.
+- [ ] Guardar un checkpoint posterior y verificar en producción el menú móvil y la tarjeta oficial de Kick en Todos los Clips.

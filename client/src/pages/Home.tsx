@@ -3,7 +3,7 @@ import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { clips } from "@/lib/clipsData";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, AlertCircle } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -12,9 +12,14 @@ import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 import { SocialDropdown } from "@/components/SocialDropdown";
+import { trpc } from "@/lib/trpc";
 
 export default function Home() {
   const { user } = useAuth();
+  const kickQuery = trpc.kick.channel.useQuery(undefined, {
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -122,6 +127,16 @@ export default function Home() {
                     Instagram Hub
                   </Button>
                 </Link>
+                <Link href="/kick">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  >
+                    <Radio className="h-4 w-4 text-emerald-500" />
+                    Kick Hub
+                  </Button>
+                </Link>
               </div>
             </nav>
           )}
@@ -208,13 +223,56 @@ export default function Home() {
               <h3 className="text-xl font-bold text-foreground">
                 {selectedCategory ? `Categoría: ${selectedCategory}` : "Todos los Clips"}
               </h3>
-              <p className="text-xs text-muted-foreground">Ordenados por popularidad</p>
+              <p className="text-xs text-muted-foreground">Twitch y fuentes oficiales verificadas</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredClips.map((clip) => (
                 <ClipCard key={clip.id} clip={clip} />
               ))}
+
+              {!selectedCategory && (
+                <article className="rounded-2xl bg-card border border-emerald-500/30 overflow-hidden shadow-sm md:col-span-2">
+                  <div className="bg-emerald-600 p-5 text-white">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <Radio className="h-5 w-5" />
+                        <span className="text-sm font-semibold uppercase tracking-wide">Kick · Canal oficial</span>
+                      </div>
+                      <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
+                        {kickQuery.data?.isLive ? "En directo" : "Offline"}
+                      </span>
+                    </div>
+                    <h4 className="mt-3 text-xl font-bold">brayanthecrack en Kick</h4>
+                    <p className="mt-1 text-sm text-emerald-100">
+                      {kickQuery.data?.isLive ? kickQuery.data.streamTitle || "Transmisión activa" : "No hay transmisión activa en este momento."}
+                    </p>
+                  </div>
+                  <div className="space-y-4 p-5">
+                    {kickQuery.isLoading && <p className="text-sm text-muted-foreground">Actualizando métricas públicas de Kick…</p>}
+                    {kickQuery.isError && (
+                      <div role="alert" className="flex items-start gap-2 text-sm text-red-700 dark:text-red-300">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>No se pudieron actualizar las métricas de Kick: {kickQuery.error.message}</span>
+                      </div>
+                    )}
+                    {kickQuery.data && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div className="flex items-center gap-2 text-muted-foreground"><Eye className="h-4 w-4 text-emerald-600" /> Espectadores: <strong className="text-foreground">{kickQuery.data.isLive ? kickQuery.data.viewerCount.toLocaleString("es-MX") : "—"}</strong></div>
+                        <div className="flex items-center gap-2 text-muted-foreground"><Radio className="h-4 w-4 text-emerald-600" /> Categoría: <strong className="text-foreground">{kickQuery.data.category || "—"}</strong></div>
+                        <div className="flex items-center gap-2 text-muted-foreground"><RefreshCw className="h-4 w-4 text-emerald-600" /> Consulta: <strong className="text-foreground">{new Date(kickQuery.data.fetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</strong></div>
+                      </div>
+                    )}
+                    <p className="text-xs leading-5 text-muted-foreground">La API oficial actual de Kick no expone un listado de clips; esta tarjeta muestra únicamente datos verificables y enlaza al Hub para consultar el canal.</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Link href="/kick">
+                        <Button variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 gap-2">Abrir Kick Hub <ExternalLink className="h-4 w-4" /></Button>
+                      </Link>
+                      <Button variant="outline" onClick={() => void kickQuery.refetch()} disabled={kickQuery.isFetching} className="gap-2">Actualizar métricas <RefreshCw className={`h-4 w-4 ${kickQuery.isFetching ? "animate-spin" : ""}`} /></Button>
+                    </div>
+                  </div>
+                </article>
+              )}
             </div>
 
             {filteredClips.length === 0 && (

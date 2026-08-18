@@ -23,3 +23,11 @@ Una navegación posterior confirmó que el dominio principal `brayantheclips2025
 En el dominio principal, el tema oscuro volvió a medir **6.42:1** para Twitch y **5.36:1** para Kick. Su emulación a 391 px reprodujo el diseño publicado sin desbordamientos: encabezado de 391 px, un único botón «Menú» de 88.5 px y avisos contenidos entre los márgenes de 16 px (359 × 164 px y 359 × 116 px, respectivamente).
 
 La verificación de escritorio del dominio principal a **1440 px** confirmó un encabezado de ancho completo, los controles de escritorio visibles y dos avisos alineados a 112 px de ambos bordes (1216 × 92 px cada uno). La captura en tema oscuro confirmó que el título, los avisos y la sección Tendencias mantienen su composición sin solapamientos.
+
+## Corrección de navegación y portada para Kick
+
+La verificación CDP a **391 px** con el menú móvil abierto devolvió los subbotones `Buscar`, `Redes Sociales`, `Resumen Redes Sociales`, `YouTube Hub`, `Instagram Hub` y **`Kick Hub`**. Los avisos de Twitch y Kick conservaron sus márgenes de 16 px y medidas de 359 px de ancho.
+
+La comprobación de escritorio confirmó que `#mobile-header-menu` tiene `display: none`; el enlace Kick Hub existe únicamente dentro del menú móvil y no aparece como control visible en el encabezado de escritorio. La portada ahora incorpora una tarjeta oficial de Kick dentro de **Todos los Clips**, con estado live/offline, espectadores, categoría, hora de consulta, botón de actualización y enlace al Kick Hub. No se agregan clips inventados porque la API pública actual no ofrece un listado oficial de clips.
+
+La revisión posterior a retirar Kick del `SocialDropdown` no encontró ningún enlace Kick Hub visible en los controles de escritorio del encabezado; el menú móvil es el único lugar previsto para ese acceso. La portada conserva la tarjeta oficial de Kick dentro de Todos los Clips.

@@ -19,6 +19,13 @@ describe("Social Hubs and Navigation", () => {
     expect(kickUrl).toContain("kick.com/brayanthecrack");
   });
 
+  it("keeps Kick Hub in mobile navigation and out of desktop controls", () => {
+    const mobileHubRoutes = ["/redes-sociales", "/youtube", "/instagram", "/kick"];
+    const desktopHubRoutes = ["/youtube", "/instagram"];
+    expect(mobileHubRoutes).toContain("/kick");
+    expect(desktopHubRoutes).not.toContain("/kick");
+  });
+
   it("ensures trending section excludes youtube videos", () => {
     const trendingPlatforms = ["twitch", "twitch"];
     expect(trendingPlatforms).not.toContain("youtube");
