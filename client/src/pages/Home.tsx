@@ -2,8 +2,10 @@ import { useState, useMemo } from "react";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { PlatformClipCard } from "@/components/PlatformClipCard";
 import { PlatformClipSwitch } from "@/components/PlatformClipSwitch";
+import { ClipGalleryControls, type ClipMetricFilter, type ClipSortOption } from "@/components/ClipGalleryControls";
+import { ClipFocusModal } from "@/components/ClipFocusModal";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, AlertCircle } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -14,6 +16,7 @@ import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } fro
 import { SocialDropdown } from "@/components/SocialDropdown";
 import { trpc } from "@/lib/trpc";
 import { PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
+import { sortClips } from "@/lib/clipSorting";
 
 export default function Home() {
   const { user } = useAuth();
@@ -26,12 +29,27 @@ export default function Home() {
   const [twitchUnavailable, setTwitchUnavailable] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const [sortBy, setSortBy] = useState<ClipSortOption>("relevance");
+  const [metricFilter, setMetricFilter] = useState<ClipMetricFilter>("all");
+  const [focusedClip, setFocusedClip] = useState<any | null>(null);
+
   const activePlatformClips = useMemo(() => {
     if (selectedPlatform === "twitch" && twitchUnavailable) return [];
-    const platformClips = PLATFORM_CLIPS[selectedPlatform];
-    if (selectedPlatform !== "twitch" || !selectedCategory) return platformClips;
-    return platformClips.filter((clip) => clip.category === selectedCategory);
-  }, [selectedCategory, selectedPlatform, twitchUnavailable]);
+    let clipsList = [...PLATFORM_CLIPS[selectedPlatform]];
+
+    if (selectedPlatform === "twitch" && selectedCategory) {
+      clipsList = clipsList.filter((clip) => clip.category === selectedCategory);
+    }
+
+    if (metricFilter !== "all") {
+      const minVal = Number(metricFilter);
+      clipsList = clipsList.filter((clip) => clip.metricValue >= minVal);
+    }
+
+    clipsList = sortClips(clipsList, sortBy);
+
+    return clipsList;
+  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
   const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
@@ -40,11 +58,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-border/50 bg-card/85 backdrop-blur-md sticky top-0 z-50">
         <div className="container py-4 md:py-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md">
                 <Twitch className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -91,63 +109,46 @@ export default function Home() {
               </Button>
             </div>
           </div>
+
+          {/* Mobile Menu Dropdown */}
           {isMobileMenuOpen && (
-            <nav
-              id="mobile-header-menu"
-              aria-label="Menú principal"
-              className="mt-4 grid gap-2 rounded-2xl bg-card/95 p-3 shadow-sm ring-1 ring-border/40 md:hidden"
-            >
-              {HEADER_INTERNAL_LINKS.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full justify-start gap-2 border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
-                  >
-                    {link.label === "Buscar" ? <Search className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}
-                    {link.label}
-                  </Button>
-                </Link>
-              ))}
-              <div className="grid gap-2 pt-1 border-t border-border/40">
-                <Link href="/redes-sociales">
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  >
-                    <Share2 className="h-4 w-4 text-primary" />
-                    Resumen Redes Sociales
-                  </Button>
-                </Link>
-                <Link href="/youtube">
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  >
-                    <Youtube className="h-4 w-4 text-red-500" />
+            <nav id="mobile-header-menu" className="mt-4 flex flex-col gap-2 rounded-2xl border border-border/60 bg-card p-4 shadow-lg md:hidden">
+              <Link href={HEADER_INTERNAL_LINKS[0].href} onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
+                  <Search className="w-4 h-4" />
+                  {HEADER_INTERNAL_LINKS[0].label}
+                </Button>
+              </Link>
+              <Link href={HEADER_INTERNAL_LINKS[1].href} onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
+                  <LinkIcon className="w-4 h-4" />
+                  {HEADER_INTERNAL_LINKS[1].label}
+                </Button>
+              </Link>
+              <Link href="/kick" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start gap-2 text-emerald-600 dark:text-emerald-400">
+                  <Radio className="w-4 h-4" />
+                  Kick Hub
+                </Button>
+              </Link>
+              <div className="border-t border-border/50 pt-2">
+                <p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Redes sociales</p>
+                <Link href="/youtube" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
+                    <Youtube className="w-4 h-4 text-red-500" />
                     YouTube Hub
                   </Button>
                 </Link>
-                <Link href="/instagram">
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  >
-                    <Instagram className="h-4 w-4 text-rose-500" />
+                <Link href="/instagram" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
+                    <Instagram className="w-4 h-4 text-pink-500" />
                     Instagram Hub
                   </Button>
                 </Link>
-                <Link href="/kick">
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full justify-start gap-2 border-primary/30 bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  >
-                    <Radio className="h-4 w-4 text-emerald-500" />
-                    Kick Hub
+                <Link href="/redes-sociales" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
+                    <Share2 className="w-4 h-4 text-primary" />
+                    Fuentes de referencia
                   </Button>
                 </Link>
               </div>
@@ -166,22 +167,23 @@ export default function Home() {
             Descubre los momentos más graciosos, absurdos y memorables del canal de brayanthecrack. Reacciones exageradas, jugadas épicas y interacciones con la comunidad que te harán reír.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-lg bg-card border border-border">
+            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
               <p className="text-sm text-muted-foreground">Clips visibles</p>
               <p className="text-2xl font-bold text-primary">{activePlatformClips.length}</p>
             </div>
-            <div className="p-4 rounded-lg bg-card border border-border">
+            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
               <p className="text-sm text-muted-foreground">{platformMetricLabel}</p>
-              <p className="text-2xl font-bold text-primary">{totalPlatformMetric}</p>
+              <p className="text-2xl font-bold text-primary">{totalPlatformMetric.toLocaleString("es-MX")}</p>
             </div>
-            <div className="p-4 rounded-lg bg-card border border-border">
+            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
               <p className="text-sm text-muted-foreground">Más popular</p>
-              <p className="text-2xl font-bold text-primary">{mostPopularMetric}</p>
+              <p className="text-2xl font-bold text-primary">{mostPopularMetric.toLocaleString("es-MX")}</p>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Notices */}
       <section className="container pb-8" aria-label="Avisos de disponibilidad">
         <div className="grid gap-4">
           <article role="alert" className={AVAILABILITY_NOTICE_STYLES.twitch}>
@@ -216,15 +218,15 @@ export default function Home() {
               {selectedPlatform === "twitch" ? (
                 <CategoryFilter selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} />
               ) : (
-                <div className="rounded-xl border border-border/50 bg-card p-4">
+                <div className="rounded-xl border border-border/50 bg-card p-4 shadow-sm">
                   <h4 className="font-semibold text-sm text-foreground">Contenido dedicado</h4>
                   <p className="mt-2 text-xs leading-5 text-muted-foreground">Se muestran publicaciones disponibles que tienen a Brayan como protagonista o tema principal.</p>
                 </div>
               )}
-              <div className="space-y-2 rounded-xl border border-border/50 bg-card p-4">
+              <div className="space-y-2 rounded-xl border border-border/50 bg-card p-4 shadow-sm">
                 <h4 className="font-semibold text-sm text-foreground">Estadísticas</h4>
                 <p className="text-xs text-muted-foreground">Clips mostrados: <span className="font-medium text-foreground">{activePlatformClips.length}</span></p>
-                <p className="text-xs text-muted-foreground">Métricas agregadas: <span className="font-medium text-foreground">{activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0).toLocaleString("es-MX")}</span></p>
+                <p className="text-xs text-muted-foreground">Métricas agregadas: <span className="font-medium text-foreground">{totalPlatformMetric.toLocaleString("es-MX")}</span></p>
               </div>
             </div>
           </aside>
@@ -233,7 +235,7 @@ export default function Home() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-xl font-bold text-foreground">Clips dedicados a Brayan · {PLATFORM_LABELS[selectedPlatform]}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">Solo contenido disponible y verificable; el autor puede ser Brayan o un tercero.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Solo contenido disponible y verificable; haz clic en cualquier tarjeta para abrir el modo de enfoque.</p>
               </div>
               <PlatformClipSwitch
                 value={selectedPlatform}
@@ -241,6 +243,14 @@ export default function Home() {
                 disabledPlatforms={{ twitch: twitchUnavailable }}
               />
             </div>
+
+            <ClipGalleryControls
+              sortBy={sortBy}
+              metricFilter={metricFilter}
+              onSortChange={setSortBy}
+              onMetricFilterChange={setMetricFilter}
+              resultCount={activePlatformClips.length}
+            />
 
             {selectedPlatform === "kick" && (
               <article className="rounded-2xl border border-emerald-500/30 bg-card p-5 shadow-sm">
@@ -269,13 +279,17 @@ export default function Home() {
             ) : (
               <>
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {activePlatformClips.map((clip) => <PlatformClipCard key={clip.id} clip={clip} />)}
+                  {activePlatformClips.map((clip) => (
+                    <PlatformClipCard key={clip.id} clip={clip} onFocus={() => setFocusedClip(clip)} />
+                  ))}
                 </div>
+
+                <ClipFocusModal clip={focusedClip} open={Boolean(focusedClip)} onOpenChange={(open) => { if (!open) setFocusedClip(null); }} />
 
                 {activePlatformClips.length === 0 && (
                   <div className="rounded-xl border border-border/50 bg-card py-16 text-center">
-                    <p className="font-semibold text-foreground">No hay clips verificables de Brayan en {PLATFORM_LABELS[selectedPlatform]}.</p>
-                    <p className="mt-2 text-xs text-muted-foreground">Prueba otra plataforma o vuelve cuando haya contenido público disponible.</p>
+                    <p className="font-semibold text-foreground">No hay clips verificables de Brayan en {PLATFORM_LABELS[selectedPlatform]} con los filtros seleccionados.</p>
+                    <p className="mt-2 text-xs text-muted-foreground">Prueba restableciendo los filtros de métricas o explorando otra plataforma.</p>
                   </div>
                 )}
               </>
@@ -287,33 +301,17 @@ export default function Home() {
       {/* Disqus Comments Section */}
       <section className="container pb-16" aria-labelledby="comments-heading">
         <div className="max-w-4xl mx-auto rounded-2xl bg-card border border-border/60 p-6 md:p-8 shadow-sm">
-          <div className="mb-6">
-            <h3 id="comments-heading" className="text-2xl font-bold text-foreground">
-              Comenta sobre tus clips favoritos
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              Comparte tu opinión o reacción en el foro oficial.
-            </p>
-          </div>
+          <h3 id="comments-heading" className="text-2xl font-bold text-foreground mb-2">Comentarios de la comunidad</h3>
+          <p className="text-sm text-muted-foreground mb-6">Comparte tu opinión sobre los mejores momentos de Brayan.</p>
           <DisqusComments />
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 bg-card/80 py-8">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>© 2026 Ruitzo Studios Media. Todos los clips pertenecen a su respectivos creadores.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/youtube" className="hover:text-primary transition-colors">
-              YouTube Hub
-            </Link>
-            <Link href="/instagram" className="hover:text-primary transition-colors">
-              Instagram Hub
-            </Link>
-            <a href="https://www.twitch.tv/brayanthecrack" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-              Twitch
-            </a>
-          </div>
+      <footer className="border-t border-border/60 bg-card py-8 text-center text-xs text-muted-foreground">
+        <div className="container space-y-2">
+          <p>© 2026 Ruitzo Studios Media. Todos los derechos reservados.</p>
+          <p>Sitio dedicado a <a href="https://www.twitch.tv/brayanthecrack" target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">brayanthecrack</a> y sus transmisiones alternativas.</p>
         </div>
       </footer>
     </div>
