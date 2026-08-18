@@ -61,3 +61,5 @@
 - [x] Añadir validación específica de accesibilidad para foco visible, teclado y labels de PlatformClipCard.
 - [x] Completar og:url y una og:image válida antes del checkpoint SEO/UI final.
 - [x] Revisar preview final y confirmar que no hay regresiones de interacción antes de publicar.
+
+- [x] Crear sitemap.xml y robots.txt con rutas públicas y exclusión de /admin.
