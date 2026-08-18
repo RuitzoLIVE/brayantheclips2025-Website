@@ -21,4 +21,4 @@
 - [x] Validar el responsive móvil, ejecutar pruebas y publicar la corrección
 
 - [x] Retirar Kick Hub del SocialDropdown de escritorio, manteniéndolo solo en el menú móvil.
-- [ ] Guardar un checkpoint posterior y verificar en producción el menú móvil y la tarjeta oficial de Kick en Todos los Clips.
+- [x] Guardar un checkpoint posterior y verificar en producción el menú móvil y la tarjeta oficial de Kick en Todos los Clips.
