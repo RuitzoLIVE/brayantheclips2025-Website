@@ -93,4 +93,11 @@
 
 - [x] Añadir transición suave al cambiar entre modo claro y modo AMOLED.
 - [x] Respetar `prefers-reduced-motion` y validar la transición con pruebas y preview.
-- [ ] Publicar un checkpoint con la transición de tema verificada.
+- [x] Publicar un checkpoint con la transición de tema verificada.
+
+- [x] Ajustar la caja de comentarios para que sea más cuadrada únicamente en la experiencia móvil.
+- [x] Validar que Disqus, el ancho móvil y la versión de escritorio no sufran regresiones.
+- [ ] Publicar un checkpoint con el ajuste de comentarios verificado.
+
+- [x] Comparar explícitamente la proporción y el ancho de la caja de comentarios en escritorio.
+- [x] Confirmar que el escritorio mide 700×522px y no requiere un ajuste cuadrado adicional; se conserva su layout.
