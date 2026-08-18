@@ -50,3 +50,8 @@
 - [x] Permitir restaurar clips eliminados desde el panel y notificar la reversión usando solo el nombre.
 - [x] Añadir cuadro de confirmación antes de eliminar o restaurar clips desde el panel.
 - [x] Añadir historial global de clips eliminados y restaurados con nombre y fecha.
+- [x] Implementar respaldo con TwitchTracker y Streams Charts para Twitch y Kick ante fallos de API oficial.
+- [x] Mostrar en la página principal la suma global de métricas de Twitch, YouTube, Instagram y Kick.
+
+- [x] Excluir del total global las plataformas no disponibles, como Twitch cuando está deshabilitado.
+- [x] Documentar en la interfaz que la suma global combina las métricas de clips de las plataformas disponibles.

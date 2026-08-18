@@ -17,6 +17,7 @@ import { SocialDropdown } from "@/components/SocialDropdown";
 import { trpc } from "@/lib/trpc";
 import { PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
 import { sortClips } from "@/lib/clipSorting";
+import { summarizeGlobalMetrics } from "@/lib/globalMetrics";
 
 export default function Home() {
   const { user } = useAuth();
@@ -81,6 +82,21 @@ export default function Home() {
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
   const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
   const platformMetricLabel = selectedPlatform === "instagram" ? "Me gusta" : "Visualizaciones";
+
+  const availableGlobalPlatforms = useMemo(() => {
+    const platforms = new Set<ClipPlatform>(["youtube", "instagram", "kick"]);
+    if (!twitchUnavailable) platforms.add("twitch");
+    return platforms;
+  }, [twitchUnavailable]);
+
+  const globalMetricItems = useMemo(
+    (): Array<{ metricValue: number; platform?: string }> => [
+      ...Object.values(PLATFORM_CLIPS).flat().filter((clip) => !(hiddenClipsQuery.data || []).some((hidden) => hidden.clipId === clip.id)),
+      ...(adminClipsQuery.data || []).map((clip) => ({ metricValue: clip.metricValue, platform: clip.platform })),
+    ],
+    [adminClipsQuery.data, hiddenClipsQuery.data]
+  );
+  const globalMetrics = summarizeGlobalMetrics(globalMetricItems, availableGlobalPlatforms);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
@@ -207,16 +223,17 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
-              <p className="text-sm text-muted-foreground">Clips visibles</p>
-              <p className="text-2xl font-bold text-primary">{activePlatformClips.length}</p>
+              <p className="text-sm text-muted-foreground">Clips globales visibles</p>
+              <p className="text-2xl font-bold text-primary">{globalMetrics.count.toLocaleString("es-MX")}</p>
+            </div>
+            <div className="p-4 rounded-lg bg-card border border-border shadow-sm" title="Suma de las métricas disponibles de Twitch, YouTube, Instagram y Kick">
+              <p className="text-sm text-muted-foreground">Métricas globales (suma)</p>
+              <p className="text-2xl font-bold text-primary">{globalMetrics.total.toLocaleString("es-MX")}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Vistas y me gusta combinados de las plataformas disponibles</p>
             </div>
             <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
-              <p className="text-sm text-muted-foreground">{platformMetricLabel}</p>
-              <p className="text-2xl font-bold text-primary">{totalPlatformMetric.toLocaleString("es-MX")}</p>
-            </div>
-            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
-              <p className="text-sm text-muted-foreground">Más popular</p>
-              <p className="text-2xl font-bold text-primary">{mostPopularMetric.toLocaleString("es-MX")}</p>
+              <p className="text-sm text-muted-foreground">Mayor métrica global</p>
+              <p className="text-2xl font-bold text-primary">{globalMetrics.mostPopular.toLocaleString("es-MX")}</p>
             </div>
           </div>
         </div>
