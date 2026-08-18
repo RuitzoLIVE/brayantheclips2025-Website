@@ -4,6 +4,7 @@ import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { customClips, adminCollaborators, users } from "../../drizzle/schema";
 import { eq } from "drizzle-orm";
+import { notifyDiscordClipChange } from "../discord";
 
 const OWNER_OPEN_ID = process.env.OWNER_OPEN_ID?.trim();
 const OWNER_EMAIL = process.env.OWNER_EMAIL?.trim() || "owner@manus.im";
@@ -84,6 +85,16 @@ export const adminRouter = router({
         createdBy: ctx.user.email || ctx.user.name || "Propietario",
       });
 
+      await notifyDiscordClipChange({
+        action: "added",
+        title: input.title,
+        platform: input.platform,
+        url: input.url,
+        metricValue: input.metricValue,
+        metricLabel: input.metricLabel,
+        actor: ctx.user.email || ctx.user.name || "Propietario",
+      });
+
       return { success: true };
     }),
 
@@ -94,7 +105,19 @@ export const adminRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Base de datos no disponible." });
 
+      const [clip] = await db.select().from(customClips).where(eq(customClips.id, input.id)).limit(1);
       await db.delete(customClips).where(eq(customClips.id, input.id));
+
+      if (clip) {
+        await notifyDiscordClipChange({
+          action: "deleted",
+          title: clip.title,
+          platform: clip.platform,
+          url: clip.url,
+          actor: ctx.user.email || ctx.user.name || "Propietario",
+        });
+      }
+
       return { success: true };
     }),
 

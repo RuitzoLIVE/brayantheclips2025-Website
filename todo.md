@@ -45,3 +45,4 @@
 - [x] Añadir tooltip accesible al switch de Twitch para explicar la indisponibilidad temporal.
 - [x] Añadir filtros y ordenamiento de clips por métrica, fecha y relevancia.
 - [x] Añadir modo de enfoque con previsualización ampliada del clip seleccionado.
+- [x] Integrar Webhook de Discord para notificar altas y bajas de clips en la suite administrativa.
