@@ -1,6 +1,8 @@
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Eye, Play } from "lucide-react";
 import type { PlatformClip } from "@/lib/platformClipData";
+import { getClipCardAriaLabels, isActivationKey } from "@/lib/platformClipCardA11y";
 
 const PLATFORM_STYLES = {
   twitch: "bg-purple-600/90",
@@ -10,8 +12,10 @@ const PLATFORM_STYLES = {
 } as const;
 
 export function PlatformClipCard({ clip, onFocus }: { clip: PlatformClip; onFocus?: () => void }) {
+  const labels = getClipCardAriaLabels(clip.platform, clip.title);
+
   return (
-    <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md flex flex-col justify-between">
+    <article aria-label={labels.article} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl focus-within:ring-2 focus-within:ring-primary/40 flex flex-col justify-between">
       <div>
         {clip.thumbnail ? (
           <div 
@@ -19,7 +23,16 @@ export function PlatformClipCard({ clip, onFocus }: { clip: PlatformClip; onFocu
               e.stopPropagation();
               onFocus?.();
             }}
-            className="group relative aspect-video overflow-hidden bg-muted cursor-pointer"
+            role="button"
+            tabIndex={0}
+            aria-label={labels.focus}
+            onKeyDown={(e) => {
+              if (isActivationKey(e.key)) {
+                e.preventDefault();
+                onFocus?.();
+              }
+            }}
+            className="relative aspect-video overflow-hidden bg-muted cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           >
             <img src={clip.thumbnail} alt={clip.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
             <div className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity group-hover:opacity-100">
@@ -34,7 +47,16 @@ export function PlatformClipCard({ clip, onFocus }: { clip: PlatformClip; onFocu
               e.stopPropagation();
               onFocus?.();
             }}
-            className={`flex aspect-video items-center justify-center ${PLATFORM_STYLES[clip.platform]} p-6 text-center text-white cursor-pointer`}
+            role="button"
+            tabIndex={0}
+            aria-label={labels.focus}
+            onKeyDown={(e) => {
+              if (isActivationKey(e.key)) {
+                e.preventDefault();
+                onFocus?.();
+              }
+            }}
+            className={`flex aspect-video items-center justify-center ${PLATFORM_STYLES[clip.platform]} p-6 text-center text-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white`}
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider">{clip.platform}</p>
@@ -53,12 +75,12 @@ export function PlatformClipCard({ clip, onFocus }: { clip: PlatformClip; onFocu
           </div>
         </div>
       </div>
-      <div className="p-5 pt-0 flex gap-2">
-        <Button variant="secondary" className="flex-1 gap-1.5 text-xs" onClick={() => onFocus?.()}>
+        <div className="p-5 pt-0 flex gap-2">
+        <Button aria-label={labels.focus} variant="secondary" className="flex-1 gap-1.5 text-xs transition-transform hover:-translate-y-0.5" onClick={() => onFocus?.()}>
           <Play className="h-3.5 w-3.5" /> Enfoque
         </Button>
         <Button asChild variant="outline" className="flex-1 gap-1.5 text-xs">
-          <a href={clip.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+          <a aria-label={labels.original} href={clip.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
             Original <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </Button>

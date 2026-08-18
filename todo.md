@@ -55,3 +55,9 @@
 
 - [x] Excluir del total global las plataformas no disponibles, como Twitch cuando está deshabilitado.
 - [x] Documentar en la interfaz que la suma global combina las métricas de clips de las plataformas disponibles.
+
+- [x] Aplicar refinamientos visuales y accesibilidad no destructivos en las tarjetas de clips.
+- [x] Publicar metadatos SEO enriquecidos con Open Graph y Twitter Cards.
+- [x] Añadir validación específica de accesibilidad para foco visible, teclado y labels de PlatformClipCard.
+- [x] Completar og:url y una og:image válida antes del checkpoint SEO/UI final.
+- [x] Revisar preview final y confirmar que no hay regresiones de interacción antes de publicar.
