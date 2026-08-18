@@ -49,3 +49,4 @@
 - [x] Mostrar únicamente nombres en Discord y redactar correos de cualquier actor accidental.
 - [x] Permitir restaurar clips eliminados desde el panel y notificar la reversión usando solo el nombre.
 - [x] Añadir cuadro de confirmación antes de eliminar o restaurar clips desde el panel.
+- [x] Añadir historial global de clips eliminados y restaurados con nombre y fecha.

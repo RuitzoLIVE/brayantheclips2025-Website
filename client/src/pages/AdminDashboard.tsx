@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { ShieldAlert, ShieldCheck, Plus, Trash2, Users, ArrowLeft, Loader2, Video } from "lucide-react";
+import { ShieldAlert, ShieldCheck, Plus, Trash2, Users, ArrowLeft, Loader2, Video, History } from "lucide-react";
 import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
 import { PLATFORM_CLIPS } from "@/lib/platformClipData";
 import { getAdminConfirmationCopy } from "@/lib/adminConfirmationCopy";
+import { getAdminAuditActionLabel } from "@/lib/adminAuditCopy";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -36,6 +37,10 @@ export default function AdminDashboard() {
     enabled: accessQuery.data?.authorized === true,
   });
 
+  const auditLogsQuery = trpc.admin.listAuditLogs.useQuery(undefined, {
+    enabled: accessQuery.data?.authorized === true,
+  });
+
   const collabsQuery = trpc.admin.listCollaborators.useQuery(undefined, {
     enabled: accessQuery.data?.authorized === true,
   });
@@ -56,7 +61,7 @@ export default function AdminDashboard() {
     onError: (err) => toast.error(err.message),
   });
 
-  const [activeTab, setActiveTab] = useState<"clips" | "static-clips" | "collaborators">("clips");
+  const [activeTab, setActiveTab] = useState<"clips" | "static-clips" | "history" | "collaborators">("clips");
   const [pendingAction, setPendingAction] = useState<
     | { type: "delete-custom"; id: number; title: string }
     | { type: "hide-static"; clipId: string; title: string; platform: string }
@@ -227,6 +232,13 @@ export default function AdminDashboard() {
             <Trash2 className="h-4 w-4" /> Eliminar Clips Existentes
           </Button>
           <Button
+            variant={activeTab === "history" ? "default" : "outline"}
+            className="gap-2"
+            onClick={() => setActiveTab("history")}
+          >
+            <History className="h-4 w-4" /> Historial
+          </Button>
+          <Button
             variant={activeTab === "collaborators" ? "default" : "outline"}
             className="gap-2"
             onClick={() => setActiveTab("collaborators")}
@@ -235,7 +247,45 @@ export default function AdminDashboard() {
           </Button>
         </div>
 
-        {activeTab === "static-clips" ? (
+        {activeTab === "history" ? (
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-lg font-bold">Historial global de acciones</h3>
+              <p className="text-sm text-muted-foreground">Consulta las eliminaciones y restauraciones recientes realizadas por administradores autorizados. Los correos electrónicos no se almacenan en este registro.</p>
+            </div>
+            {auditLogsQuery.isLoading ? (
+              <div className="rounded-2xl border border-border bg-card p-12 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" /></div>
+            ) : auditLogsQuery.data?.length === 0 ? (
+              <div className="rounded-2xl border border-border/60 bg-card p-12 text-center text-muted-foreground">
+                Todavía no hay eliminaciones ni restauraciones registradas.
+              </div>
+            ) : (
+              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                <div className="divide-y divide-border/60">
+                  {auditLogsQuery.data?.map((log) => {
+                    const restored = log.action === "restored";
+                    return (
+                      <div key={log.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <div className={`mt-0.5 rounded-full p-2 ${restored ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"}`}>
+                            {restored ? <History className="h-4 w-4" /> : <Trash2 className="h-4 w-4" />}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-foreground truncate">{log.clipTitle}</p>
+                            <p className="text-xs text-muted-foreground">{getAdminAuditActionLabel(log.action)} · {log.platform} · por {log.adminName}</p>
+                          </div>
+                        </div>
+                        <time className="shrink-0 text-xs text-muted-foreground sm:text-right" dateTime={log.createdAt.toISOString()}>
+                          {log.createdAt.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}
+                        </time>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : activeTab === "static-clips" ? (
           <div className="space-y-6">
             <div>
               <h3 className="text-lg font-bold">Clips estáticos publicados en el sitio</h3>

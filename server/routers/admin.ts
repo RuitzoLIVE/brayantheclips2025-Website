@@ -2,8 +2,8 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { customClips, adminCollaborators, users, hiddenClips } from "../../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { customClips, adminCollaborators, users, hiddenClips, adminAuditLogs } from "../../drizzle/schema";
+import { desc, eq } from "drizzle-orm";
 import { notifyDiscordClipChange } from "../discord";
 
 const OWNER_OPEN_ID = process.env.OWNER_OPEN_ID?.trim();
@@ -109,12 +109,19 @@ export const adminRouter = router({
       await db.delete(customClips).where(eq(customClips.id, input.id));
 
       if (clip) {
+        const adminName = ctx.user.name || "Administrador autorizado";
+        await db.insert(adminAuditLogs).values({
+          action: "deleted",
+          clipTitle: clip.title,
+          platform: clip.platform,
+          adminName,
+        });
         await notifyDiscordClipChange({
           action: "deleted",
           title: clip.title,
           platform: clip.platform,
           url: clip.url,
-          actor: ctx.user.name || "Administrador autorizado",
+          actor: adminName,
         });
       }
 
@@ -141,12 +148,19 @@ export const adminRouter = router({
         hiddenBy: ctx.user.name || "Administrador autorizado",
       }).onDuplicateKeyUpdate({ set: { title: input.title } });
 
+      const adminName = ctx.user.name || "Administrador autorizado";
+      await db.insert(adminAuditLogs).values({
+        action: "deleted",
+        clipTitle: input.title,
+        platform: input.platform,
+        adminName,
+      });
       await notifyDiscordClipChange({
         action: "deleted",
         title: input.title,
         platform: input.platform,
         url: `Estático (${input.clipId})`,
-        actor: ctx.user.name || "Administrador autorizado",
+        actor: adminName,
       });
 
       return { success: true };
@@ -163,17 +177,31 @@ export const adminRouter = router({
       await db.delete(hiddenClips).where(eq(hiddenClips.clipId, input.clipId));
 
       if (hidden) {
+        const adminName = ctx.user.name || "Administrador autorizado";
+        await db.insert(adminAuditLogs).values({
+          action: "restored",
+          clipTitle: hidden.title,
+          platform: hidden.platform,
+          adminName,
+        });
         await notifyDiscordClipChange({
           action: "restored",
           title: hidden.title,
           platform: hidden.platform,
           url: `Estático (${hidden.clipId})`,
-          actor: ctx.user.name || "Administrador autorizado",
+          actor: adminName,
         });
       }
 
       return { success: true };
     }),
+
+  listAuditLogs: protectedProcedure.query(async ({ ctx }) => {
+    await verifyAdmin(ctx.user);
+    const db = await getDb();
+    if (!db) return [];
+    return await db.select().from(adminAuditLogs).orderBy(desc(adminAuditLogs.createdAt)).limit(100);
+  }),
 
   listCollaborators: protectedProcedure.query(async ({ ctx }) => {
     await verifyAdmin(ctx.user);

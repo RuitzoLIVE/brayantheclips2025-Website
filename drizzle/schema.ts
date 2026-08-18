@@ -92,3 +92,18 @@ export const hiddenClips = mysqlTable("hidden_clips", {
 
 export type HiddenClip = typeof hiddenClips.$inferSelect;
 export type InsertHiddenClip = typeof hiddenClips.$inferInsert;
+
+/**
+ * Global audit log for administrative actions (deletions and restorations).
+ */
+export const adminAuditLogs = mysqlTable("admin_audit_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  action: varchar("action", { length: 32 }).notNull(), // "added" | "deleted" | "restored"
+  clipTitle: text("clipTitle").notNull(),
+  platform: varchar("platform", { length: 32 }).notNull(),
+  adminName: varchar("adminName", { length: 255 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AdminAuditLog = typeof adminAuditLogs.$inferSelect;
+export type InsertAdminAuditLog = typeof adminAuditLogs.$inferInsert;
