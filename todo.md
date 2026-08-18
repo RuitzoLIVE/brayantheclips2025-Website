@@ -66,5 +66,24 @@
 
 - [x] Publicar archivo HTML de verificación de Google Search Console en la raíz pública; queda pendiente pulsar Verificar en Google.
 
-- [ ] Verificar la propiedad en Google Search Console usando el archivo HTML publicado.
-- [ ] Enviar https://brayantheclips2025.manus.space/sitemap.xml en Google Search Console y comprobar su estado.
+- [x] Verificar la propiedad en Google Search Console usando el archivo HTML publicado.
+- [x] Enviar https://brayantheclips2025.manus.space/sitemap.xml en Google Search Console y comprobar su estado.
+
+- [x] Verificar la propiedad del dominio en Google Search Console y registrar `sitemap.xml`.
+- [x] Integrar metadatos JSON-LD estructurados (Schema.org) en `client/index.html` para rich snippets.
+- [x] Ejecutar suite completa de 60 pruebas unitarias con éxito y verificar compilación en producción.
+
+- [x] Convertir el tema oscuro azul océano actual a una paleta AMOLED con fondo negro puro.
+- [x] Revisar contraste, tarjetas, navegación, bordes, estados hover/focus y legibilidad en modo AMOLED.
+- [x] Ejecutar pruebas, verificar preview y publicar el cambio AMOLED en un checkpoint.
+
+- [x] Verificar explícitamente en preview los estados hover/focus, contraste de navegación, bordes y tarjetas en modo AMOLED, dejando evidencia clara.
+- [x] Guardar un checkpoint posterior a los cambios AMOLED y confirmar la publicación.
+
+- [x] Verificar en preview el hover real, el foco visible, el contraste de navegación y los bordes/superficies de al menos una tarjeta AMOLED con evidencia clara.
+- [x] Guardar un checkpoint posterior a los cambios AMOLED y confirmar que la versión publicada los incluye.
+
+- [x] Verificar el tema AMOLED en viewport móvil, incluyendo menú compacto, navegación, tarjetas, filtros, switch y comentarios.
+- [x] Confirmar contraste y ausencia de desbordamiento en la experiencia móvil AMOLED, y dejar evidencia en preview.
+
+- [ ] Guardar un nuevo checkpoint después de los cambios AMOLED y confirmar que esa versión publicada incluye la paleta AMOLED y las validaciones responsive/móviles.
