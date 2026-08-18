@@ -42,3 +42,4 @@
 
 - [x] Conectar el aviso "Deshabilitado temporalmente" de Twitch a un estado condicional de error o no disponibilidad de la fuente.
 - [x] Verificar el switch y los clips filtrados en producción y guardar el checkpoint definitivo.
+- [x] Añadir tooltip accesible al switch de Twitch para explicar la indisponibilidad temporal.

@@ -23,7 +23,7 @@ export default function Home() {
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<ClipPlatform>("twitch");
-  const [twitchUnavailable, setTwitchUnavailable] = useState(false);
+  const [twitchUnavailable, setTwitchUnavailable] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const activePlatformClips = useMemo(() => {
@@ -235,7 +235,11 @@ export default function Home() {
                 <h3 className="text-xl font-bold text-foreground">Clips dedicados a Brayan · {PLATFORM_LABELS[selectedPlatform]}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Solo contenido disponible y verificable; el autor puede ser Brayan o un tercero.</p>
               </div>
-              <PlatformClipSwitch value={selectedPlatform} onChange={(platform) => { setSelectedPlatform(platform); setSelectedCategory(null); }} />
+              <PlatformClipSwitch
+                value={selectedPlatform}
+                onChange={(platform) => { setSelectedPlatform(platform); setSelectedCategory(null); }}
+                disabledPlatforms={{ twitch: twitchUnavailable }}
+              />
             </div>
 
             {selectedPlatform === "kick" && (
