@@ -63,3 +63,8 @@
 - [x] Revisar preview final y confirmar que no hay regresiones de interacción antes de publicar.
 
 - [x] Crear sitemap.xml y robots.txt con rutas públicas y exclusión de /admin.
+
+- [x] Publicar archivo HTML de verificación de Google Search Console en la raíz pública; queda pendiente pulsar Verificar en Google.
+
+- [ ] Verificar la propiedad en Google Search Console usando el archivo HTML publicado.
+- [ ] Enviar https://brayantheclips2025.manus.space/sitemap.xml en Google Search Console y comprobar su estado.
