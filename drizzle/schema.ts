@@ -41,3 +41,39 @@ export const comments = mysqlTable("comments", {
 
 export type Comment = typeof comments.$inferSelect;
 export type InsertComment = typeof comments.$inferInsert;
+
+/**
+ * Custom clips managed exclusively through the Admin Suite.
+ */
+export const customClips = mysqlTable("custom_clips", {
+  id: int("id").autoincrement().primaryKey(),
+  platform: varchar("platform", { length: 32 }).notNull(),
+  title: text("title").notNull(),
+  url: text("url").notNull(),
+  thumbnail: text("thumbnail"),
+  duration: varchar("duration", { length: 16 }),
+  date: varchar("date", { length: 64 }).notNull(),
+  category: varchar("category", { length: 32 }),
+  description: text("description"),
+  metricLabel: varchar("metricLabel", { length: 32 }).notNull(),
+  metricValue: int("metricValue").notNull(),
+  createdBy: varchar("createdBy", { length: 255 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type CustomClip = typeof customClips.$inferSelect;
+export type InsertCustomClip = typeof customClips.$inferInsert;
+
+/**
+ * Authorized collaborators who can access the admin suite alongside the owner.
+ */
+export const adminCollaborators = mysqlTable("admin_collaborators", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  name: varchar("name", { length: 255 }).notNull(),
+  addedBy: varchar("addedBy", { length: 255 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AdminCollaborator = typeof adminCollaborators.$inferSelect;
+export type InsertAdminCollaborator = typeof adminCollaborators.$inferInsert;

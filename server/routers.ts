@@ -5,6 +5,7 @@ import { clipsRouter } from "./routers/clips";
 import { kickRouter } from "./routers/kick";
 import { siteRouter } from "./routers/site";
 import { youtubeRouter } from "./routers/youtube";
+import { adminRouter } from "./routers/admin";
 import { COOKIE_NAME } from "@shared/const";
 
 export const appRouter = router({
@@ -23,6 +24,7 @@ export const appRouter = router({
   kick: kickRouter,
   site: siteRouter,
   youtube: youtubeRouter,
+  admin: adminRouter,
 });
 
 export type AppRouter = typeof appRouter;

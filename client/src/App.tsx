@@ -9,6 +9,7 @@ import SearchPage from "./pages/SearchPage";
 import YouTubeHub from "./pages/YouTubeHub";
 import InstagramHub from "./pages/InstagramHub";
 import KickHub from "./pages/KickHub";
+import AdminDashboard from "./pages/AdminDashboard";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -20,6 +21,7 @@ function Router() {
       <Route path={"/youtube"} component={YouTubeHub} />
       <Route path={"/instagram"} component={InstagramHub} />
       <Route path={"/kick"} component={KickHub} />
+      <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/enlaces"} component={Links} />
       <Route path={"/buscar"} component={SearchPage} />
       <Route path={"/404"} component={NotFound} />

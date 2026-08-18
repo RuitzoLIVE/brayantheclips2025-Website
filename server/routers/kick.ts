@@ -61,7 +61,13 @@ async function getKickAppToken() {
     headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
     body,
   });
-  const payload = await response.json() as KickTokenResponse;
+  const text = await response.text();
+  let payload: KickTokenResponse = {};
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    payload = { message: text.slice(0, 100) || "Error de red o respuesta HTML no JSON" };
+  }
   if (!response.ok || !payload.access_token) {
     throw new TRPCError({ code: "UNAUTHORIZED", message: payload.message || payload.error || "Kick rechazó las credenciales de la aplicación." });
   }

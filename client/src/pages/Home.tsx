@@ -5,7 +5,7 @@ import { PlatformClipSwitch } from "@/components/PlatformClipSwitch";
 import { ClipGalleryControls, type ClipMetricFilter, type ClipSortOption } from "@/components/ClipGalleryControls";
 import { ClipFocusModal } from "@/components/ClipFocusModal";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -33,9 +33,31 @@ export default function Home() {
   const [metricFilter, setMetricFilter] = useState<ClipMetricFilter>("all");
   const [focusedClip, setFocusedClip] = useState<any | null>(null);
 
+  const adminClipsQuery = trpc.admin.listCustomClips.useQuery(undefined, {
+    staleTime: 60 * 1000,
+  });
+
   const activePlatformClips = useMemo(() => {
     if (selectedPlatform === "twitch" && twitchUnavailable) return [];
-    let clipsList = [...PLATFORM_CLIPS[selectedPlatform]];
+    
+    const baseClips = PLATFORM_CLIPS[selectedPlatform];
+    const customForPlatform = (adminClipsQuery.data || [])
+      .filter((c) => c.platform === selectedPlatform)
+      .map((c) => ({
+        id: `custom-${c.id}`,
+        platform: c.platform as ClipPlatform,
+        title: c.title,
+        url: c.url,
+        thumbnail: c.thumbnail || undefined,
+        duration: c.duration || undefined,
+        date: c.date,
+        category: c.category || undefined,
+        description: c.description || undefined,
+        metricLabel: c.metricLabel,
+        metricValue: c.metricValue,
+      }));
+
+    let clipsList = [...customForPlatform, ...baseClips];
 
     if (selectedPlatform === "twitch" && selectedCategory) {
       clipsList = clipsList.filter((clip) => clip.category === selectedCategory);
@@ -49,7 +71,7 @@ export default function Home() {
     clipsList = sortClips(clipsList, sortBy);
 
     return clipsList;
-  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter]);
+  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
   const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
@@ -92,6 +114,12 @@ export default function Home() {
                   Kick Hub
                 </Button>
               </Link>
+              <Link href="/admin">
+                <Button variant="outline" className="gap-2 border-primary/40 bg-primary/10 text-primary hover:bg-primary/20">
+                  <ShieldCheck className="w-4 h-4" />
+                  Panel Admin
+                </Button>
+              </Link>
               <SocialDropdown />
             </div>
             <div className="flex items-center gap-2 md:hidden">
@@ -129,6 +157,12 @@ export default function Home() {
                 <Button variant="ghost" className="w-full justify-start gap-2 text-emerald-600 dark:text-emerald-400">
                   <Radio className="w-4 h-4" />
                   Kick Hub
+                </Button>
+              </Link>
+              <Link href="/admin" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start gap-2 text-primary">
+                  <ShieldCheck className="w-4 h-4" />
+                  Panel Admin (Propietario)
                 </Button>
               </Link>
               <div className="border-t border-border/50 pt-2">

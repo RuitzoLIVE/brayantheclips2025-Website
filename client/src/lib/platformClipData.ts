@@ -2,6 +2,8 @@ import { clips } from "@/lib/clipsData";
 import { instagramReels, youtubeVideos } from "@/lib/socialMediaData";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 
+// Nota: Los clips personalizados de la base de datos se cargan dinámicamente o se integran en tiempo de ejecución.
+
 export type ClipPlatform = "twitch" | "youtube" | "instagram" | "kick";
 
 export type PlatformClip = {
