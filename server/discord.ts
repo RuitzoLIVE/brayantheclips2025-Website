@@ -1,5 +1,5 @@
 type ClipNotification = {
-  action: "added" | "deleted";
+  action: "added" | "deleted" | "restored";
   title: string;
   platform: string;
   url: string;
@@ -11,16 +11,31 @@ type ClipNotification = {
 const DISCORD_COLORS = {
   added: 0x22c55e,
   deleted: 0xef4444,
+  restored: 0x3b82f6,
 } as const;
 
 export async function notifyDiscordClipChange(notification: ClipNotification) {
   const webhookUrl = process.env.DISCORD_WEBHOOK_URL?.trim();
   if (!webhookUrl) return { sent: false, reason: "missing_webhook" } as const;
 
-  const actionLabel = notification.action === "added" ? "Clip añadido" : "Clip eliminado";
+  // Sanitizar el nombre del actor para evitar que se filtre un correo electrónico
+  let safeActor = notification.actor || "Propietario";
+  if (safeActor.includes("@")) {
+    const parts = safeActor.split("@");
+    safeActor = parts[0].replace(/[._-]/g, " ") || "Administrador Autorizado";
+    // Capitalizar
+    safeActor = safeActor.charAt(0).toUpperCase() + safeActor.slice(1);
+  }
+
+  const actionLabel =
+    notification.action === "added"
+      ? "Clip añadido"
+      : notification.action === "restored"
+      ? "Clip restaurado"
+      : "Clip eliminado";
   const fields = [
     { name: "Plataforma", value: notification.platform, inline: true },
-    { name: "Administrador", value: notification.actor, inline: true },
+    { name: "Administrador", value: safeActor, inline: true },
     { name: "URL", value: notification.url, inline: false },
   ];
 

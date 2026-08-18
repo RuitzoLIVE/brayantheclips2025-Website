@@ -46,3 +46,5 @@
 - [x] Añadir filtros y ordenamiento de clips por métrica, fecha y relevancia.
 - [x] Añadir modo de enfoque con previsualización ampliada del clip seleccionado.
 - [x] Integrar Webhook de Discord para notificar altas y bajas de clips en la suite administrativa.
+- [x] Mostrar únicamente nombres en Discord y redactar correos de cualquier actor accidental.
+- [x] Permitir restaurar clips eliminados desde el panel y notificar la reversión usando solo el nombre.

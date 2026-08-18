@@ -82,7 +82,7 @@ export const adminRouter = router({
         description: input.description || null,
         metricLabel: input.metricLabel,
         metricValue: input.metricValue,
-        createdBy: ctx.user.email || ctx.user.name || "Propietario",
+        createdBy: ctx.user.name || "Administrador autorizado",
       });
 
       await notifyDiscordClipChange({
@@ -92,7 +92,7 @@ export const adminRouter = router({
         url: input.url,
         metricValue: input.metricValue,
         metricLabel: input.metricLabel,
-        actor: ctx.user.email || ctx.user.name || "Propietario",
+        actor: ctx.user.name || "Administrador autorizado",
       });
 
       return { success: true };
@@ -114,7 +114,7 @@ export const adminRouter = router({
           title: clip.title,
           platform: clip.platform,
           url: clip.url,
-          actor: ctx.user.email || ctx.user.name || "Propietario",
+          actor: ctx.user.name || "Administrador autorizado",
         });
       }
 
@@ -138,7 +138,7 @@ export const adminRouter = router({
         clipId: input.clipId,
         title: input.title,
         platform: input.platform,
-        hiddenBy: ctx.user.email || ctx.user.name || "Propietario",
+        hiddenBy: ctx.user.name || "Administrador autorizado",
       }).onDuplicateKeyUpdate({ set: { title: input.title } });
 
       await notifyDiscordClipChange({
@@ -146,7 +146,7 @@ export const adminRouter = router({
         title: input.title,
         platform: input.platform,
         url: `Estático (${input.clipId})`,
-        actor: ctx.user.email || ctx.user.name || "Propietario",
+        actor: ctx.user.name || "Administrador autorizado",
       });
 
       return { success: true };
@@ -159,7 +159,19 @@ export const adminRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Base de datos no disponible." });
 
+      const [hidden] = await db.select().from(hiddenClips).where(eq(hiddenClips.clipId, input.clipId)).limit(1);
       await db.delete(hiddenClips).where(eq(hiddenClips.clipId, input.clipId));
+
+      if (hidden) {
+        await notifyDiscordClipChange({
+          action: "restored",
+          title: hidden.title,
+          platform: hidden.platform,
+          url: `Estático (${hidden.clipId})`,
+          actor: ctx.user.name || "Administrador autorizado",
+        });
+      }
+
       return { success: true };
     }),
 
