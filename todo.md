@@ -36,6 +36,9 @@
 
 - [x] Verificar uno por uno los enlaces seleccionados de Twitch, YouTube, Instagram y Kick y retirar los que estén rotos o no estén dedicados claramente a Brayan.
 - [x] Sustituir el filtrado heurístico por listas curadas y verificadas por plataforma.
-- [ ] Publicar el artefacto final y verificar en producción el switch, los estados vacíos y el contenido filtrado de Todos los Clips.
+- [x] Publicar el artefacto final y verificar en producción el switch, los estados vacíos y el contenido filtrado de Todos los Clips.
 
-- [ ] Mostrar el mensaje "Deshabilitado temporalmente" en la pestaña de Twitch cuando su fuente devuelva errores o no esté disponible.
+- [x] Mostrar el mensaje "Deshabilitado temporalmente" en la pestaña de Twitch cuando su fuente devuelva errores o no esté disponible.
+
+- [x] Conectar el aviso "Deshabilitado temporalmente" de Twitch a un estado condicional de error o no disponibilidad de la fuente.
+- [x] Verificar el switch y los clips filtrados en producción y guardar el checkpoint definitivo.

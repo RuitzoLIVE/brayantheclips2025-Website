@@ -23,13 +23,15 @@ export default function Home() {
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<ClipPlatform>("twitch");
+  const [twitchUnavailable, setTwitchUnavailable] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const activePlatformClips = useMemo(() => {
+    if (selectedPlatform === "twitch" && twitchUnavailable) return [];
     const platformClips = PLATFORM_CLIPS[selectedPlatform];
     if (selectedPlatform !== "twitch" || !selectedCategory) return platformClips;
     return platformClips.filter((clip) => clip.category === selectedCategory);
-  }, [selectedCategory, selectedPlatform]);
+  }, [selectedCategory, selectedPlatform, twitchUnavailable]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
   const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
@@ -249,7 +251,7 @@ export default function Home() {
               </article>
             )}
 
-            {selectedPlatform === "twitch" ? (
+            {selectedPlatform === "twitch" && twitchUnavailable ? (
               <div className="rounded-2xl border border-amber-500/30 bg-card p-8 text-center shadow-sm space-y-3">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   <AlertTriangle className="h-6 w-6" />
@@ -258,6 +260,7 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground max-w-md mx-auto">
                   El canal de Twitch y sus clips se encuentran temporalmente deshabilitados debido al estado actual del canal. Puedes explorar las demás plataformas mediante el switch superior.
                 </p>
+                <Button variant="outline" size="sm" onClick={() => setTwitchUnavailable(false)} className="mt-2">Reintentar conexión</Button>
               </div>
             ) : (
               <>
