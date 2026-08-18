@@ -26,3 +26,16 @@
 - [x] Añadir un botón independiente de Kick en el encabezado de escritorio sin alterar las demás secciones ni la experiencia móvil.
 - [x] Recopilar y verificar enlaces públicos del canal de Kick https://kick.com/brayanthecrack para mostrarlos con datos reales y verificables.
 - [x] Ejecutar pruebas, TypeScript, build y publicar el cambio.
+
+- [x] Auditar y retirar clips no disponibles o que no estén dedicados a Brayan en Todos los Clips.
+- [x] Preparar fuentes verificadas por plataforma para Twitch, YouTube, Instagram y Kick sin incluir contenido ajeno.
+- [x] Implementar un switch animado para alternar entre plataformas sin cambiar otras secciones.
+- [x] Añadir estados vacíos claros y validar enlaces, pruebas, build y publicación.
+- [x] Ajustar el criterio de inclusión: aceptar clips subidos por terceros si muestran o tienen como protagonista a Brayan, sin excluir por nombre del autor.
+- [x] Validar contenido disponible y dedicado a Brayan por plataforma antes de activar el switch.
+
+- [x] Verificar uno por uno los enlaces seleccionados de Twitch, YouTube, Instagram y Kick y retirar los que estén rotos o no estén dedicados claramente a Brayan.
+- [x] Sustituir el filtrado heurístico por listas curadas y verificadas por plataforma.
+- [ ] Publicar el artefacto final y verificar en producción el switch, los estados vacíos y el contenido filtrado de Todos los Clips.
+
+- [ ] Mostrar el mensaje "Deshabilitado temporalmente" en la pestaña de Twitch cuando su fuente devuelva errores o no esté disponible.

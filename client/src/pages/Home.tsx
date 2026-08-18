@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
-import { ClipCard } from "@/components/ClipCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
-import { clips } from "@/lib/clipsData";
+import { PlatformClipCard } from "@/components/PlatformClipCard";
+import { PlatformClipSwitch } from "@/components/PlatformClipSwitch";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, AlertCircle } from "lucide-react";
 import { Link } from "wouter";
@@ -13,6 +13,7 @@ import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 import { SocialDropdown } from "@/components/SocialDropdown";
 import { trpc } from "@/lib/trpc";
+import { PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
 
 export default function Home() {
   const { user } = useAuth();
@@ -21,14 +22,18 @@ export default function Home() {
     refetchOnWindowFocus: false,
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedPlatform, setSelectedPlatform] = useState<ClipPlatform>("twitch");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const filteredClips = useMemo(() => {
-    if (!selectedCategory) return clips;
-    return clips.filter((clip) => clip.category === selectedCategory);
-  }, [selectedCategory]);
+  const activePlatformClips = useMemo(() => {
+    const platformClips = PLATFORM_CLIPS[selectedPlatform];
+    if (selectedPlatform !== "twitch" || !selectedCategory) return platformClips;
+    return platformClips.filter((clip) => clip.category === selectedCategory);
+  }, [selectedCategory, selectedPlatform]);
 
-  const totalViews = clips.reduce((sum, clip) => sum + clip.views, 0);
+  const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
+  const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
+  const platformMetricLabel = selectedPlatform === "instagram" ? "Me gusta" : "Visualizaciones";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
@@ -160,16 +165,16 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground">Total de Clips</p>
-              <p className="text-2xl font-bold text-primary">{clips.length}</p>
+              <p className="text-sm text-muted-foreground">Clips visibles</p>
+              <p className="text-2xl font-bold text-primary">{activePlatformClips.length}</p>
             </div>
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground">Visualizaciones</p>
-              <p className="text-2xl font-bold text-primary">{totalViews}</p>
+              <p className="text-sm text-muted-foreground">{platformMetricLabel}</p>
+              <p className="text-2xl font-bold text-primary">{totalPlatformMetric}</p>
             </div>
             <div className="p-4 rounded-lg bg-card border border-border">
-              <p className="text-sm text-muted-foreground">Más Popular</p>
-              <p className="text-2xl font-bold text-primary">{clips[0].views}</p>
+              <p className="text-sm text-muted-foreground">Más popular</p>
+              <p className="text-2xl font-bold text-primary">{mostPopularMetric}</p>
             </div>
           </div>
         </div>
@@ -204,87 +209,69 @@ export default function Home() {
       {/* Main Content */}
       <section className="container pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sidebar Filter */}
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
-              <CategoryFilter
-                selectedCategory={selectedCategory}
-                onCategoryChange={setSelectedCategory}
-              />
-              <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
+              {selectedPlatform === "twitch" ? (
+                <CategoryFilter selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} />
+              ) : (
+                <div className="rounded-xl border border-border/50 bg-card p-4">
+                  <h4 className="font-semibold text-sm text-foreground">Contenido dedicado</h4>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">Se muestran publicaciones disponibles que tienen a Brayan como protagonista o tema principal.</p>
+                </div>
+              )}
+              <div className="space-y-2 rounded-xl border border-border/50 bg-card p-4">
                 <h4 className="font-semibold text-sm text-foreground">Estadísticas</h4>
-                <p className="text-xs text-muted-foreground">
-                  Clips mostrados: <span className="font-medium text-foreground">{filteredClips.length}</span>
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Total views: <span className="font-medium text-foreground">{totalViews}</span>
-                </p>
+                <p className="text-xs text-muted-foreground">Clips mostrados: <span className="font-medium text-foreground">{activePlatformClips.length}</span></p>
+                <p className="text-xs text-muted-foreground">Métricas agregadas: <span className="font-medium text-foreground">{activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0).toLocaleString("es-MX")}</span></p>
               </div>
             </div>
           </aside>
 
-          {/* Clips Grid */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold text-foreground">
-                {selectedCategory ? `Categoría: ${selectedCategory}` : "Todos los Clips"}
-              </h3>
-              <p className="text-xs text-muted-foreground">Twitch y fuentes oficiales verificadas</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredClips.map((clip) => (
-                <ClipCard key={clip.id} clip={clip} />
-              ))}
-
-              {!selectedCategory && (
-                <article className="rounded-2xl bg-card border border-emerald-500/30 overflow-hidden shadow-sm md:col-span-2">
-                  <div className="bg-emerald-600 p-5 text-white">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
-                        <Radio className="h-5 w-5" />
-                        <span className="text-sm font-semibold uppercase tracking-wide">Kick · Canal oficial</span>
-                      </div>
-                      <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium">
-                        {kickQuery.data?.isLive ? "En directo" : "Offline"}
-                      </span>
-                    </div>
-                    <h4 className="mt-3 text-xl font-bold">brayanthecrack en Kick</h4>
-                    <p className="mt-1 text-sm text-emerald-100">
-                      {kickQuery.data?.isLive ? kickQuery.data.streamTitle || "Transmisión activa" : "No hay transmisión activa en este momento."}
-                    </p>
-                  </div>
-                  <div className="space-y-4 p-5">
-                    {kickQuery.isLoading && <p className="text-sm text-muted-foreground">Actualizando métricas públicas de Kick…</p>}
-                    {kickQuery.isError && (
-                      <div role="alert" className="flex items-start gap-2 text-sm text-red-700 dark:text-red-300">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                        <span>No se pudieron actualizar las métricas de Kick: {kickQuery.error.message}</span>
-                      </div>
-                    )}
-                    {kickQuery.data && (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                        <div className="flex items-center gap-2 text-muted-foreground"><Eye className="h-4 w-4 text-emerald-600" /> Espectadores: <strong className="text-foreground">{kickQuery.data.isLive ? kickQuery.data.viewerCount.toLocaleString("es-MX") : "—"}</strong></div>
-                        <div className="flex items-center gap-2 text-muted-foreground"><Radio className="h-4 w-4 text-emerald-600" /> Categoría: <strong className="text-foreground">{kickQuery.data.category || "—"}</strong></div>
-                        <div className="flex items-center gap-2 text-muted-foreground"><RefreshCw className="h-4 w-4 text-emerald-600" /> Consulta: <strong className="text-foreground">{new Date(kickQuery.data.fetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</strong></div>
-                      </div>
-                    )}
-                    <p className="text-xs leading-5 text-muted-foreground">La API oficial actual de Kick no expone un listado de clips; esta tarjeta muestra únicamente datos verificables y enlaza al Hub para consultar el canal.</p>
-                    <div className="flex flex-wrap gap-2">
-                      <Link href="/kick">
-                        <Button variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 gap-2">Abrir Kick Hub <ExternalLink className="h-4 w-4" /></Button>
-                      </Link>
-                      <Button variant="outline" onClick={() => void kickQuery.refetch()} disabled={kickQuery.isFetching} className="gap-2">Actualizar métricas <RefreshCw className={`h-4 w-4 ${kickQuery.isFetching ? "animate-spin" : ""}`} /></Button>
-                    </div>
-                  </div>
-                </article>
-              )}
-            </div>
-
-            {filteredClips.length === 0 && (
-              <div className="text-center py-16 bg-card rounded-xl border border-border/50">
-                <p className="text-muted-foreground">No hay clips en esta categoría.</p>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-foreground">Clips dedicados a Brayan · {PLATFORM_LABELS[selectedPlatform]}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Solo contenido disponible y verificable; el autor puede ser Brayan o un tercero.</p>
               </div>
+              <PlatformClipSwitch value={selectedPlatform} onChange={(platform) => { setSelectedPlatform(platform); setSelectedCategory(null); }} />
+            </div>
+
+            {selectedPlatform === "kick" && (
+              <article className="rounded-2xl border border-emerald-500/30 bg-card p-5 shadow-sm">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Métricas públicas de Kick</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{kickQuery.data?.isLive ? `En directo: ${kickQuery.data.streamTitle || "Transmisión activa"}` : "Brayanthecrack está offline en Kick."}</p>
+                  </div>
+                  <Button variant="outline" onClick={() => void kickQuery.refetch()} disabled={kickQuery.isFetching} className="gap-2"><RefreshCw className={`h-4 w-4 ${kickQuery.isFetching ? "animate-spin" : ""}`} />Actualizar métricas</Button>
+                </div>
+                {kickQuery.data && <div className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3"><span className="text-muted-foreground">Espectadores: <strong className="text-foreground">{kickQuery.data.isLive ? kickQuery.data.viewerCount.toLocaleString("es-MX") : "—"}</strong></span><span className="text-muted-foreground">Categoría: <strong className="text-foreground">{kickQuery.data.category || "—"}</strong></span><span className="text-muted-foreground">Consulta: <strong className="text-foreground">{new Date(kickQuery.data.fetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</strong></span></div>}
+              </article>
+            )}
+
+            {selectedPlatform === "twitch" ? (
+              <div className="rounded-2xl border border-amber-500/30 bg-card p-8 text-center shadow-sm space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <AlertTriangle className="h-6 w-6" />
+                </div>
+                <h4 className="text-lg font-bold text-foreground">Deshabilitado temporalmente</h4>
+                <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                  El canal de Twitch y sus clips se encuentran temporalmente deshabilitados debido al estado actual del canal. Puedes explorar las demás plataformas mediante el switch superior.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {activePlatformClips.map((clip) => <PlatformClipCard key={clip.id} clip={clip} />)}
+                </div>
+
+                {activePlatformClips.length === 0 && (
+                  <div className="rounded-xl border border-border/50 bg-card py-16 text-center">
+                    <p className="font-semibold text-foreground">No hay clips verificables de Brayan en {PLATFORM_LABELS[selectedPlatform]}.</p>
+                    <p className="mt-2 text-xs text-muted-foreground">Prueba otra plataforma o vuelve cuando haya contenido público disponible.</p>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
