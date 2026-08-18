@@ -7,6 +7,17 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
 import { PLATFORM_CLIPS } from "@/lib/platformClipData";
+import { getAdminConfirmationCopy } from "@/lib/adminConfirmationCopy";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function AdminDashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -46,6 +57,12 @@ export default function AdminDashboard() {
   });
 
   const [activeTab, setActiveTab] = useState<"clips" | "static-clips" | "collaborators">("clips");
+  const [pendingAction, setPendingAction] = useState<
+    | { type: "delete-custom"; id: number; title: string }
+    | { type: "hide-static"; clipId: string; title: string; platform: string }
+    | { type: "restore-static"; clipId: string; title: string; platform: string }
+    | null
+  >(null);
 
   // Form states for new clip
   const [platform, setPlatform] = useState<"twitch" | "youtube" | "instagram" | "kick">("twitch");
@@ -90,6 +107,24 @@ export default function AdminDashboard() {
     },
     onError: (err) => toast.error(err.message),
   });
+
+  const confirmPendingAction = () => {
+    if (!pendingAction) return;
+
+    if (pendingAction.type === "delete-custom") {
+      deleteClipMutation.mutate({ id: pendingAction.id });
+    } else if (pendingAction.type === "hide-static") {
+      hideStaticClipMutation.mutate({
+        clipId: pendingAction.clipId,
+        title: pendingAction.title,
+        platform: pendingAction.platform,
+      });
+    } else {
+      restoreStaticClipMutation.mutate({ clipId: pendingAction.clipId });
+    }
+
+    setPendingAction(null);
+  };
 
   const removeCollabMutation = trpc.admin.removeCollaborator.useMutation({
     onSuccess: () => {
@@ -228,7 +263,7 @@ export default function AdminDashboard() {
                           variant="outline"
                           size="sm"
                           disabled={restoreStaticClipMutation.isPending}
-                          onClick={() => restoreStaticClipMutation.mutate({ clipId: clip.id })}
+                          onClick={() => setPendingAction({ type: "restore-static", clipId: clip.id, title: clip.title, platform: clip.platform })}
                           className="shrink-0"
                         >
                           Restaurar
@@ -238,7 +273,7 @@ export default function AdminDashboard() {
                           variant="destructive"
                           size="sm"
                           disabled={hideStaticClipMutation.isPending}
-                          onClick={() => hideStaticClipMutation.mutate({ clipId: clip.id, title: clip.title, platform: clip.platform })}
+                          onClick={() => setPendingAction({ type: "hide-static", clipId: clip.id, title: clip.title, platform: clip.platform })}
                           className="gap-1.5 shrink-0"
                         >
                           <Trash2 className="h-4 w-4" /> Eliminar
@@ -401,7 +436,7 @@ export default function AdminDashboard() {
                         variant="destructive"
                         size="sm"
                         disabled={deleteClipMutation.isPending}
-                        onClick={() => deleteClipMutation.mutate({ id: clip.id })}
+                        onClick={() => setPendingAction({ type: "delete-custom", id: clip.id, title: clip.title })}
                         className="gap-1.5 shrink-0"
                       >
                         <Trash2 className="h-4 w-4" /> Eliminar
@@ -488,6 +523,27 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
+        <AlertDialog open={Boolean(pendingAction)} onOpenChange={(open) => !open && setPendingAction(null)}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>
+                {getAdminConfirmationCopy(pendingAction?.type === "restore-static" ? "restore" : "delete", pendingAction?.title).title}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {getAdminConfirmationCopy(pendingAction?.type === "restore-static" ? "restore" : "delete", pendingAction?.title).description}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={() => setPendingAction(null)}>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={confirmPendingAction}
+                className={pendingAction?.type === "restore-static" ? "bg-primary hover:bg-primary/90" : "bg-destructive text-destructive-foreground hover:bg-destructive/90"}
+              >
+                {getAdminConfirmationCopy(pendingAction?.type === "restore-static" ? "restore" : "delete", pendingAction?.title).actionLabel}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </main>
     </div>
   );
