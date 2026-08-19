@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, Youtube, ExternalLink, Users, Eye, Video, RefreshCw, AlertCircle } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { trpc } from "@/lib/trpc";
 
 function formatCount(value: number | null) {
@@ -111,12 +112,19 @@ export default function YouTubeHub() {
                     </Button>
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-3">{channel.description}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-border/40">
-                    <div className="flex items-center gap-2 text-sm">
-                      <Users className="w-4 h-4 text-red-500 shrink-0" />
-                      <span className="text-muted-foreground">Suscriptores:</span>
-                      <span className="font-semibold text-foreground">{formatCount(channel.subscriberCount)}</span>
-                    </div>
+                  <SocialFollowerCounter
+                    compact
+                    config={{
+                      platform: "youtube",
+                      handle: channel.handle,
+                      profileUrl: channel.url,
+                      source: channel.dataSource === "youtube_api" ? "official_api" : "audited_fallback",
+                    }}
+                    source={channel.dataSource === "youtube_api" ? "official_api" : "audited_fallback"}
+                    followerCount={channel.subscriberCount}
+                    fetchedAt={channel.fetchedAt}
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border/40">
                     <div className="flex items-center gap-2 text-sm">
                       <Eye className="w-4 h-4 text-red-500 shrink-0" />
                       <span className="text-muted-foreground">Vistas:</span>

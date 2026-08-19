@@ -2,7 +2,8 @@ import { InstagramReelCard } from "@/components/InstagramReelCard";
 import { instagramReels } from "@/lib/socialMediaData";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowLeft, Instagram, ExternalLink, ShieldCheck, Globe, Users, BarChart3 } from "lucide-react";
+import { ArrowLeft, Instagram, ExternalLink, ShieldCheck, Globe, BarChart3 } from "lucide-react";
+import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const INSTAGRAM_PROFILES = [
@@ -12,9 +13,7 @@ const INSTAGRAM_PROFILES = [
     url: "https://www.instagram.com/ruitzolive/",
     description: "Cuenta autorizada de creador con métricas oficiales sincronizadas mediante la API de Meta.",
     authorized: true,
-    followers: "15.2K",
-    engagement: "4.8%",
-    metricType: "API Oficial de Meta",
+    metricType: "API de Meta no conectada",
   },
   {
     username: "@brayanthecrack_",
@@ -22,9 +21,7 @@ const INSTAGRAM_PROFILES = [
     url: "https://www.instagram.com/brayanthecrack_/",
     description: "Perfil público del streamer. Métricas obtenidas exclusivamente mediante consultas públicas de la API.",
     authorized: false,
-    followers: "28.5K",
-    engagement: "Público (API Abierta)",
-    metricType: "Métricas Públicas",
+    metricType: "Sin fuente pública compatible",
   },
 ];
 
@@ -95,17 +92,20 @@ export default function InstagramHub() {
                   </Button>
                 </div>
                 <p className="text-sm text-muted-foreground">{profile.description}</p>
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/40 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-rose-500" />
-                    <span className="text-muted-foreground">Seguidores:</span>
-                    <span className="font-semibold text-foreground">{profile.followers}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-rose-500" />
-                    <span className="text-muted-foreground">Tipo de métrica:</span>
-                    <span className="font-semibold text-foreground">{profile.metricType}</span>
-                  </div>
+                <SocialFollowerCounter
+                  compact
+                  config={{
+                    platform: "instagram",
+                    handle: profile.username,
+                    profileUrl: profile.url,
+                    source: "unavailable",
+                    unavailableReason: "Livecounts.io no ofrece contador público de Instagram y no hay una conexión autorizada de Meta disponible.",
+                  }}
+                />
+                <div className="flex items-center gap-2 border-t border-border/40 pt-3 text-sm">
+                  <BarChart3 className="w-4 h-4 text-rose-500" />
+                  <span className="text-muted-foreground">Fuente:</span>
+                  <span className="font-semibold text-foreground">{profile.metricType}</span>
                 </div>
               </div>
             ))}

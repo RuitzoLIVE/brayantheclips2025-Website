@@ -4,6 +4,8 @@ import { ArrowLeft, Radio, ExternalLink, RefreshCw, AlertCircle, Eye, Clock3, Pl
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { trpc } from "@/lib/trpc";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
+import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
+import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -110,6 +112,8 @@ export default function KickHub() {
               </div>
               <span className="text-xs text-muted-foreground whitespace-nowrap">Actualizado: {formatFetchedAt(channel.fetchedAt)}</span>
             </div>
+
+            <SocialFollowerCounter config={SOCIAL_FOLLOWER_FALLBACKS.kick} />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <article className="rounded-2xl bg-card border border-border p-5 space-y-3">

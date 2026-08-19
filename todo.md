@@ -64,3 +64,10 @@
 - [x] Realizar auditoría integral de errores del sitio, clasificar su corregibilidad y registrar el informe técnico detallado.
 - [x] Ejecutar la suite completa de 69 pruebas unitarias y de integración con éxito, verificar compilación TypeScript y build de producción.
 - [x] Publicar y verificar los cambios de auditoría en los dominios de producción.
+
+- [x] Auditar Hubs y canales actuales para contadores de seguidores.
+- [x] Implementar contadores con fuentes oficiales/API y fallback controlado para livecounts.io.
+- [x] Validar con pruebas unitarias, build y publicación en producción.
+
+- [x] Usar alternativa HTML5/livecounts para contadores de seguidores cuando no exista dato oficial disponible.
+- [x] Mostrar el origen y estado de respaldo de cada contador para evitar cifras engañosas.

@@ -6,6 +6,8 @@ import { TEMPORARY_TWITCH_NOTICE } from "@/lib/socialPlatformAvailability";
 import { Link } from "wouter";
 import { AlertTriangle, ArrowLeft, Instagram, Youtube, Twitch } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
+import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
 import { useState } from "react";
 
 type SocialPlatform = "twitch" | "youtube" | "instagram";
@@ -90,6 +92,9 @@ export default function SocialMedia() {
                   <p className="mt-1 text-sm leading-6">{TEMPORARY_TWITCH_NOTICE}</p>
                 </div>
               </div>
+            </div>
+            <div className="mt-6 max-w-3xl">
+              <SocialFollowerCounter config={SOCIAL_FOLLOWER_FALLBACKS.twitch} />
             </div>
           </section>
         )}
