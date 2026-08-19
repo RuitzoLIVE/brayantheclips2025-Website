@@ -71,3 +71,7 @@
 
 - [x] Usar alternativa HTML5/livecounts para contadores de seguidores cuando no exista dato oficial disponible.
 - [x] Mostrar el origen y estado de respaldo de cada contador para evitar cifras engañosas.
+
+- [ ] Verificar disponibilidad de Livecounts.nl como tercera alternativa.
+- [ ] Configurar jerarquía de fuentes (Oficial -> Livecounts.io -> Livecounts.nl -> No disponible).
+- [ ] Validar con pruebas, build y publicación en producción.

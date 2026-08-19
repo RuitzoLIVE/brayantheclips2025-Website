@@ -1,29 +1,11 @@
 import { InstagramReelCard } from "@/components/InstagramReelCard";
 import { instagramReels } from "@/lib/socialMediaData";
+import { INSTAGRAM_FOLLOWER_PROFILES } from "@/lib/socialFollowerData";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, Instagram, ExternalLink, ShieldCheck, Globe, BarChart3 } from "lucide-react";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { ThemeToggle } from "@/components/ThemeToggle";
-
-const INSTAGRAM_PROFILES = [
-  {
-    username: "@ruitzolive",
-    name: "Ruitzo Live",
-    url: "https://www.instagram.com/ruitzolive/",
-    description: "Cuenta autorizada de creador con métricas oficiales sincronizadas mediante la API de Meta.",
-    authorized: true,
-    metricType: "API de Meta no conectada",
-  },
-  {
-    username: "@brayanthecrack_",
-    name: "Brayan",
-    url: "https://www.instagram.com/brayanthecrack_/",
-    description: "Perfil público del streamer. Métricas obtenidas exclusivamente mediante consultas públicas de la API.",
-    authorized: false,
-    metricType: "Sin fuente pública compatible",
-  },
-];
 
 export default function InstagramHub() {
   return (
@@ -67,48 +49,39 @@ export default function InstagramHub() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {INSTAGRAM_PROFILES.map((profile) => (
-              <div key={profile.username} className="p-6 rounded-2xl bg-card border border-border shadow-sm space-y-4">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold text-foreground">{profile.name}</h3>
-                      {profile.authorized ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                          <ShieldCheck className="w-3.5 h-3.5" /> API Oficial
+            {INSTAGRAM_FOLLOWER_PROFILES.map((profile, index) => {
+              const name = index === 0 ? "Ruitzo Live" : "Brayan";
+              const description = index === 0
+                ? "Cuenta autorizada de creador con respaldo de tercera alternativa Livecounts.nl."
+                : "Perfil público del streamer con respaldo de tercera alternativa Livecounts.nl.";
+              return (
+                <div key={profile.handle} className="p-6 rounded-2xl bg-card border border-border shadow-sm space-y-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-xl font-bold text-foreground">{name}</h3>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-pink-500/10 px-2.5 py-0.5 text-xs font-semibold text-pink-600 dark:text-pink-400">
+                          <Globe className="w-3.5 h-3.5" /> Tercera alternativa
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-400">
-                          <Globe className="w-3.5 h-3.5" /> Métricas Públicas
-                        </span>
-                      )}
+                      </div>
+                      <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{profile.handle}</p>
                     </div>
-                    <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{profile.username}</p>
+                    <Button asChild variant="default" className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white gap-2">
+                      <a href={profile.profileUrl} target="_blank" rel="noopener noreferrer">
+                        Seguir <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </Button>
                   </div>
-                  <Button asChild variant="default" className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white gap-2">
-                    <a href={profile.url} target="_blank" rel="noopener noreferrer">
-                      Seguir <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </Button>
+                  <p className="text-sm text-muted-foreground">{description}</p>
+                  <SocialFollowerCounter compact config={profile} />
+                  <div className="flex items-center gap-2 border-t border-border/40 pt-3 text-sm">
+                    <BarChart3 className="w-4 h-4 text-rose-500" />
+                    <span className="text-muted-foreground">Fuente:</span>
+                    <span className="font-semibold text-foreground">Livecounts.nl (Tercera alternativa)</span>
+                  </div>
                 </div>
-                <p className="text-sm text-muted-foreground">{profile.description}</p>
-                <SocialFollowerCounter
-                  compact
-                  config={{
-                    platform: "instagram",
-                    handle: profile.username,
-                    profileUrl: profile.url,
-                    source: "unavailable",
-                    unavailableReason: "Livecounts.io no ofrece contador público de Instagram y no hay una conexión autorizada de Meta disponible.",
-                  }}
-                />
-                <div className="flex items-center gap-2 border-t border-border/40 pt-3 text-sm">
-                  <BarChart3 className="w-4 h-4 text-rose-500" />
-                  <span className="text-muted-foreground">Fuente:</span>
-                  <span className="font-semibold text-foreground">{profile.metricType}</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

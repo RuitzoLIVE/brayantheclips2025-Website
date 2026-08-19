@@ -28,7 +28,7 @@ export function SocialFollowerCounter({
 }: SocialFollowerCounterProps) {
   const fetchedLabel = formatFetchedAt(fetchedAt);
 
-  if (source === "livecounts_html5" && config.embedUrl) {
+  if ((source === "livecounts_html5" || source === "livecounts_nl_html5") && config.embedUrl) {
     return (
       <div className={compact ? "rounded-xl border border-border/60 bg-background/60 p-3" : "rounded-2xl border border-border bg-card p-4 shadow-sm"}>
         <div className="flex items-center justify-between gap-3">
@@ -36,7 +36,6 @@ export function SocialFollowerCounter({
             <Users className="h-4 w-4 text-primary" aria-hidden="true" />
             <span className="text-sm font-semibold text-foreground">Seguidores</span>
           </div>
-          <span className="text-[11px] font-medium text-muted-foreground">HTML5</span>
         </div>
         <iframe
           title={`Contador de seguidores de ${config.handle}`}

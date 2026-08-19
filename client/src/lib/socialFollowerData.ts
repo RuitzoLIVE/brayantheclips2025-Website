@@ -1,6 +1,6 @@
 export type SocialFollowerPlatform = "youtube" | "instagram" | "kick" | "twitch";
 
-export type SocialFollowerSource = "official_api" | "audited_fallback" | "livecounts_html5" | "unavailable";
+export type SocialFollowerSource = "official_api" | "audited_fallback" | "livecounts_html5" | "livecounts_nl_html5" | "unavailable";
 
 export type SocialFollowerConfig = {
   platform: SocialFollowerPlatform;
@@ -34,15 +34,15 @@ export const INSTAGRAM_FOLLOWER_PROFILES: SocialFollowerConfig[] = [
     platform: "instagram",
     handle: "@ruitzolive",
     profileUrl: "https://www.instagram.com/ruitzolive/",
-    source: "unavailable",
-    unavailableReason: "Livecounts.io no ofrece contador público de Instagram y no hay una conexión autorizada de Meta disponible.",
+    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?username=ruitzolive",
+    source: "livecounts_nl_html5",
   },
   {
     platform: "instagram",
     handle: "@brayanthecrack_",
     profileUrl: "https://www.instagram.com/brayanthecrack_/",
-    source: "unavailable",
-    unavailableReason: "Livecounts.io no ofrece contador público de Instagram y no hay una conexión autorizada de Meta disponible.",
+    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?username=brayanthecrack_",
+    source: "livecounts_nl_html5",
   },
 ];
 
@@ -59,6 +59,8 @@ export function getFollowerSourceLabel(source: SocialFollowerSource) {
       return "Fallback auditado · vidIQ";
     case "livecounts_html5":
       return "Fallback HTML5 · Livecounts.io";
+    case "livecounts_nl_html5":
+      return "Tercera alternativa · Livecounts.nl";
     default:
       return "No disponible públicamente";
   }

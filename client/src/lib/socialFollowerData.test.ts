@@ -14,10 +14,10 @@ describe("social follower counter sources", () => {
     expect(SOCIAL_FOLLOWER_FALLBACKS.twitch.embedUrl).toContain("livecounts.io/embed/twitch-live-follower-counter/brayanthecrack");
   });
 
-  it("does not fabricate Instagram follower numbers when no compatible source exists", () => {
+  it("uses Livecounts.nl as the third alternative embed source for Instagram profiles", () => {
     expect(INSTAGRAM_FOLLOWER_PROFILES).toHaveLength(2);
-    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.source === "unavailable")).toBe(true);
-    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.unavailableReason)).toBe(true);
+    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.source === "livecounts_nl_html5")).toBe(true);
+    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.embedUrl?.includes("livecounts.nl"))).toBe(true);
   });
 
   it("formats real values and labels unavailable values honestly", () => {
