@@ -6,6 +6,7 @@ import { ClipGalleryControls, type ClipMetricFilter, type ClipSortOption } from 
 import { ClipFocusModal } from "@/components/ClipFocusModal";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, ShieldCheck } from "lucide-react";
+import { KickIcon } from "@/components/KickIcon";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -131,7 +132,7 @@ export default function Home() {
               </Link>
               <Link href="/kick">
                 <Button variant="outline" className="gap-2 border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
-                  <Radio className="w-4 h-4" />
+                  <KickIcon className="w-4 h-4" />
                   Kick Hub
                 </Button>
               </Link>
@@ -176,7 +177,7 @@ export default function Home() {
               </Link>
               <Link href="/kick" onClick={() => setIsMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start gap-2 text-emerald-600 dark:text-emerald-400">
-                  <Radio className="w-4 h-4" />
+                  <KickIcon className="w-4 h-4" />
                   Kick Hub
                 </Button>
               </Link>

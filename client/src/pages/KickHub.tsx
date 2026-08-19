@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, Radio, ExternalLink, RefreshCw, AlertCircle, Eye, Clock3, Play, Sparkles } from "lucide-react";
+import { KickIcon } from "@/components/KickIcon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { trpc } from "@/lib/trpc";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
@@ -36,7 +37,7 @@ export default function KickHub() {
             </Link>
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
-                <Radio className="w-5 h-5" />
+                <KickIcon className="w-5 h-5" />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-foreground" style={{ fontFamily: "Poppins, sans-serif" }}>
@@ -117,7 +118,7 @@ export default function KickHub() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <article className="rounded-2xl bg-card border border-border p-5 space-y-3">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><Radio className="w-5 h-5" /><span className="font-semibold">Estado</span></div>
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400"><KickIcon className="w-5 h-5" /><span className="font-semibold">Estado</span></div>
                 <p className="text-2xl font-bold text-foreground">{channel.isLive ? "En directo" : "Offline"}</p>
                 <p className="text-sm text-muted-foreground">{channel.isLive ? channel.streamTitle || "Transmisión activa" : "No hay transmisión activa en este momento."}</p>
               </article>

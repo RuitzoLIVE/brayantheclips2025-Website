@@ -81,3 +81,6 @@
 - [x] Publicar un checkpoint con la corrección de Instagram y volver a verificar en producción que ambos iframes usen `https://livecounts.nl/instagram-realtime/embed/?u=ruitzolive` y `?u=brayanthecrack_`.
 - [x] Confirmar en el segundo dominio público que el bundle, los `src` y la vista visual del widget usan los perfiles correctos con `?u=`; el primer dominio puede conservar caché de sesión antigua.
 - [x] Guardar evidencia final de producción después del despliegue, incluyendo la inspección de los `src` de ambos iframes.
+
+- [x] Corregir iconos faltantes en navegación, hubs y botones de redes; asegurar un icono visible para Kick y conservar consistencia visual en desktop y móvil.
+- [x] Añadir pruebas de regresión para iconos (KickIcon.test.tsx) y validar TypeScript, tests, build y preview antes de publicar.

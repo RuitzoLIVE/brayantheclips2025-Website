@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Instagram, Radio, Twitch, Youtube } from "lucide-react";
+import { Instagram, Twitch, Youtube } from "lucide-react";
+import { KickIcon } from "@/components/KickIcon";
 import type { ClipPlatform } from "@/lib/platformClipData";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TWITCH_UNAVAILABLE_TOOLTIP } from "@/lib/platformSwitchCopy";
@@ -8,7 +9,7 @@ const OPTIONS: Array<{ value: ClipPlatform; label: string; icon: typeof Twitch; 
   { value: "twitch", label: "Twitch", icon: Twitch, activeClass: "bg-purple-600 text-white" },
   { value: "youtube", label: "YouTube", icon: Youtube, activeClass: "bg-red-600 text-white" },
   { value: "instagram", label: "Instagram", icon: Instagram, activeClass: "bg-pink-600 text-white" },
-  { value: "kick", label: "Kick", icon: Radio, activeClass: "bg-emerald-600 text-white" },
+  { value: "kick", label: "Kick", icon: KickIcon, activeClass: "bg-emerald-600 text-white" },
 ];
 
 type PlatformClipSwitchProps = {
