@@ -61,5 +61,6 @@
 - [x] Revisar contraste, tarjetas, navegación, bordes, estados hover/focus y legibilidad en modo AMOLED.
 - [x] Añadir transición suave al cambiar entre modo claro y modo AMOLED respetando `prefers-reduced-motion`.
 - [x] Cambiar la caja de comentarios de escritorio a un rectángulo horizontal visible y mantener un cuadrado ancho en móvil sin recortes ni overflow lateral.
+- [x] Realizar auditoría integral de errores del sitio, clasificar su corregibilidad y registrar el informe técnico detallado.
 - [x] Ejecutar la suite completa de 69 pruebas unitarias y de integración con éxito, verificar compilación TypeScript y build de producción.
-- [x] Publicar y verificar los cambios responsive y de comentarios en los dominios de producción.
+- [x] Publicar y verificar los cambios de auditoría en los dominios de producción.
