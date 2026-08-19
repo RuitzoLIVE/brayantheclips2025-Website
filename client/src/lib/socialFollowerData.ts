@@ -34,14 +34,14 @@ export const INSTAGRAM_FOLLOWER_PROFILES: SocialFollowerConfig[] = [
     platform: "instagram",
     handle: "@ruitzolive",
     profileUrl: "https://www.instagram.com/ruitzolive/",
-    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?username=ruitzolive",
+    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?u=ruitzolive",
     source: "livecounts_nl_html5",
   },
   {
     platform: "instagram",
     handle: "@brayanthecrack_",
     profileUrl: "https://www.instagram.com/brayanthecrack_/",
-    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?username=brayanthecrack_",
+    embedUrl: "https://livecounts.nl/instagram-realtime/embed/?u=brayanthecrack_",
     source: "livecounts_nl_html5",
   },
 ];

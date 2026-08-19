@@ -17,7 +17,9 @@ describe("social follower counter sources", () => {
   it("uses Livecounts.nl as the third alternative embed source for Instagram profiles", () => {
     expect(INSTAGRAM_FOLLOWER_PROFILES).toHaveLength(2);
     expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.source === "livecounts_nl_html5")).toBe(true);
-    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.embedUrl?.includes("livecounts.nl"))).toBe(true);
+    expect(INSTAGRAM_FOLLOWER_PROFILES.every(profile => profile.embedUrl?.includes("livecounts.nl/instagram-realtime/embed/?u="))).toBe(true);
+    expect(INSTAGRAM_FOLLOWER_PROFILES[0].embedUrl).toContain("?u=ruitzolive");
+    expect(INSTAGRAM_FOLLOWER_PROFILES[1].embedUrl).toContain("?u=brayanthecrack_");
   });
 
   it("formats real values and labels unavailable values honestly", () => {

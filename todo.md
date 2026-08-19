@@ -75,3 +75,9 @@
 - [x] Verificar disponibilidad de Livecounts.nl como tercera alternativa.
 - [x] Configurar jerarquía de fuentes (Oficial -> Livecounts.io -> Livecounts.nl -> No disponible).
 - [x] Validar con pruebas, build y publicación en producción.
+
+- [x] Corregir contadores incorrectos de Instagram para evitar mostrar perfiles erróneos.
+- [ ] Validar con pruebas, build y publicación en producción.
+- [ ] Publicar un checkpoint con la corrección de Instagram y volver a verificar en producción que ambos iframes usen `https://livecounts.nl/instagram-realtime/embed/?u=ruitzolive` y `?u=brayanthecrack_`.
+- [ ] Si Livecounts.nl sigue resolviendo un perfil incorrecto aun con `?u=`, mostrar `No disponible públicamente` en lugar de un contador potencialmente erróneo.
+- [ ] Guardar evidencia final de producción después del despliegue, incluyendo la inspección de los `src` de ambos iframes.
