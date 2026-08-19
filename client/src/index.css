@@ -226,14 +226,45 @@ body {
 }
 
 
-/* Keep the mobile Disqus panel compact and square while preserving the full desktop layout. */
+/* Keep the mobile Disqus panel wide, square and readable. */
 @media (max-width: 639px) {
+  #community {
+    padding-inline: 0;
+  }
+
+  #community > article {
+    padding: 1rem;
+  }
+
   #community #disqus-frame-container {
-    width: min(100%, 22rem);
+    width: min(100%, 32rem);
     aspect-ratio: 1 / 1;
     height: auto;
-    max-height: 22rem;
+    max-height: 32rem;
     margin-inline: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #community #disqus_thread {
+    min-height: 0 !important;
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+
+/* Use a wide horizontal rectangle for desktop while mobile remains square. */
+@media (min-width: 640px) {
+  #community #disqus-frame-container {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin-inline: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   #community #disqus_thread {

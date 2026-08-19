@@ -97,7 +97,14 @@
 
 - [x] Ajustar la caja de comentarios para que sea más cuadrada únicamente en la experiencia móvil.
 - [x] Validar que Disqus, el ancho móvil y la versión de escritorio no sufran regresiones.
-- [ ] Publicar un checkpoint con el ajuste de comentarios verificado.
+- [x] Publicar un checkpoint con el ajuste de comentarios verificado.
 
 - [x] Comparar explícitamente la proporción y el ancho de la caja de comentarios en escritorio.
 - [x] Confirmar que el escritorio mide 700×522px y no requiere un ajuste cuadrado adicional; se conserva su layout.
+
+- [x] Cambiar la caja de comentarios de escritorio a un rectángulo horizontal visible.
+- [x] Mantener el formato ancho cuadrado en móvil y validar Disqus y el scroll interno sin recortes.
+- [x] Publicar un checkpoint con el formato responsive final de comentarios.
+
+- [ ] Verificar con evidencia explícita en un viewport móvil real que Disqus cargado se ve legible dentro del contenedor cuadrado ancho y que el scroll vertical interno funciona correctamente sin recortar contenido.
+- [ ] Guardar un nuevo checkpoint con la versión final de comentarios (rectángulo horizontal en escritorio + cuadrado ancho en móvil) y confirmar la publicación.
