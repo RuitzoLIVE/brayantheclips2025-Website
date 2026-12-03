@@ -7,7 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
-import { KICK_CHAT_SRC, KICK_PLAYER_SRC, shouldShowKickPlayer } from "@/lib/kickPlayer";
+import { KICK_CHAT_SRC, KICK_PLAYER_SRC, KICK_THUMBNAIL_FALLBACK, shouldShowKickPlayer } from "@/lib/kickPlayer";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -109,7 +109,16 @@ export default function KickHub() {
 
         <section aria-labelledby="kick-banner-title" className="p-8 rounded-3xl bg-emerald-600 text-white shadow-xl relative overflow-hidden">
           {channel?.bannerPicture && (
-            <img src={channel.bannerPicture} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20" loading="lazy" />
+            <img
+              src={channel.bannerPicture}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-20"
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
+            />
           )}
           <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/30 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-3xl space-y-4">
@@ -219,6 +228,10 @@ export default function KickHub() {
                     alt={clip.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = KICK_THUMBNAIL_FALLBACK;
+                    }}
                   />
                   <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <span className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg">

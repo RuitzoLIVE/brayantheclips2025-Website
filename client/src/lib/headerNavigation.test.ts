@@ -9,7 +9,7 @@ describe("navegación responsive del encabezado", () => {
   it("conserva los accesos internos de búsqueda y redes sociales", () => {
     expect(HEADER_INTERNAL_LINKS).toEqual([
       { label: "Buscar", href: "/buscar" },
-      { label: "Redes Sociales", href: "/enlaces" },
+      { label: "Enlaces", href: "/enlaces" },
     ]);
   });
 });

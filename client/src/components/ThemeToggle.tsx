@@ -11,6 +11,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       className="relative w-10 h-10 rounded-full transition-all duration-300 hover:bg-secondary"
+      aria-label={`Cambiar a modo ${theme === "light" ? "oscuro" : "claro"}`}
       title={`Cambiar a modo ${theme === "light" ? "oscuro" : "claro"}`}
     >
       {theme === "light" ? (
