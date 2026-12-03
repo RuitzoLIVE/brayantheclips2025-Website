@@ -7,7 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
-import { KICK_PLAYER_SRC, shouldShowKickPlayer } from "@/lib/kickPlayer";
+import { KICK_CHAT_SRC, KICK_PLAYER_SRC, shouldShowKickPlayer } from "@/lib/kickPlayer";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -53,6 +53,46 @@ export default function KickHub() {
       </header>
 
       <main className="container py-12 space-y-10">
+        {shouldShowKickPlayer(channel?.isLive) && (
+          <section aria-labelledby="kick-player-title" className="space-y-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
+                <h2 id="kick-player-title" className="text-2xl font-bold text-foreground">Transmisión en directo</h2>
+              </div>
+              <p className="mt-1 text-muted-foreground">Mira el stream y participa en el chat mientras brayanthecrack está en vivo.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+              <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-xl">
+                <iframe
+                  src={KICK_PLAYER_SRC}
+                  title="Transmisión en directo de brayanthecrack en Kick"
+                  width="1280"
+                  height="720"
+                  className="block aspect-video h-auto min-h-[280px] w-full"
+                  frameBorder="0"
+                  scrolling="no"
+                  allowFullScreen
+                />
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+                <div className="flex items-center justify-between border-b border-border px-4 py-3">
+                  <h3 className="font-semibold text-foreground">Chat en vivo</h3>
+                  <span className="text-xs text-muted-foreground">KickCX</span>
+                </div>
+                <iframe
+                  src={KICK_CHAT_SRC}
+                  title="Chat en vivo de brayanthecrack en Kick"
+                  className="block h-[28rem] min-h-[280px] w-full lg:h-[clamp(280px,31.5vw,720px)]"
+                  frameBorder="0"
+                  scrolling="no"
+                />
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">El reproductor usa el embed oficial de Kick. El chat está proporcionado por KickCX, un servicio externo no afiliado oficialmente con Kick.</p>
+          </section>
+        )}
+
         <section aria-labelledby="kick-banner-title" className="p-8 rounded-3xl bg-emerald-600 text-white shadow-xl relative overflow-hidden">
           {channel?.bannerPicture && (
             <img src={channel.bannerPicture} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20" loading="lazy" />
@@ -133,30 +173,6 @@ export default function KickHub() {
                 <p className="text-base font-bold text-foreground">{formatStartedAt(channel.streamStartedAt)}</p>
                 <p className="text-sm text-muted-foreground">Categoría: {channel.category || "No disponible"}</p>
               </article>
-            </div>
-          </section>
-        )}
-
-        {shouldShowKickPlayer(channel?.isLive) && (
-          <section aria-labelledby="kick-player-title" className="space-y-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
-                <h2 id="kick-player-title" className="text-2xl font-bold text-foreground">Transmisión en directo</h2>
-              </div>
-              <p className="mt-1 text-muted-foreground">Mira el stream de brayanthecrack directamente desde Kick.</p>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-xl">
-              <iframe
-                src={KICK_PLAYER_SRC}
-                title="Transmisión en directo de brayanthecrack en Kick"
-                width="1280"
-                height="720"
-                className="block aspect-video h-auto min-h-[280px] w-full"
-                frameBorder="0"
-                scrolling="no"
-                allowFullScreen
-              />
             </div>
           </section>
         )}

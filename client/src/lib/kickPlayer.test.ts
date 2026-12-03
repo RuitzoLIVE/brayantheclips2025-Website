@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { KICK_PLAYER_SRC, shouldShowKickPlayer } from "./kickPlayer";
+import { KICK_CHAT_SRC, KICK_PLAYER_SRC, shouldShowKickPlayer } from "./kickPlayer";
 
 describe("Kick live player", () => {
   it("uses the official brayanthecrack channel URL", () => {
-    expect(KICK_PLAYER_SRC).toBe("https://kick.com/brayanthecrack");
+    expect(KICK_PLAYER_SRC).toBe("https://player.kick.com/brayanthecrack");
+    expect(KICK_CHAT_SRC).toBe("https://chat.kick.cx/embed/brayanthecrack");
   });
 
   it("renders only when the channel is explicitly live", () => {
