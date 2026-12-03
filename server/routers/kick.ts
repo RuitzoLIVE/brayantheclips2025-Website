@@ -3,6 +3,7 @@ import { publicProcedure, router } from "../_core/trpc";
 
 const KICK_OAUTH_TOKEN_ENDPOINT = "https://id.kick.com/oauth/token";
 const KICK_CHANNELS_ENDPOINT = "https://api.kick.com/public/v1/channels";
+const KICK_PUBLIC_CLIPS_ENDPOINT = "https://kick.com/api/v2/channels/brayanthecrack/clips";
 
 let cachedAppToken: { value: string; expiresAt: number } | null = null;
 
@@ -40,6 +41,43 @@ type KickChannelResponse = {
   }>;
   message?: string;
 };
+
+type KickClipsResponse = {
+  clips?: Array<{
+    id?: string;
+    title?: string;
+    thumbnail_url?: string;
+    duration?: number;
+    views?: number;
+    view_count?: number;
+    likes_count?: number;
+    created_at?: string;
+    category?: { name?: string } | null;
+    channel?: { slug?: string; username?: string } | null;
+  }>;
+};
+
+type KickClip = NonNullable<KickClipsResponse["clips"]>[number];
+
+function formatClipDuration(seconds: number | undefined) {
+  const totalSeconds = Math.max(0, Math.round(seconds ?? 0));
+  return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+export function normalizeKickClip(clip: KickClip) {
+  if (!clip.id || !clip.thumbnail_url) return null;
+  const slug = clip.channel?.slug || clip.channel?.username || "brayanthecrack";
+  return {
+    id: clip.id,
+    title: clip.title?.trim() || "Clip de brayanthecrack",
+    url: `https://kick.com/${slug}/clips/${clip.id}`,
+    thumbnail: clip.thumbnail_url,
+    duration: formatClipDuration(clip.duration),
+    views: Math.max(0, clip.views ?? clip.view_count ?? 0),
+    category: clip.category?.name || "Kick",
+    date: clip.created_at || "",
+  };
+}
 
 async function getKickAppToken() {
   const now = Date.now();
@@ -116,6 +154,26 @@ export const kickRouter = router({
       fetchedAt: new Date().toISOString(),
       clipsAvailableFromOfficialApi: false,
       clipsMessage: "La documentación pública actual de Kick no expone un endpoint oficial de listado de clips; se mantiene el enlace al canal sin inventar clips.",
+    };
+  }),
+  clips: publicProcedure.query(async () => {
+    const url = new URL(KICK_PUBLIC_CLIPS_ENDPOINT);
+    url.searchParams.set("sort", "date");
+    url.searchParams.set("time", "all");
+
+    const response = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": "BrayantheClips/1.0" },
+    });
+    if (!response.ok) {
+      throw new TRPCError({ code: "BAD_GATEWAY", message: "Kick no respondió con clips públicos." });
+    }
+
+    const payload = await response.json() as KickClipsResponse;
+    const clips = (payload.clips ?? []).map(normalizeKickClip).filter((clip): clip is NonNullable<typeof clip> => Boolean(clip));
+    return {
+      clips,
+      source: "kick_public_web_endpoint" as const,
+      fetchedAt: new Date().toISOString(),
     };
   }),
 });

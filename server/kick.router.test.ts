@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { appRouter } from "./routers";
-import { normalizeKickDate } from "./routers/kick";
+import { normalizeKickClip, normalizeKickDate } from "./routers/kick";
 import type { TrpcContext } from "./_core/context";
 
 function createPublicContext(): TrpcContext {
@@ -38,4 +38,35 @@ describe("kick.channel", () => {
       expect(err).toBeDefined();
     }
   }, 15_000);
+});
+
+describe("kick.clips", () => {
+  it("normalizes public Kick clip data without exposing internal fields", () => {
+    const clip = normalizeKickClip({
+      id: "clip_new",
+      title: "Momento nuevo",
+      thumbnail_url: "https://clips.kick.com/new.webp",
+      duration: 75,
+      view_count: 14,
+      created_at: "2026-12-03T10:20:33.000Z",
+      category: { name: "Roblox" },
+      channel: { slug: "brayanthecrack" },
+    });
+
+    expect(clip).toEqual({
+      id: "clip_new",
+      title: "Momento nuevo",
+      url: "https://kick.com/brayanthecrack/clips/clip_new",
+      thumbnail: "https://clips.kick.com/new.webp",
+      duration: "1:15",
+      views: 14,
+      category: "Roblox",
+      date: "2026-12-03T10:20:33.000Z",
+    });
+    expect(clip).not.toHaveProperty("video_url");
+  });
+
+  it("ignores incomplete clips instead of creating broken cards", () => {
+    expect(normalizeKickClip({ id: "missing-thumbnail" })).toBeNull();
+  });
 });

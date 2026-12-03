@@ -19,12 +19,26 @@ function formatStartedAt(value: string | null) {
   return new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 }
 
+function formatClipDate(value: string) {
+  if (!value) return "Fecha no disponible";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" }).format(date);
+}
+
 export default function KickHub() {
   const channelQuery = trpc.kick.channel.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
+  const clipsQuery = trpc.kick.clips.useQuery(undefined, {
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 10 * 60 * 1000,
+    refetchOnWindowFocus: true,
+  });
   const channel = channelQuery.data;
+  const syncedClips = clipsQuery.data?.clips ?? [];
+  const clips = [...syncedClips, ...VERIFIED_KICK_CLIPS.filter((clip) => !syncedClips.some((syncedClip) => syncedClip.id === clip.id))];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-emerald-500/5">
@@ -118,11 +132,11 @@ export default function KickHub() {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => void channelQuery.refetch()}
-                disabled={channelQuery.isFetching}
+                onClick={() => void Promise.all([channelQuery.refetch(), clipsQuery.refetch()])}
+                disabled={channelQuery.isFetching || clipsQuery.isFetching}
                 className="border-white/50 bg-white/10 text-white hover:bg-white/20 gap-2"
               >
-                <RefreshCw className={`w-4 h-4 ${channelQuery.isFetching ? "animate-spin" : ""}`} />
+                <RefreshCw className={`w-4 h-4 ${channelQuery.isFetching || clipsQuery.isFetching ? "animate-spin" : ""}`} />
                 Actualizar
               </Button>
             </div>
@@ -183,16 +197,21 @@ export default function KickHub() {
             <div>
               <h2 id="kick-clips-title" className="text-2xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-6 h-6 text-emerald-500" />
-                Clips públicos recopilados de Kick ({VERIFIED_KICK_CLIPS.length})
+                Clips públicos recopilados de Kick ({clips.length})
               </h2>
               <p className="text-muted-foreground mt-1">
-                Momentos más populares extraídos directamente del canal oficial en Kick.
+                {clipsQuery.isError
+                  ? "No se pudo sincronizar Kick ahora; se muestran los clips verificados guardados."
+                  : "Momentos del canal sincronizados automáticamente, más los clips verificados guardados."}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground/80">
+                Fuente automática: endpoint público del sitio de Kick; los clips verificados se conservan como respaldo.
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {VERIFIED_KICK_CLIPS.map((clip) => (
+            {clips.map((clip) => (
               <article key={clip.id} className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
                 <div className="relative aspect-video bg-muted overflow-hidden group">
                   <img
@@ -221,7 +240,7 @@ export default function KickHub() {
                     <p className="text-xs text-muted-foreground flex items-center gap-2">
                       <span>{clip.views} vistas</span>
                       <span>•</span>
-                      <span>{clip.date}</span>
+                      <span>{formatClipDate(clip.date)}</span>
                     </p>
                   </div>
 
