@@ -1,187 +1,124 @@
 import { Button } from "@/components/ui/button";
-import { InstagramReelCard } from "@/components/InstagramReelCard";
-import { YouTubeVideoCard } from "@/components/YouTubeVideoCard";
-import { instagramReels, youtubeVideos } from "@/lib/socialMediaData";
-import { TEMPORARY_TWITCH_NOTICE } from "@/lib/socialPlatformAvailability";
 import { Link } from "wouter";
-import { AlertTriangle, ArrowLeft, Instagram, Youtube, Twitch } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ExternalLink, Instagram, Twitch, Youtube } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
-import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
-import { useState } from "react";
+import { KickIcon } from "@/components/KickIcon";
+import { SOCIAL_DIRECTORY_ENTRIES } from "@/lib/socialDirectory";
 
-type SocialPlatform = "twitch" | "youtube" | "instagram";
+const DIRECTORY_META = {
+  youtube: {
+    icon: Youtube,
+    accent: "border-red-500/30 bg-red-500/5 text-red-600 dark:text-red-400",
+    iconClass: "bg-red-600 text-white",
+  },
+  instagram: {
+    icon: Instagram,
+    accent: "border-pink-500/30 bg-pink-500/5 text-pink-600 dark:text-pink-400",
+    iconClass: "bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white",
+  },
+  kick: {
+    icon: KickIcon,
+    accent: "border-emerald-500/30 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400",
+    iconClass: "bg-emerald-600 text-white",
+  },
+  twitch: {
+    icon: Twitch,
+    accent: "border-amber-500/30 bg-amber-500/5 text-amber-700 dark:text-amber-300",
+    iconClass: "bg-amber-600 text-white",
+  },
+} as const;
 
 export default function SocialMedia() {
-  const [activePlatform, setActivePlatform] = useState<SocialPlatform>("youtube");
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+      <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/">
-              <Button variant="ghost" size="icon" className="hover:bg-secondary">
+              <Button variant="ghost" size="icon" className="hover:bg-secondary" aria-label="Volver a la portada">
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
-            <h1 className="text-2xl font-bold text-foreground">Redes Sociales</h1>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">Redes Sociales</h1>
+              <p className="text-xs text-muted-foreground">Directorio de plataformas de BrayantheClips</p>
+            </div>
           </div>
           <ThemeToggle />
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="container py-12">
-        {/* Platform Tabs */}
-        <div className="flex gap-3 mb-12 border-b border-border/50 pb-6">
-          <Button
-            onClick={() => setActivePlatform("youtube")}
-            variant={activePlatform === "youtube" ? "default" : "outline"}
-            className={`gap-2 ${
-              activePlatform === "youtube"
-                ? "bg-red-500 hover:bg-red-600 text-white"
-                : ""
-            }`}
-          >
-            <Youtube className="w-4 h-4" />
-            YouTube
-          </Button>
-          <Button
-            onClick={() => setActivePlatform("instagram")}
-            variant={activePlatform === "instagram" ? "default" : "outline"}
-            className={`gap-2 ${
-              activePlatform === "instagram"
-                ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:from-pink-600 hover:to-purple-600"
-                : ""
-            }`}
-          >
-            <Instagram className="w-4 h-4" />
-            Instagram
-          </Button>
-          <Button
-            onClick={() => setActivePlatform("twitch")}
-            variant={activePlatform === "twitch" ? "default" : "outline"}
-            className={`gap-2 ${
-              activePlatform === "twitch"
-                ? "bg-amber-600 hover:bg-amber-700 text-white"
-                : "border-amber-500/40 text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
-            }`}
-          >
-            <Twitch className="w-4 h-4" />
-            Twitch: temporalmente baneado
-          </Button>
-        </div>
+      <main className="container py-12 space-y-10">
+        <section aria-labelledby="social-directory-title" className="max-w-3xl space-y-3">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Directorio oficial</p>
+          <h2 id="social-directory-title" className="text-3xl sm:text-4xl font-bold text-foreground">
+            Elige una plataforma para ver su contenido
+          </h2>
+          <p className="text-lg text-muted-foreground">
+            Esta página funciona como índice general. Las métricas, videos, reels, transmisiones y clips viven en sus Hubs dedicados para evitar contenido repetido.
+          </p>
+        </section>
 
-        {/* Twitch Section */}
-        {activePlatform === "twitch" && (
-          <section aria-labelledby="twitch-status-title">
-            <div className="mb-8">
-              <div className="flex items-center gap-3 mb-2">
-                <Twitch className="w-8 h-8 text-amber-600" />
-                <h2 id="twitch-status-title" className="text-3xl font-bold text-foreground">Twitch</h2>
-              </div>
-            </div>
+        <section aria-labelledby="platform-list-title" className="space-y-5">
+          <h2 id="platform-list-title" className="sr-only">Plataformas disponibles</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SOCIAL_DIRECTORY_ENTRIES.map((entry) => {
+              const meta = DIRECTORY_META[entry.id];
+              const Icon = meta.icon;
+              const unavailable = entry.status === "temporarily_unavailable";
 
-            <div role="alert" className="max-w-3xl rounded-xl bg-amber-500/10 px-6 py-5 text-amber-950 dark:text-amber-100">
-              <div className="flex items-start gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold">Twitch temporalmente baneado</p>
-                  <p className="mt-1 text-sm leading-6">{TEMPORARY_TWITCH_NOTICE}</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 max-w-3xl">
-              <SocialFollowerCounter config={SOCIAL_FOLLOWER_FALLBACKS.twitch} />
-            </div>
-          </section>
-        )}
+              return (
+                <article key={entry.id} className={`rounded-2xl border p-6 shadow-sm ${meta.accent}`}>
+                  <div className="flex items-start gap-4">
+                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${meta.iconClass}`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-xl font-bold text-foreground">{entry.label}</h3>
+                        {unavailable && (
+                          <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                            Temporalmente deshabilitado
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{entry.description}</p>
+                    </div>
+                  </div>
 
-        {/* YouTube Section */}
-        {activePlatform === "youtube" && (
-          <section>
-            <div className="mb-8">
-              <div className="flex items-center gap-3 mb-2">
-                <Youtube className="w-8 h-8 text-red-500" />
-                <h2 className="text-3xl font-bold text-foreground">Videos de YouTube</h2>
-              </div>
-              <p className="text-muted-foreground">
-                Clips y videos de <span className="font-semibold text-primary">@RuitzoLIVE</span> y <span className="font-semibold text-primary">@RuitClips</span>
-              </p>
-            </div>
+                  <div className="mt-5">
+                    {entry.route ? (
+                      <Button asChild className="w-full gap-2">
+                        <Link href={entry.route}>
+                          Abrir {entry.label} <ExternalLink className="h-4 w-4" />
+                        </Link>
+                      </Button>
+                    ) : (
+                      <div role="status" className="flex items-start gap-2 rounded-xl bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>No hay contenido activo disponible en esta plataforma.</span>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-            {/* Videos Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {youtubeVideos.map((video) => (
-                <YouTubeVideoCard key={video.id} video={video} />
-              ))}
-            </div>
-
-            {/* Empty State */}
-            {youtubeVideos.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No hay videos disponibles en este momento.</p>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Instagram Section */}
-        {activePlatform === "instagram" && (
-          <section>
-            <div className="mb-8">
-              <div className="flex items-center gap-3 mb-2">
-                <Instagram className="w-8 h-8 text-pink-500" />
-                <h2 className="text-3xl font-bold text-foreground">Instagram Reels</h2>
-              </div>
-              <p className="text-muted-foreground">
-                Los mejores reels de <span className="font-semibold text-primary">@ruitzolive</span> y <span className="font-semibold text-primary">@brayanthecrack_</span>
-              </p>
-            </div>
-
-            {/* Reels Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {instagramReels.map((reel) => (
-                <InstagramReelCard key={reel.id} reel={reel} />
-              ))}
-            </div>
-
-            {/* Empty State */}
-            {instagramReels.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No hay reels disponibles en este momento.</p>
-              </div>
-            )}
-          </section>
-        )}
+        <section aria-labelledby="directory-note-title" className="rounded-2xl border border-border bg-card p-6">
+          <h2 id="directory-note-title" className="text-lg font-semibold text-foreground">¿Dónde está cada contenido?</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            YouTube muestra canales y videos; Instagram muestra perfiles y reels; Kick muestra el directo, chat y clips sincronizados. Usa el botón de cada plataforma para evitar navegar entre secciones duplicadas.
+          </p>
+        </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-border/50 bg-card/50 backdrop-blur-sm mt-16">
         <div className="container py-8">
           <p className="text-sm text-muted-foreground">
-            © 2026 Ruitzo Studios Media. Canal: <span className="font-semibold text-primary">@brayanthecrack</span>. Todos los clips pertenecen a su respectivos creadores.
+            © 2026 Ruitzo Studios Media. Canal: <span className="font-semibold text-primary">@brayanthecrack</span>. Todos los clips pertenecen a sus respectivos creadores.
           </p>
-          <div className="flex items-center gap-4 mt-4">
-            <a
-              href="https://www.youtube.com/@brayancrackyt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              YouTube
-            </a>
-            <a
-              href="https://www.instagram.com/ruitzolive/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              Instagram
-            </a>
-          </div>
         </div>
       </footer>
     </div>
