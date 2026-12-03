@@ -7,6 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
+import { KICK_PLAYER_SRC, shouldShowKickPlayer } from "@/lib/kickPlayer";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -132,6 +133,30 @@ export default function KickHub() {
                 <p className="text-base font-bold text-foreground">{formatStartedAt(channel.streamStartedAt)}</p>
                 <p className="text-sm text-muted-foreground">Categoría: {channel.category || "No disponible"}</p>
               </article>
+            </div>
+          </section>
+        )}
+
+        {shouldShowKickPlayer(channel?.isLive) && (
+          <section aria-labelledby="kick-player-title" className="space-y-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
+                <h2 id="kick-player-title" className="text-2xl font-bold text-foreground">Transmisión en directo</h2>
+              </div>
+              <p className="mt-1 text-muted-foreground">Mira el stream de brayanthecrack directamente desde Kick.</p>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-xl">
+              <iframe
+                src={KICK_PLAYER_SRC}
+                title="Transmisión en directo de brayanthecrack en Kick"
+                width="1280"
+                height="720"
+                className="block aspect-video h-auto min-h-[280px] w-full"
+                frameBorder="0"
+                scrolling="no"
+                allowFullScreen
+              />
             </div>
           </section>
         )}

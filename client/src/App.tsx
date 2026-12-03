@@ -21,6 +21,7 @@ function Router() {
       <Route path={"/youtube"} component={YouTubeHub} />
       <Route path={"/instagram"} component={InstagramHub} />
       <Route path={"/kick"} component={KickHub} />
+      <Route path={"/kickhub"} component={KickHub} />
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/enlaces"} component={Links} />
       <Route path={"/buscar"} component={SearchPage} />
