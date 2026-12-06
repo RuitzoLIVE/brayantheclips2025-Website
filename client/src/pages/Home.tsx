@@ -5,12 +5,11 @@ import { PlatformClipSwitch } from "@/components/PlatformClipSwitch";
 import { ClipGalleryControls, type ClipMetricFilter, type ClipSortOption } from "@/components/ClipGalleryControls";
 import { ClipFocusModal } from "@/components/ClipFocusModal";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, Radio, ExternalLink, Eye, RefreshCw, ShieldCheck } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, RefreshCw, ShieldCheck } from "lucide-react";
 import { KickIcon } from "@/components/KickIcon";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
-import { useAuth } from "@/_core/hooks/useAuth";
 import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
@@ -21,14 +20,13 @@ import { sortClips } from "@/lib/clipSorting";
 import { summarizeGlobalMetrics } from "@/lib/globalMetrics";
 
 export default function Home() {
-  const { user } = useAuth();
   const kickQuery = trpc.kick.channel.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<ClipPlatform>("twitch");
-  const [twitchUnavailable, setTwitchUnavailable] = useState(true);
+  const twitchUnavailable = true;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [sortBy, setSortBy] = useState<ClipSortOption>("relevance");
@@ -81,8 +79,6 @@ export default function Home() {
   }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data, hiddenClipsQuery.data]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
-  const mostPopularMetric = activePlatformClips.length > 0 ? Math.max(...activePlatformClips.map((clip) => clip.metricValue)) : 0;
-  const platformMetricLabel = selectedPlatform === "instagram" ? "Me gusta" : "Visualizaciones";
 
   const availableGlobalPlatforms = useMemo(() => {
     const platforms = new Set<ClipPlatform>(["youtube", "instagram", "kick"]);
@@ -331,7 +327,6 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground max-w-md mx-auto">
                   El canal de Twitch y sus clips se encuentran temporalmente deshabilitados debido al estado actual del canal. Puedes explorar las demás plataformas mediante el switch superior.
                 </p>
-                <Button variant="outline" size="sm" onClick={() => setTwitchUnavailable(false)} className="mt-2">Reintentar conexión</Button>
               </div>
             ) : (
               <>
