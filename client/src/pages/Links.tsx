@@ -7,17 +7,17 @@ export default function Links() {
   const links = [
     {
       id: 1,
-      title: "Brayan The Crack",
+      title: "brayanthecrack",
       url: "https://guns.lol/brayanthecrack",
-      description: "Perfil de Brayan en guns.lol - Acceso directo a todos sus enlaces y redes sociales",
+      description: "Perfil de brayanthecrack en guns.lol - Acceso directo a todos sus enlaces y redes sociales",
       icon: "🎮",
       color: "from-purple-500 to-pink-500",
     },
     {
       id: 2,
-      title: "Ruitzo Live",
+      title: "RuitzoLIVE",
       url: "https://guns.lol/ruitzolive",
-      description: "Perfil de Ruitzo en guns.lol - Todos los enlaces y contenido del streamer",
+      description: "Perfil de RuitzoLIVE en guns.lol - Todos los enlaces y contenido del streamer",
       icon: "🎬",
       color: "from-blue-500 to-cyan-500",
     },
@@ -46,7 +46,7 @@ export default function Links() {
         <div className="mb-12 text-center">
           <h2 className="text-4xl font-bold text-foreground mb-4">Acceso Rápido a Redes Sociales</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Encuentra todos los enlaces directos a las redes sociales y perfiles de Brayan y Ruitzo
+            Encuentra todos los enlaces directos a las redes sociales y perfiles de brayanthecrack y RuitzoLIVE
           </p>
         </div>
 
