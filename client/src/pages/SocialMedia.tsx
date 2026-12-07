@@ -4,6 +4,10 @@ import { AlertTriangle, ArrowLeft, ExternalLink, Instagram, Twitch, Youtube } fr
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { KickIcon } from "@/components/KickIcon";
 import { SOCIAL_DIRECTORY_ENTRIES } from "@/lib/socialDirectory";
+import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
+import YouTubeHub from "./YouTubeHub";
+import InstagramHub from "./InstagramHub";
+import KickHub from "./KickHub";
 
 const DIRECTORY_META = {
   youtube: {
@@ -29,6 +33,22 @@ const DIRECTORY_META = {
 } as const;
 
 export default function SocialMedia() {
+  const path = window.location.pathname;
+  const requestedPlatform = new URLSearchParams(window.location.search).get("platform");
+  const activePlatform = path === "/youtube"
+    ? "youtube"
+    : path === "/instagram"
+      ? "instagram"
+      : path === "/kick" || path === "/kickhub"
+        ? "kick"
+        : requestedPlatform === "youtube" || requestedPlatform === "instagram" || requestedPlatform === "kick"
+          ? requestedPlatform
+          : "overview";
+
+  if (activePlatform === "youtube") return <YouTubeHub />;
+  if (activePlatform === "instagram") return <InstagramHub />;
+  if (activePlatform === "kick") return <KickHub />;
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
@@ -40,8 +60,8 @@ export default function SocialMedia() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Redes Sociales</h1>
-              <p className="text-xs text-muted-foreground">Directorio de plataformas de BrayantheClips</p>
+              <h1 className="text-2xl font-bold text-foreground">Hub Social</h1>
+              <p className="text-xs text-muted-foreground">Todas las plataformas de BrayantheClips</p>
             </div>
           </div>
           <ThemeToggle />
@@ -50,14 +70,16 @@ export default function SocialMedia() {
 
       <main className="container py-12 space-y-10">
         <section aria-labelledby="social-directory-title" className="max-w-3xl space-y-3">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Directorio oficial</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Hub social unificado</p>
           <h2 id="social-directory-title" className="text-3xl sm:text-4xl font-bold text-foreground">
-            Elige una plataforma para ver su contenido
+            YouTube, Instagram y Kick en un solo lugar
           </h2>
           <p className="text-lg text-muted-foreground">
-            Esta página funciona como índice general. Las métricas, videos, reels, transmisiones y clips viven en sus Hubs dedicados para evitar contenido repetido.
+            Cambia de plataforma desde una sola vista. Cada pestaña conserva sus métricas, videos, reels, transmisiones y clips sin duplicar contenido.
           </p>
         </section>
+
+        <UnifiedSocialHubTabs active="overview" />
 
         <section aria-labelledby="platform-list-title" className="space-y-5">
           <h2 id="platform-list-title" className="sr-only">Plataformas disponibles</h2>
@@ -109,7 +131,7 @@ export default function SocialMedia() {
         <section aria-labelledby="directory-note-title" className="rounded-2xl border border-border bg-card p-6">
           <h2 id="directory-note-title" className="text-lg font-semibold text-foreground">¿Dónde está cada contenido?</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            YouTube muestra canales y videos; Instagram muestra perfiles y reels; Kick muestra el directo, chat y clips sincronizados. Usa el botón de cada plataforma para evitar navegar entre secciones duplicadas.
+            YouTube muestra canales y videos; Instagram muestra perfiles y reels; Kick muestra el directo, chat y clips sincronizados. Usa las pestañas superiores para cambiar de plataforma sin salir del hub.
           </p>
         </section>
       </main>

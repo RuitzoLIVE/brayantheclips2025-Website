@@ -19,11 +19,15 @@ describe("Social Hubs and Navigation", () => {
     expect(kickUrl).toContain("kick.com/brayanthecrack");
   });
 
-  it("keeps Kick Hub in mobile navigation and out of desktop controls", () => {
-    const mobileHubRoutes = ["/redes-sociales", "/youtube", "/instagram", "/kick"];
-    const desktopHubRoutes = ["/youtube", "/instagram"];
-    expect(mobileHubRoutes).toContain("/kick");
-    expect(desktopHubRoutes).not.toContain("/kick");
+  it("consolida YouTube, Instagram y Kick en una sola ruta con pestañas", () => {
+    const unifiedHubRoutes = [
+      "/redes-sociales",
+      "/redes-sociales?platform=youtube",
+      "/redes-sociales?platform=instagram",
+      "/redes-sociales?platform=kick",
+    ];
+    expect(unifiedHubRoutes).toHaveLength(4);
+    expect(unifiedHubRoutes.every((route) => route.startsWith("/redes-sociales"))).toBe(true);
   });
 
   it("ensures trending section excludes youtube videos", () => {

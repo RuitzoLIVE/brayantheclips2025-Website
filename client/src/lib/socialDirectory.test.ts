@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { SOCIAL_DIRECTORY_ENTRIES } from "./socialDirectory";
 
 describe("directorio general de redes", () => {
-  it("apunta cada plataforma disponible a su Hub dedicado", () => {
+  it("apunta cada plataforma disponible al hub social unificado", () => {
     expect(SOCIAL_DIRECTORY_ENTRIES.filter((entry) => entry.status === "available").map((entry) => entry.route)).toEqual([
-      "/youtube",
-      "/instagram",
-      "/kickhub",
+      "/redes-sociales?platform=youtube",
+      "/redes-sociales?platform=instagram",
+      "/redes-sociales?platform=kick",
     ]);
   });
 

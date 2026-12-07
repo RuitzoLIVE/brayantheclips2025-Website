@@ -8,6 +8,7 @@ import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
 import { KICK_CHAT_SRC, KICK_PLAYER_SRC, KICK_THUMBNAIL_FALLBACK, shouldShowKickPlayer } from "@/lib/kickPlayer";
+import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -67,6 +68,8 @@ export default function KickHub() {
       </header>
 
       <main className="container py-12 space-y-10">
+        <UnifiedSocialHubTabs active="kick" />
+
         {shouldShowKickPlayer(channel?.isLive) && (
           <section aria-labelledby="kick-player-title" className="space-y-4">
             <div>

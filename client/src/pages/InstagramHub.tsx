@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { ArrowLeft, Instagram, ExternalLink, ShieldCheck, Globe, BarChart3 } from "lucide-react";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
 
 export default function InstagramHub() {
   return (
@@ -37,6 +38,8 @@ export default function InstagramHub() {
 
       {/* Main Content */}
       <main className="container py-12 space-y-12">
+        <UnifiedSocialHubTabs active="instagram" />
+
         {/* Profiles Section */}
         <section aria-labelledby="instagram-profiles-title" className="space-y-6">
           <div>

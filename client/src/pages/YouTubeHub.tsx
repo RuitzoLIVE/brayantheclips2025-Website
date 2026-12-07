@@ -6,6 +6,7 @@ import { ArrowLeft, Youtube, ExternalLink, Users, Eye, Video, RefreshCw, AlertCi
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { trpc } from "@/lib/trpc";
+import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
 
 function formatCount(value: number | null) {
   if (value === null) return "Oculto";
@@ -55,6 +56,8 @@ export default function YouTubeHub() {
 
       {/* Main Content */}
       <main className="container py-12 space-y-12">
+        <UnifiedSocialHubTabs active="youtube" />
+
         <section aria-labelledby="youtube-channels-title" className="space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>

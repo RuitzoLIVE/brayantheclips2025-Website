@@ -6,9 +6,6 @@ import Home from "./pages/Home";
 import SocialMedia from "./pages/SocialMedia";
 import Links from "./pages/Links";
 import SearchPage from "./pages/SearchPage";
-import YouTubeHub from "./pages/YouTubeHub";
-import InstagramHub from "./pages/InstagramHub";
-import KickHub from "./pages/KickHub";
 import AdminDashboard from "./pages/AdminDashboard";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,10 +15,11 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/redes-sociales"} component={SocialMedia} />
-      <Route path={"/youtube"} component={YouTubeHub} />
-      <Route path={"/instagram"} component={InstagramHub} />
-      <Route path={"/kick"} component={KickHub} />
-      <Route path={"/kickhub"} component={KickHub} />
+      {/* Compatibilidad: los accesos antiguos abren el hub unificado en su pestaña. */}
+      <Route path={"/youtube"} component={SocialMedia} />
+      <Route path={"/instagram"} component={SocialMedia} />
+      <Route path={"/kick"} component={SocialMedia} />
+      <Route path={"/kickhub"} component={SocialMedia} />
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/enlaces"} component={Links} />
       <Route path={"/buscar"} component={SearchPage} />
