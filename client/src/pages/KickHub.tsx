@@ -8,7 +8,6 @@ import { VERIFIED_KICK_CLIPS } from "@/lib/verifiedKickClips";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { SOCIAL_FOLLOWER_FALLBACKS } from "@/lib/socialFollowerData";
 import { KICK_CHAT_SRC, KICK_PLAYER_SRC, KICK_THUMBNAIL_FALLBACK, shouldShowKickPlayer } from "@/lib/kickPlayer";
-import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
 
 function formatFetchedAt(value: string | undefined) {
   if (!value) return "Sin sincronización";
@@ -27,7 +26,7 @@ function formatClipDate(value: string) {
   return new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" }).format(date);
 }
 
-export default function KickHub() {
+export default function KickHub({ embedded = false }: { embedded?: boolean }) {
   const channelQuery = trpc.kick.channel.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
@@ -42,8 +41,8 @@ export default function KickHub() {
   const clips = [...syncedClips, ...VERIFIED_KICK_CLIPS.filter((clip) => !syncedClips.some((syncedClip) => syncedClip.id === clip.id))];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-emerald-500/5">
-      <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+    <div className={embedded ? "space-y-10" : "min-h-screen bg-gradient-to-br from-background via-background to-emerald-500/5"}>
+      {!embedded && <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/">
@@ -65,10 +64,9 @@ export default function KickHub() {
           </div>
           <ThemeToggle />
         </div>
-      </header>
+      </header>}
 
-      <main className="container py-12 space-y-10">
-        <UnifiedSocialHubTabs active="kick" />
+      <main className={embedded ? "space-y-10" : "container py-12 space-y-10"}>
 
         {shouldShowKickPlayer(channel?.isLive) && (
           <section aria-labelledby="kick-player-title" className="space-y-4">

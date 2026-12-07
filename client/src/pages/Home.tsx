@@ -5,8 +5,7 @@ import { PlatformClipSwitch } from "@/components/PlatformClipSwitch";
 import { ClipGalleryControls, type ClipMetricFilter, type ClipSortOption } from "@/components/ClipGalleryControls";
 import { ClipFocusModal } from "@/components/ClipFocusModal";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, Youtube, Instagram, RefreshCw, ShieldCheck } from "lucide-react";
-import { KickIcon } from "@/components/KickIcon";
+import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, Share2, RefreshCw, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
@@ -126,12 +125,6 @@ export default function Home() {
                   {HEADER_INTERNAL_LINKS[1].label}
                 </Button>
               </Link>
-              <Link href="/kick">
-                <Button variant="outline" className="gap-2 border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
-                  <KickIcon className="w-4 h-4" />
-                  Kick Hub
-                </Button>
-              </Link>
               <Link href="/admin">
                 <Button variant="outline" className="gap-2 border-primary/40 bg-primary/10 text-primary hover:bg-primary/20">
                   <ShieldCheck className="w-4 h-4" />
@@ -171,12 +164,6 @@ export default function Home() {
                   {HEADER_INTERNAL_LINKS[1].label}
                 </Button>
               </Link>
-              <Link href="/kick" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button variant="ghost" className="w-full justify-start gap-2 text-emerald-600 dark:text-emerald-400">
-                  <KickIcon className="w-4 h-4" />
-                  Kick Hub
-                </Button>
-              </Link>
               <Link href="/admin" onClick={() => setIsMobileMenuOpen(false)}>
                 <Button variant="ghost" className="w-full justify-start gap-2 text-primary">
                   <ShieldCheck className="w-4 h-4" />
@@ -184,23 +171,11 @@ export default function Home() {
                 </Button>
               </Link>
               <div className="border-t border-border/50 pt-2">
-                <p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Redes sociales</p>
-                <Link href="/youtube" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
-                    <Youtube className="w-4 h-4 text-red-500" />
-                    YouTube Hub
-                  </Button>
-                </Link>
-                <Link href="/instagram" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
-                    <Instagram className="w-4 h-4 text-pink-500" />
-                    Instagram Hub
-                  </Button>
-                </Link>
+                <p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Contenido social</p>
                 <Link href="/redes-sociales" onClick={() => setIsMobileMenuOpen(false)}>
                   <Button variant="ghost" className="w-full justify-start gap-2 text-foreground">
                     <Share2 className="w-4 h-4 text-primary" />
-                    Fuentes de referencia
+                    Hub Social
                   </Button>
                 </Link>
               </div>

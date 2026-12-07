@@ -6,7 +6,6 @@ import { ArrowLeft, Youtube, ExternalLink, Users, Eye, Video, RefreshCw, AlertCi
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SocialFollowerCounter } from "@/components/SocialFollowerCounter";
 import { trpc } from "@/lib/trpc";
-import { UnifiedSocialHubTabs } from "@/components/UnifiedSocialHubTabs";
 
 function formatCount(value: number | null) {
   if (value === null) return "Oculto";
@@ -21,16 +20,16 @@ function formatFetchedAt(value: string | undefined) {
   }).format(new Date(value));
 }
 
-export default function YouTubeHub() {
+export default function YouTubeHub({ embedded = false }: { embedded?: boolean }) {
   const channelsQuery = trpc.youtube.channels.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className={embedded ? "space-y-12" : "min-h-screen bg-gradient-to-br from-background via-background to-primary/5"}>
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+      {!embedded && <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/">
@@ -52,11 +51,10 @@ export default function YouTubeHub() {
           </div>
           <ThemeToggle />
         </div>
-      </header>
+      </header>}
 
       {/* Main Content */}
-      <main className="container py-12 space-y-12">
-        <UnifiedSocialHubTabs active="youtube" />
+      <main className={embedded ? "space-y-12" : "container py-12 space-y-12"}>
 
         <section aria-labelledby="youtube-channels-title" className="space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
