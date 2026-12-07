@@ -273,3 +273,128 @@ body {
     overflow-y: auto;
   }
 }
+
+/* Neon Broadcast Premium: portada editorial para clips de streamer. */
+.neon-broadcast-home {
+  --background: #05030b;
+  --foreground: #f8f5ff;
+  --card: #0d0a18;
+  --card-foreground: #f8f5ff;
+  --popover: #110d1e;
+  --popover-foreground: #f8f5ff;
+  --secondary: #171025;
+  --secondary-foreground: #e9defd;
+  --muted: #171025;
+  --muted-foreground: #b9aed0;
+  --primary: #a96cff;
+  --primary-foreground: #12051f;
+  --accent: #ff7b5c;
+  --accent-foreground: #210b09;
+  --border: #2b1e45;
+  --input: #211632;
+  --ring: #d0a9ff;
+  background:
+    radial-gradient(circle at 84% 8%, rgb(169 108 255 / 0.16), transparent 26rem),
+    radial-gradient(circle at 12% 34%, rgb(255 123 92 / 0.08), transparent 22rem),
+    #05030b;
+  color: var(--foreground);
+}
+
+.neon-broadcast-home .border-border,
+.neon-broadcast-home .border-border\/50,
+.neon-broadcast-home .border-border\/60 {
+  border-color: rgb(169 108 255 / 0.22);
+}
+
+.neon-broadcast-home header {
+  background: rgb(5 3 11 / 0.84);
+  border-color: rgb(169 108 255 / 0.18);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 12px 40px rgb(0 0 0 / 0.22);
+}
+
+.neon-broadcast-home .neon-brand-mark {
+  box-shadow: 0 0 26px rgb(169 108 255 / 0.35), 0 0 10px rgb(255 123 92 / 0.2);
+}
+
+.neon-broadcast-home .neon-broadcast-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.neon-broadcast-home .neon-broadcast-hero::after {
+  position: absolute;
+  inset: 2rem 1rem auto auto;
+  z-index: -1;
+  width: 14rem;
+  height: 14rem;
+  border: 1px solid rgb(169 108 255 / 0.18);
+  border-radius: 9999px;
+  box-shadow: 0 0 80px rgb(169 108 255 / 0.16), inset 0 0 40px rgb(255 123 92 / 0.08);
+  content: "";
+  opacity: 0.75;
+}
+
+.neon-broadcast-home .neon-eyebrow {
+  color: #d0a9ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.neon-broadcast-home .neon-broadcast-title {
+  max-width: 42rem;
+  background: linear-gradient(110deg, #ffffff 0%, #d0a9ff 48%, #ff9f7f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+
+.neon-broadcast-home .neon-stat-card {
+  background: linear-gradient(145deg, rgb(21 14 36 / 0.92), rgb(10 7 18 / 0.94));
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.neon-broadcast-home .neon-stat-card:hover {
+  border-color: rgb(169 108 255 / 0.55);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.28), 0 0 24px rgb(169 108 255 / 0.12);
+  transform: translateY(-2px);
+}
+
+.neon-broadcast-home .bg-card {
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+
+.neon-broadcast-home button,
+.neon-broadcast-home a {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.neon-broadcast-home button:active,
+.neon-broadcast-home a:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 639px) {
+  .neon-broadcast-home .neon-broadcast-hero::after {
+    top: 1rem;
+    right: -4rem;
+    width: 11rem;
+    height: 11rem;
+  }
+
+  .neon-broadcast-home .neon-broadcast-title {
+    font-size: 2.65rem;
+    line-height: 1.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-broadcast-home .neon-stat-card,
+  .neon-broadcast-home button,
+  .neon-broadcast-home a {
+    transition: none;
+  }
+}

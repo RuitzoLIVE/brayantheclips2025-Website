@@ -96,13 +96,13 @@ export default function Home() {
   const globalMetrics = summarizeGlobalMetrics(globalMetricItems, availableGlobalPlatforms);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className="neon-broadcast-home min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/85 backdrop-blur-md sticky top-0 z-50">
         <div className="container py-4 md:py-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md">
+              <div className="neon-brand-mark w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md">
                 <Twitch className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -210,25 +210,26 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="container py-12 md:py-16">
+      <section className="neon-broadcast-hero container py-12 md:py-20">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4" style={{ fontFamily: "Poppins, sans-serif" }}>
+          <div className="neon-eyebrow mb-4">NEON BROADCAST PREMIUM · CURATED CLIPS</div>
+          <h2 className="neon-broadcast-title text-4xl md:text-6xl font-bold text-foreground mb-4" style={{ fontFamily: "Poppins, sans-serif" }}>
             Los mejores clips de Brayan
           </h2>
-          <p className="text-lg text-muted-foreground mb-6">
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground mb-8">
             Descubre los momentos más graciosos, absurdos y memorables del canal de brayanthecrack. Reacciones exageradas, jugadas épicas y interacciones con la comunidad que te harán reír.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
+          <div className="neon-stats-grid grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="neon-stat-card p-4 rounded-xl bg-card border border-border shadow-sm">
               <p className="text-sm text-muted-foreground">Clips globales visibles</p>
               <p className="text-2xl font-bold text-primary">{globalMetrics.count.toLocaleString("es-MX")}</p>
             </div>
-            <div className="p-4 rounded-lg bg-card border border-border shadow-sm" title="Suma de las métricas disponibles de Twitch, YouTube, Instagram y Kick">
+            <div className="neon-stat-card p-4 rounded-xl bg-card border border-border shadow-sm" title="Suma de las métricas disponibles de Twitch, YouTube, Instagram y Kick">
               <p className="text-sm text-muted-foreground">Métricas globales (suma)</p>
               <p className="text-2xl font-bold text-primary">{globalMetrics.total.toLocaleString("es-MX")}</p>
               <p className="mt-1 text-xs text-muted-foreground">Vistas y me gusta combinados de las plataformas disponibles</p>
             </div>
-            <div className="p-4 rounded-lg bg-card border border-border shadow-sm">
+            <div className="neon-stat-card p-4 rounded-xl bg-card border border-border shadow-sm">
               <p className="text-sm text-muted-foreground">Mayor métrica global</p>
               <p className="text-2xl font-bold text-primary">{globalMetrics.mostPopular.toLocaleString("es-MX")}</p>
             </div>
