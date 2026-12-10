@@ -10,4 +10,11 @@ describe("KickIcon Component", () => {
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain("w-5 h-5 text-emerald-500");
   });
+
+  it("uses the official KICK mark and brand green", () => {
+    const html = renderToString(<KickIcon />);
+    expect(html).toContain('viewBox="0 0 20.52 24"');
+    expect(html).toContain('fill="#53FC18"');
+    expect(html).toContain('fill-rule="evenodd"');
+  });
 });
