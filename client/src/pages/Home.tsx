@@ -49,30 +49,35 @@ export default function Home() {
     kick: mergeKickClips(kickClipsQuery.data?.clips),
   }), [kickClipsQuery.data?.clips]);
 
+  const customPlatformClips = useMemo(() => (adminClipsQuery.data || []).map((c) => ({
+    id: `custom-${c.id}`,
+    platform: c.platform as ClipPlatform,
+    title: c.title,
+    url: c.url,
+    thumbnail: c.thumbnail || undefined,
+    duration: c.duration || undefined,
+    date: c.date,
+    category: c.category || undefined,
+    description: c.description || undefined,
+    metricLabel: c.metricLabel,
+    metricValue: c.metricValue,
+  })), [adminClipsQuery.data]);
+
+  const availableCategories = useMemo(() => {
+    const categories = new Set<string>();
+    for (const clip of platformClips[selectedPlatform]) if (clip.category) categories.add(clip.category);
+    for (const clip of customPlatformClips) if (clip.platform === selectedPlatform && clip.category) categories.add(clip.category);
+    return Array.from(categories);
+  }, [customPlatformClips, platformClips, selectedPlatform]);
+
   const activePlatformClips = useMemo(() => {
     if (selectedPlatform === "twitch" && twitchUnavailable) return [];
     
     const hiddenIds = new Set((hiddenClipsQuery.data || []).map((h) => h.clipId));
     const baseClips = platformClips[selectedPlatform].filter((c) => !hiddenIds.has(c.id));
-    const customForPlatform = (adminClipsQuery.data || [])
-      .filter((c) => c.platform === selectedPlatform)
-      .map((c) => ({
-        id: `custom-${c.id}`,
-        platform: c.platform as ClipPlatform,
-        title: c.title,
-        url: c.url,
-        thumbnail: c.thumbnail || undefined,
-        duration: c.duration || undefined,
-        date: c.date,
-        category: c.category || undefined,
-        description: c.description || undefined,
-        metricLabel: c.metricLabel,
-        metricValue: c.metricValue,
-      }));
+    let clipsList = [...customPlatformClips.filter((c) => c.platform === selectedPlatform), ...baseClips];
 
-    let clipsList = [...customForPlatform, ...baseClips];
-
-    if (selectedPlatform === "twitch" && selectedCategory) {
+    if (selectedCategory) {
       clipsList = clipsList.filter((clip) => clip.category === selectedCategory);
     }
 
@@ -84,7 +89,7 @@ export default function Home() {
     clipsList = sortClips(clipsList, sortBy);
 
     return clipsList;
-  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data, hiddenClipsQuery.data, platformClips]);
+  }, [customPlatformClips, selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, hiddenClipsQuery.data, platformClips]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
 
@@ -253,13 +258,13 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
-              {selectedPlatform === "twitch" ? (
-                <CategoryFilter selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} />
-              ) : (
-                <div className="rounded-xl border border-border/50 bg-card p-4 shadow-sm">
-                  <h4 className="font-semibold text-sm text-foreground">Contenido dedicado</h4>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">Se muestran publicaciones disponibles que tienen a Brayan como protagonista o tema principal.</p>
+              {selectedPlatform === "twitch" && twitchUnavailable ? (
+                <div className="rounded-xl border border-amber-500/30 bg-card p-4 shadow-sm">
+                  <h4 className="font-semibold text-sm text-foreground">Filtros de Twitch no disponibles</h4>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">El canal está deshabilitado temporalmente. Cambia a YouTube, Instagram o Kick para filtrar el contenido activo.</p>
                 </div>
+              ) : (
+                <CategoryFilter selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} categories={availableCategories} />
               )}
               <div className="space-y-2 rounded-xl border border-border/50 bg-card p-4 shadow-sm">
                 <h4 className="font-semibold text-sm text-foreground">Estadísticas</h4>

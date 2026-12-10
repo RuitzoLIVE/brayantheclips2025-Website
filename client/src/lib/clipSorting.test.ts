@@ -33,4 +33,18 @@ describe("clip sorting and filtering", () => {
     const sorted = sortClips(sampleClips, "recent");
     expect(sorted[0].id).toBe("clip-2");
   });
+
+  it("sorts synchronized ISO dates ahead of older relative dates", () => {
+    const sorted = sortClips([
+      ...sampleClips,
+      {
+        ...sampleClips[0],
+        id: "kick-new",
+        platform: "kick",
+        date: new Date().toISOString(),
+        metricValue: 10,
+      },
+    ], "recent");
+    expect(sorted[0].id).toBe("kick-new");
+  });
 });

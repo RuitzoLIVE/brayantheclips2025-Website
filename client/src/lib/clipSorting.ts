@@ -6,6 +6,9 @@ function parseRelativeDate(dateStr: string): number {
   const now = Date.now();
   const day = 24 * 60 * 60 * 1000;
 
+  const absoluteDate = Date.parse(dateStr);
+  if (!Number.isNaN(absoluteDate)) return absoluteDate;
+
   if (lower.includes("day") || lower.includes("días") || lower.includes("dia")) {
     const match = lower.match(/\d+/);
     const days = match ? parseInt(match[0], 10) : 1;
