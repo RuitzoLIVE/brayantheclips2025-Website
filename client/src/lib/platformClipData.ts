@@ -18,6 +18,33 @@ export type PlatformClip = {
   metricValue: number;
 };
 
+export type SyncedKickClip = {
+  id: string;
+  title: string;
+  url: string;
+  thumbnail: string;
+  duration: string;
+  views: number;
+  category: string;
+  date: string;
+};
+
+export function toPlatformKickClip(clip: SyncedKickClip): PlatformClip {
+  return {
+    id: `kick-${clip.id}`,
+    platform: "kick",
+    title: clip.title,
+    url: clip.url,
+    thumbnail: clip.thumbnail,
+    duration: clip.duration,
+    date: clip.date,
+    category: clip.category,
+    description: "Clip sincronizado del canal de Kick de brayanthecrack.",
+    metricLabel: "vistas",
+    metricValue: clip.views,
+  };
+}
+
 const twitchClips: PlatformClip[] = Array.from(
   new Map(
     clips
@@ -83,11 +110,22 @@ const dedicatedKickClips: PlatformClip[] = VERIFIED_KICK_CLIPS.map((clip) => ({
   metricValue: clip.views,
 }));
 
+export function mergeKickClips(syncedClips: SyncedKickClip[] = []): PlatformClip[] {
+  const merged = new Map<string, PlatformClip>();
+
+  for (const clip of syncedClips.map(toPlatformKickClip)) merged.set(clip.id, clip);
+  for (const clip of dedicatedKickClips) {
+    if (!merged.has(clip.id)) merged.set(clip.id, clip);
+  }
+
+  return Array.from(merged.values());
+}
+
 const RAW_PLATFORM_CLIPS: Record<ClipPlatform, PlatformClip[]> = {
   twitch: twitchClips,
   youtube: dedicatedYoutubeClips,
   instagram: dedicatedInstagramClips,
-  kick: dedicatedKickClips,
+  kick: mergeKickClips(),
 };
 
 export function getPlatformClips(hiddenIds: string[] = []): Record<ClipPlatform, PlatformClip[]> {

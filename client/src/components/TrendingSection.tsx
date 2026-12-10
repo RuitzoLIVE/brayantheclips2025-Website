@@ -1,36 +1,25 @@
-import { twitchClips } from "@/lib/socialMediaData";
-import { clips } from "@/lib/clipsData";
 import { TrendingUp } from "lucide-react";
+import type { PlatformClip } from "@/lib/platformClipData";
 
 interface TrendingItem {
   id: string;
   title: string;
   views: number;
-  platform: "twitch" | "instagram";
+  platform: PlatformClip["platform"];
   url: string;
   thumbnail?: string;
   rank: number;
 }
 
-export function TrendingSection() {
-  const allContent: TrendingItem[] = [
-    ...clips.map((clip) => ({
+export function TrendingSection({ clips }: { clips: PlatformClip[] }) {
+  const allContent: TrendingItem[] = clips.map((clip) => ({
       id: clip.id,
       title: clip.title,
-      views: clip.views,
-      platform: "twitch" as const,
+      views: clip.metricValue,
+      platform: clip.platform,
       url: clip.url,
       rank: 0,
-    })),
-    ...twitchClips.map((clip) => ({
-      id: clip.id,
-      title: clip.title,
-      views: clip.views,
-      platform: "twitch" as const,
-      url: clip.url,
-      rank: 0,
-    })),
-  ];
+    }));
 
   const trending = allContent
     .sort((a, b) => b.views - a.views)
@@ -50,7 +39,7 @@ export function TrendingSection() {
           </div>
           <div>
             <h3 className="text-2xl font-bold text-foreground">Tendencias de Clips</h3>
-            <p className="text-sm text-muted-foreground">Los clips de Twitch más populares del sitio</p>
+            <p className="text-sm text-muted-foreground">Los clips más populares de las plataformas disponibles</p>
           </div>
         </div>
 
@@ -65,8 +54,8 @@ export function TrendingSection() {
                 #{item.rank}
               </div>
               <div className="space-y-3 mb-6">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                  Twitch Clip
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                  {item.platform} Clip
                 </span>
                 <h4 className="font-semibold text-foreground line-clamp-2">{item.title}</h4>
                 <p className="text-xs text-muted-foreground flex items-center gap-1">

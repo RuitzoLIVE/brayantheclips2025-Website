@@ -14,13 +14,17 @@ import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 import { SocialDropdown } from "@/components/SocialDropdown";
 import { trpc } from "@/lib/trpc";
-import { PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
+import { mergeKickClips, PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
 import { sortClips } from "@/lib/clipSorting";
 import { summarizeGlobalMetrics } from "@/lib/globalMetrics";
 
 export default function Home() {
   const kickQuery = trpc.kick.channel.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+  const kickClipsQuery = trpc.kick.clips.useQuery(undefined, {
+    staleTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -40,11 +44,16 @@ export default function Home() {
     staleTime: 60 * 1000,
   });
 
+  const platformClips = useMemo(() => ({
+    ...PLATFORM_CLIPS,
+    kick: mergeKickClips(kickClipsQuery.data?.clips),
+  }), [kickClipsQuery.data?.clips]);
+
   const activePlatformClips = useMemo(() => {
     if (selectedPlatform === "twitch" && twitchUnavailable) return [];
     
     const hiddenIds = new Set((hiddenClipsQuery.data || []).map((h) => h.clipId));
-    const baseClips = PLATFORM_CLIPS[selectedPlatform].filter((c) => !hiddenIds.has(c.id));
+    const baseClips = platformClips[selectedPlatform].filter((c) => !hiddenIds.has(c.id));
     const customForPlatform = (adminClipsQuery.data || [])
       .filter((c) => c.platform === selectedPlatform)
       .map((c) => ({
@@ -75,7 +84,7 @@ export default function Home() {
     clipsList = sortClips(clipsList, sortBy);
 
     return clipsList;
-  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data, hiddenClipsQuery.data]);
+  }, [selectedCategory, selectedPlatform, twitchUnavailable, sortBy, metricFilter, adminClipsQuery.data, hiddenClipsQuery.data, platformClips]);
 
   const totalPlatformMetric = activePlatformClips.reduce((sum, clip) => sum + clip.metricValue, 0);
 
@@ -87,10 +96,10 @@ export default function Home() {
 
   const globalMetricItems = useMemo(
     (): Array<{ metricValue: number; platform?: string }> => [
-      ...Object.values(PLATFORM_CLIPS).flat().filter((clip) => !(hiddenClipsQuery.data || []).some((hidden) => hidden.clipId === clip.id)),
+      ...Object.values(platformClips).flat().filter((clip) => !(hiddenClipsQuery.data || []).some((hidden) => hidden.clipId === clip.id)),
       ...(adminClipsQuery.data || []).map((clip) => ({ metricValue: clip.metricValue, platform: clip.platform })),
     ],
-    [adminClipsQuery.data, hiddenClipsQuery.data]
+    [adminClipsQuery.data, hiddenClipsQuery.data, platformClips]
   );
   const globalMetrics = summarizeGlobalMetrics(globalMetricItems, availableGlobalPlatforms);
 
@@ -237,7 +246,7 @@ export default function Home() {
       </section>
 
       {/* Trending Section */}
-      <TrendingSection />
+      <TrendingSection clips={Object.values(platformClips).flat()} />
 
       {/* Main Content */}
       <section className="container pb-16">
@@ -288,9 +297,10 @@ export default function Home() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Métricas públicas de Kick</p>
                     <p className="mt-1 text-sm text-muted-foreground">{kickQuery.data?.isLive ? `En directo: ${kickQuery.data.streamTitle || "Transmisión activa"}` : "Brayanthecrack está offline en Kick."}</p>
                   </div>
-                  <Button variant="outline" onClick={() => void kickQuery.refetch()} disabled={kickQuery.isFetching} className="gap-2"><RefreshCw className={`h-4 w-4 ${kickQuery.isFetching ? "animate-spin" : ""}`} />Actualizar métricas</Button>
+                  <Button variant="outline" onClick={() => { void kickQuery.refetch(); void kickClipsQuery.refetch(); }} disabled={kickQuery.isFetching || kickClipsQuery.isFetching} className="gap-2"><RefreshCw className={`h-4 w-4 ${kickQuery.isFetching || kickClipsQuery.isFetching ? "animate-spin" : ""}`} />Actualizar contenido</Button>
                 </div>
-                {kickQuery.data && <div className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3"><span className="text-muted-foreground">Espectadores: <strong className="text-foreground">{kickQuery.data.isLive ? kickQuery.data.viewerCount.toLocaleString("es-MX") : "—"}</strong></span><span className="text-muted-foreground">Categoría: <strong className="text-foreground">{kickQuery.data.category || "—"}</strong></span><span className="text-muted-foreground">Consulta: <strong className="text-foreground">{new Date(kickQuery.data.fetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</strong></span></div>}
+                {kickQuery.data && <div className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-4"><span className="text-muted-foreground">Espectadores: <strong className="text-foreground">{kickQuery.data.isLive ? kickQuery.data.viewerCount.toLocaleString("es-MX") : "—"}</strong></span><span className="text-muted-foreground">Categoría: <strong className="text-foreground">{kickQuery.data.category || "—"}</strong></span><span className="text-muted-foreground">Clips: <strong className="text-foreground">{platformClips.kick.length.toLocaleString("es-MX")}</strong></span><span className="text-muted-foreground">Actualizado: <strong className="text-foreground">{new Date(kickQuery.data.fetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</strong></span></div>}
+                {kickClipsQuery.isError && <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">No se pudo sincronizar Kick ahora; se muestran los clips verificados guardados.</p>}
               </article>
             )}
 
