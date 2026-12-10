@@ -13,6 +13,7 @@ import { DisqusComments } from "@/components/DisqusComments";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 import { SocialDropdown } from "@/components/SocialDropdown";
+import { SiteFooter } from "@/components/SiteFooter";
 import { trpc } from "@/lib/trpc";
 import { mergeKickClips, PLATFORM_CLIPS, PLATFORM_LABELS, type ClipPlatform } from "@/lib/platformClipData";
 import { sortClips } from "@/lib/clipSorting";
@@ -350,13 +351,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border/60 bg-card py-8 text-center text-xs text-muted-foreground">
-        <div className="container space-y-2">
-          <p>© 2026 Ruitzo Studios Media. Todos los derechos reservados.</p>
-          <p>Sitio dedicado a <a href="https://www.twitch.tv/brayanthecrack" target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">brayanthecrack</a> y sus transmisiones alternativas.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

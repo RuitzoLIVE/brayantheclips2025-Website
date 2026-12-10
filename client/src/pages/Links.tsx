@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ExternalLink, Link as LinkIcon } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Links() {
   const links = [
@@ -118,40 +119,7 @@ export default function Links() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border/50 bg-card/50 backdrop-blur-sm mt-16">
-        <div className="container py-8">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Ruitzo Studios Media. Canal: <span className="font-semibold text-primary">@brayanthecrack</span>. Todos los clips pertenecen a su respectivos creadores.
-          </p>
-          <div className="flex items-center gap-4 mt-4">
-            <a
-              href="https://www.twitch.tv/brayanthecrack"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              Twitch
-            </a>
-            <a
-              href="https://www.youtube.com/@brayancrackyt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              YouTube
-            </a>
-            <a
-              href="https://guns.lol/brayanthecrack"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              guns.lol
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter className="mt-16" />
     </div>
   );
 }

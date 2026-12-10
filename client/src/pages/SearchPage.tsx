@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function SearchPage() {
   return (
@@ -27,14 +28,7 @@ export default function SearchPage() {
         <GlobalSearch />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border/50 bg-card/50 backdrop-blur-sm mt-16">
-        <div className="container py-8">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Ruitzo Studios Media. Canal: <span className="font-semibold text-primary">@brayanthecrack</span>. Todos los clips pertenecen a su respectivos creadores.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter className="mt-16" />
     </div>
   );
 }

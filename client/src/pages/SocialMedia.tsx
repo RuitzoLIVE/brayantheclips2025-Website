@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { KickIcon } from "@/components/KickIcon";
+import { SiteFooter } from "@/components/SiteFooter";
 import YouTubeHub from "./YouTubeHub";
 import InstagramHub from "./InstagramHub";
 import KickHub from "./KickHub";
@@ -85,13 +86,7 @@ export default function SocialMedia() {
         </section>
       </main>
 
-      <footer className="border-t border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="container py-8">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Ruitzo Studios Media. Canal: <span className="font-semibold text-primary">@brayanthecrack</span>. Todos los clips pertenecen a sus respectivos creadores.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
