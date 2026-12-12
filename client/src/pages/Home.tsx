@@ -9,7 +9,7 @@ import { AlertTriangle, BadgeCheck, Twitch, Link as LinkIcon, Search, Menu, X, S
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TrendingSection } from "@/components/TrendingSection";
-import { DisqusComments } from "@/components/DisqusComments";
+import { DeferredDisqusComments } from "@/components/DeferredDisqusComments";
 import { HEADER_INTERNAL_LINKS, MOBILE_MENU_LABEL } from "@/lib/headerNavigation";
 import { AVAILABILITY_NOTICE_STYLES, KICK_STREAM_NOTICE, TWITCH_BAN_NOTICE } from "@/lib/availabilityNotices";
 import { SocialDropdown } from "@/components/SocialDropdown";
@@ -230,7 +230,7 @@ export default function Home() {
       {/* Notices */}
       <section className="container pb-8" aria-label="Avisos de disponibilidad">
         <div className="grid gap-4">
-          <article role="alert" className={AVAILABILITY_NOTICE_STYLES.twitch}>
+          <div role="alert" className={AVAILABILITY_NOTICE_STYLES.twitch}>
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
               <div>
@@ -238,7 +238,7 @@ export default function Home() {
                 <p className="mt-1 text-sm leading-6 text-white md:text-base">{TWITCH_BAN_NOTICE}</p>
               </div>
             </div>
-          </article>
+          </div>
           <article className={AVAILABILITY_NOTICE_STYLES.kick}>
             <div className="flex items-start gap-3">
               <BadgeCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
@@ -275,7 +275,7 @@ export default function Home() {
             </div>
           </aside>
 
-          <div className="lg:col-span-3 space-y-6">
+          <div id="platform-clips-panel" role="tabpanel" aria-labelledby={`platform-tab-${selectedPlatform}`} tabIndex={0} className="lg:col-span-3 space-y-6 focus:outline-none">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-xl font-bold text-foreground">Clips dedicados a Brayan · {PLATFORM_LABELS[selectedPlatform]}</h3>
@@ -342,14 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Disqus Comments Section */}
-      <section className="container pb-16" aria-labelledby="comments-heading">
-        <div className="max-w-4xl mx-auto rounded-2xl bg-card border border-border/60 p-6 md:p-8 shadow-sm">
-          <h3 id="comments-heading" className="text-2xl font-bold text-foreground mb-2">Comentarios de la comunidad</h3>
-          <p className="text-sm text-muted-foreground mb-6">Comparte tu opinión sobre los mejores momentos de Brayan.</p>
-          <DisqusComments />
-        </div>
-      </section>
+      <DeferredDisqusComments />
 
       <SiteFooter />
     </div>

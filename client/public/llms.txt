@@ -1,0 +1,20 @@
+# BrayantheClips
+
+> Archivo de clips y momentos destacados dedicados al streamer brayanthecrack, con contenido verificado de sus plataformas públicas.
+
+## Páginas principales
+
+- [Inicio](https://brayantheclips2025.manus.space/): clips destacados, tendencias y métricas globales.
+- [Hub Social](https://brayantheclips2025.manus.space/redes-sociales): contenido social unificado de YouTube, Instagram y Kick.
+- [Enlaces](https://brayantheclips2025.manus.space/enlaces): perfiles y fuentes públicas relacionadas.
+- [Buscar clips](https://brayantheclips2025.manus.space/buscar): búsqueda dentro del contenido disponible.
+
+## Fuentes y contexto
+
+- [Canal de Kick de brayanthecrack](https://kick.com/brayanthecrack)
+- [Perfil de Twitch de brayanthecrack](https://www.twitch.tv/brayanthecrack)
+- [RuitzoLIVE](https://ruitzolive.blogspot.com)
+
+## Uso del contenido
+
+El sitio está dedicado a recopilar y organizar clips públicos relacionados con brayanthecrack. Las métricas y la disponibilidad dependen de las plataformas originales; cada tarjeta enlaza a su fuente externa.

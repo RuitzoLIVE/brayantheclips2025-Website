@@ -66,9 +66,10 @@ export function TrendingSection({ clips }: { clips: PlatformClip[] }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Ver clip ${item.rank}: ${item.title} en ${item.platform}`}
                 className="w-full inline-flex items-center justify-center py-2 px-4 rounded-xl text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               >
-                Ver clip
+                Ver clip de {item.platform}
               </a>
             </div>
           ))}

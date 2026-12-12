@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "path": "/", "title": "BrayantheClips" },
+    { "path": "/redes-sociales", "title": "Hub Social" },
+    { "path": "/youtube", "title": "Hub Social · YouTube" },
+    { "path": "/instagram", "title": "Hub Social · Instagram" },
+    { "path": "/kick", "title": "Hub Social · Kick" },
+    { "path": "/kickhub", "title": "Hub Social · Kick" },
+    { "path": "/enlaces", "title": "Enlaces" },
+    { "path": "/buscar", "title": "Buscar clips" },
+    { "path": "/admin", "title": "Panel administrativo" }
+  ]
+}

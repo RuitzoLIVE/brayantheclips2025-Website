@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://brayantheclips2025.manus.space/sitemap.xml
+Agentmap: https://brayantheclips2025.manus.space/.well-known/ard.json

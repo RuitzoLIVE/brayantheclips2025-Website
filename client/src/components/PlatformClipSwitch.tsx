@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Instagram, Twitch, Youtube } from "lucide-react";
 import { KickIcon } from "@/components/KickIcon";
 import type { ClipPlatform } from "@/lib/platformClipData";
@@ -35,23 +34,18 @@ export function PlatformClipSwitch({
         const button = (
           <button
             key={option.value}
+            id={`platform-tab-${option.value}`}
             type="button"
             role="tab"
             aria-selected={isActive}
             aria-disabled={isDisabled || undefined}
-            disabled={isDisabled}
+            aria-controls="platform-clips-panel"
+            data-disabled={isDisabled || undefined}
             onClick={() => {
               if (!isDisabled) onChange(option.value);
             }}
-            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive ? option.activeClass : "text-muted-foreground hover:bg-secondary hover:text-foreground"} ${isDisabled ? "cursor-not-allowed opacity-55 grayscale" : ""}`}
+            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive ? option.activeClass : "text-muted-foreground hover:bg-secondary hover:text-foreground"} ${isDisabled ? "cursor-not-allowed opacity-55 grayscale" : ""}`}
           >
-            {isActive && (
-              <motion.span
-                layoutId="active-platform-pill"
-                className="absolute inset-0 -z-0 rounded-full"
-                transition={{ type: "spring", stiffness: 420, damping: 30 }}
-              />
-            )}
             <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
             <span className="relative z-10">{option.label}</span>
           </button>
@@ -62,9 +56,7 @@ export function PlatformClipSwitch({
         return (
           <Tooltip key={option.value}>
             <TooltipTrigger asChild>
-              <span tabIndex={0} className="inline-flex shrink-0 rounded-full" aria-label={`${option.label}: ${disabledReason}`}>
-                {button}
-              </span>
+              {button}
             </TooltipTrigger>
             <TooltipContent side="top" align="center" sideOffset={8} className="max-w-xs text-center">
               {disabledReason}
